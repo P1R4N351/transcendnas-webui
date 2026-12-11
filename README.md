@@ -1,33 +1,28 @@
-<p align="center">
- <a href="https://discord.gg/Q3St5fPETd"><img alt="Join Discord" src="https://badgen.net/discord/members/Q3St5fPETd/?icon=discord&label=Join%20the%20TrueNAS%20Community" /></a>
- <a href="https://www.truenas.com/community/"><img alt="Join Forums" src="https://badgen.net/badge/Forums/Post%20Now//purple" /></a>
- <a href="https://ixsystems.atlassian.net/browse/NAS/"><img alt="File Issue" src="https://badgen.net/badge/Jira/File%20Issue//red?icon=jira" /></a>
-</p>
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=truenas-webui
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+-->
 
-TrueNAS WebUI
-================
-[![Latest Docker Image - master](https://github.com/truenas/webui/actions/workflows/docker_latest.yml/badge.svg)](https://github.com/truenas/webui/actions/workflows/docker_latest.yml)
+# Golden Gate WebUI fork
 
+Golden Gate is an independent public fork of the TrueNAS WebUI source. It is
+not affiliated with, endorsed by, or supported by iXsystems or the official
+TrueNAS project. Upstream names identify source provenance. Any inherited
+TrueNAS or iXsystems branding in the source or interface is temporary and
+pending removal; it does not indicate an association with either organization.
 
-This is the project for the Angular.io WebUI for TrueNAS CORE & TrueNAS SCALE.
+This default branch retains the historical 24.10.2.4 base. The active
+Golden Gate candidate is on
+[release/golden-gate-25.04.2.6-1](https://github.com/pi0n00r/truenas-webui/tree/release/golden-gate-25.04.2.6-1).
+Its source locks and build instructions are in the
+[Golden Gate build repository](https://github.com/pi0n00r/truenas-scale-build/tree/release/golden-gate-25.04.2.6-1).
+The candidate installer has not yet passed isolated boot qualification.
 
-# Testing Images
+## Historical upstream development notes
 
-You can download and test running the latest version of the TrueNAS WebUI anytime using pre-built docker images.
-
-Images only require the environment variable TNIP to be set to the IP or Hostname of your local TrueNAS instance.
-
-Example:
-
-```sh
-$ docker container run -it -e TNIP=192.168.0.30 -p 8080:80 ixsystems/truenas-webui:latest
-```
-
-This would allow you to access the running WebUI on http://localhost:8080
-
-NOTE: Pull requests are also generated as Docker images and can be used for testing by replacing the ":latest" tag with the pull-request ID. I.E. "ixsystems/truenas-webui:5010"
-
-# Development requirements
+### Development requirements
 
   - yarn >= 1.22
   - Node.js >= 16
@@ -41,7 +36,7 @@ Have a system with yarn.
 Checkout TrueNAS git repository:
 
 ```sh
-$ git clone https://github.com/truenas/webui.git
+$ git clone https://github.com/pi0n00r/truenas-webui.git
 $ cd webui
 ```
 
@@ -110,7 +105,8 @@ See the [TRANSLATING.md](https://github.com/truenas/webui/blob/master/TRANSLATIN
 
 # Contributing
 
-Learn how you can contribute to our project and help us maintain it [on our Contribution guide](https://github.com/truenas/webui/blob/master/CONTRIBUTING.md).
+The inherited [upstream contribution guide](https://github.com/truenas/webui/blob/master/CONTRIBUTING.md)
+describes the original project's process, not a Golden Gate review or release process.
 
 # Stock Images
 
