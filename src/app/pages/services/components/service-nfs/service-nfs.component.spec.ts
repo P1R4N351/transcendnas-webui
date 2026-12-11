@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -46,6 +50,8 @@ describe('ServiceNfsComponent', () => {
           mountd_port: 123,
           rpcstatd_port: 124,
           rpclockd_port: 124,
+          mountd_log: false,
+          statd_lockd_log: false,
           userd_manage_gids: false,
         } as NfsConfig),
         mockCall('nfs.bindip_choices', {
@@ -98,6 +104,8 @@ describe('ServiceNfsComponent', () => {
       'rpc.lockd(8) bind port': '124',
       'rpc.statd(8) bind port': '124',
       'Allow non-root mount': false,
+      'Log mountd requests': false,
+      'Log statd and lockd requests': false,
       'Manage Groups Server-side': false,
     });
   });
@@ -111,6 +119,8 @@ describe('ServiceNfsComponent', () => {
       'NFSv3 ownership model for NFSv4': false,
       'NFSv4 DNS Domain': 'new-nfs-domain.com',
       'Allow non-root mount': true,
+      'Log mountd requests': true,
+      'Log statd and lockd requests': true,
       'Manage Groups Server-side': true,
       'mountd(8) bind port': 554,
       'rpc.statd(8) bind port': 562,
@@ -122,6 +132,8 @@ describe('ServiceNfsComponent', () => {
 
     expect(ws.call).toHaveBeenCalledWith('nfs.update', [{
       allow_nonroot: true,
+      mountd_log: true,
+      statd_lockd_log: true,
       bindip: ['192.168.1.119'],
       protocols: [NfsProtocol.V4],
       v4_domain: 'new-nfs-domain.com',
