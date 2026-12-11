@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
@@ -51,6 +55,8 @@ export class ServiceNfsComponent implements OnInit {
     mountd_port: [null as number, portRangeValidator()],
     rpcstatd_port: [null as number, portRangeValidator()],
     rpclockd_port: [null as number, portRangeValidator()],
+    mountd_log: [false],
+    statd_lockd_log: [false],
     userd_manage_gids: [false],
   });
 
@@ -66,6 +72,8 @@ export class ServiceNfsComponent implements OnInit {
     mountd_port: helptextServiceNfs.nfs_srv_mountd_port_tooltip,
     rpcstatd_port: helptextServiceNfs.nfs_srv_rpcstatd_port_tooltip,
     rpclockd_port: helptextServiceNfs.nfs_srv_rpclockd_port_tooltip,
+    mountd_log: helptextServiceNfs.nfs_srv_mountd_log_tooltip,
+    statd_lockd_log: helptextServiceNfs.nfs_srv_statd_lockd_log_tooltip,
     userd_manage_gids: helptextServiceNfs.userd_manage_gids,
   };
 
