@@ -1,17 +1,18 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   OnInit,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
@@ -31,8 +32,6 @@ import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { AppState } from 'app/store';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -81,13 +80,7 @@ export class DiskFormComponent implements OnInit {
   readonly isLoading = signal<boolean>(false);
   readonly existingDisk = signal<Disk>(null);
 
-  readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
-  readonly showSedSection = computed(() => {
-    return this.isEnterprise() || (this.existingDisk().passwd && this.existingDisk().passwd !== '');
-  });
-
   constructor(
-    private store$: Store<AppState>,
     private translate: TranslateService,
     private api: ApiService,
     private fb: FormBuilder,
@@ -102,9 +95,7 @@ export class DiskFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.showSedSection()) {
-      this.clearPasswordField();
-    }
+    this.clearPasswordField();
   }
 
   setFormDisk(disk: Disk): void {
