@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1
+     AI-NOTICE:License=GPL-3.0-only
+     AI-NOTICE:Project=truenas-webui
+     AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <ix-modal-header
   [requiredRoles]="requiredRoles"
   [title]="title"
@@ -32,13 +36,11 @@
           [tooltip]="helptext.tooltip_enabled | translate"
         ></ix-checkbox>
 
-        @if (isEnterprise()) {
-          <ix-checkbox
-            formControlName="expose_snapshots"
-            [label]="'Expose Snapshots' | translate"
-            [tooltip]="helptext.tooltip_expose_snapshots | translate"
-          ></ix-checkbox>
-        }
+        <ix-checkbox
+          formControlName="expose_snapshots"
+          [label]="'Expose Snapshots' | translate"
+          [tooltip]="helptext.tooltip_expose_snapshots | translate"
+        ></ix-checkbox>
       </ix-fieldset>
 
       @if (isAdvancedMode) {
