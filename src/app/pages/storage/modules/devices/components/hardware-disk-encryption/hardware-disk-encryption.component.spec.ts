@@ -52,7 +52,7 @@ describe('HardwareDiskEncryptionComponent', () => {
 
   describe('community edition without configured SED passwords', () => {
     it('shows hardware disk encryption settings', () => {
-      expect(spectator.query('.mat-card')).toExist();
+      expect(spectator.query('mat-card')).toExist();
     });
   });
 
