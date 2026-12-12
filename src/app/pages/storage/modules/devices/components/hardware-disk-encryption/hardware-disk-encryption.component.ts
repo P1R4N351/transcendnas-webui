@@ -1,5 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
-  ChangeDetectionStrategy, Component, computed, input,
+  ChangeDetectionStrategy, Component, input,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -8,7 +12,6 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { filter, map, switchMap } from 'rxjs/operators';
 import { HasRoleDirective } from 'app/directives/has-role/has-role.directive';
@@ -19,8 +22,6 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import {
   ManageDiskSedDialogComponent,
 } from 'app/pages/storage/modules/devices/components/hardware-disk-encryption/manage-disk-sed-dialog/manage-disk-sed-dialog.component';
-import { AppState } from 'app/store';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -44,12 +45,7 @@ export class HardwareDiskEncryptionComponent {
   readonly topologyDisk = input.required<TopologyDisk>();
 
   protected readonly hasGlobalEncryption = toSignal(this.api.call('system.advanced.sed_global_password_is_set'));
-  protected readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
   protected readonly requiredRoles = [Role.DiskWrite];
-
-  hasSedSupport = computed(() => {
-    return this.isEnterprise() || (this.hasDiskEncryption() || this.hasGlobalEncryption());
-  });
 
   protected readonly hasDiskEncryption = toSignal(
     toObservable(this.topologyDisk).pipe(
@@ -64,7 +60,6 @@ export class HardwareDiskEncryptionComponent {
   );
 
   constructor(
-    private store$: Store<AppState>,
     private matDialog: MatDialog,
     private api: ApiService,
   ) {}
