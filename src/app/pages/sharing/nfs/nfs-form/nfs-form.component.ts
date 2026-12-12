@@ -1,7 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -45,7 +48,6 @@ import { FilesystemService } from 'app/services/filesystem.service';
 import { UserService } from 'app/services/user.service';
 import { checkIfServiceIsEnabled } from 'app/store/services/services.actions';
 import { ServicesState } from 'app/store/services/services.reducer';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -116,7 +118,6 @@ export class NfsFormComponent implements OnInit {
   readonly userProvider = new UserComboboxProvider(this.userService);
   readonly groupProvider = new GroupComboboxProvider(this.userService);
   readonly treeNodeProvider = this.filesystemService.getFilesystemNodeProvider({ directoriesOnly: true });
-  readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
 
   readonly securityOptions$ = of([
     {
@@ -197,10 +198,6 @@ export class NfsFormComponent implements OnInit {
 
   onSubmit(): void {
     const nfsShare = { ...this.form.value };
-
-    if (!this.isEnterprise()) {
-      delete nfsShare.expose_snapshots;
-    }
 
     let request$: Observable<unknown>;
     if (this.existingNfsShare) {
