@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, Component, OnInit,
@@ -43,7 +47,6 @@ import { accessCardElements } from 'app/pages/system/advanced/access/access-card
 import { AccessFormComponent } from 'app/pages/system/advanced/access/access-form/access-form.component';
 import { ErrorHandlerService } from 'app/services/error-handler.service';
 import { FirstTimeWarningService } from 'app/services/first-time-warning.service';
-import { SystemGeneralService } from 'app/services/system-general.service';
 import { AppState } from 'app/store';
 import { defaultPreferences } from 'app/store/preferences/default-preferences.constant';
 import { waitForPreferences } from 'app/store/preferences/preferences.selectors';
@@ -131,10 +134,6 @@ export class AccessCardComponent implements OnInit {
     ariaLabels: (row) => [this.getUsername(row), this.translate.instant('Session')],
   });
 
-  get isEnterprise(): boolean {
-    return this.systemGeneralService.isEnterprise;
-  }
-
   constructor(
     private store$: Store<AppState>,
     private slideIn: SlideIn,
@@ -144,7 +143,6 @@ export class AccessCardComponent implements OnInit {
     private loader: AppLoaderService,
     private api: ApiService,
     private firstTimeWarning: FirstTimeWarningService,
-    private systemGeneralService: SystemGeneralService,
     protected emptyService: EmptyService,
   ) {}
 

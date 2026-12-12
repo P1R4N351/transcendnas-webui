@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -35,7 +39,6 @@ import { UserService } from 'app/services/user.service';
 import { AppState } from 'app/store';
 import { checkIfServiceIsEnabled } from 'app/store/services/services.actions';
 import { selectServices } from 'app/store/services/services.selectors';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 describe('NfsFormComponent', () => {
   const existingShare = {
@@ -111,10 +114,6 @@ describe('NfsFormComponent', () => {
             selector: selectServices,
             value: [],
           },
-          {
-            selector: selectIsEnterprise,
-            value: false,
-          },
         ],
       }),
     ],
@@ -181,10 +180,7 @@ describe('NfsFormComponent', () => {
         'Authorized Hosts and IP addresses': 'truenas.com',
       });
 
-      expect(await form.getControl('Expose Snapshots')).not.toBeTruthy();
-
-      mockStore$.overrideSelector(selectIsEnterprise, true);
-      mockStore$.refreshState();
+      expect(await form.getControl('Expose Snapshots')).toBeTruthy();
 
       await form.fillForm({
         'Expose Snapshots': true,
@@ -273,6 +269,7 @@ describe('NfsFormComponent', () => {
         {
           comment: 'Updated share',
           enabled: false,
+          expose_snapshots: false,
           hosts: ['127.0.0.1', '192.168.1.23'],
           mapall_group: '',
           mapall_user: '',

@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1
+     AI-NOTICE:License=GPL-3.0-only
+     AI-NOTICE:Project=truenas-webui
+     AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <mat-card id="access-card" [ixUiSearch]="searchableElements.elements.access">
   <mat-toolbar-row>
     <h3>{{ 'Access' | translate }}</h3>
@@ -32,14 +36,12 @@
           {{ asDuration(sessionTimeout) }}
         </span>
       </mat-list-item>
-      @if (isEnterprise) {
-        <mat-list-item>
-          <span class="label">{{ 'Allow Directory Service users to access WebUI' | translate }}:</span>
-          <span *ixWithLoadingState="generalConfig$ as generalConfig" class="value">
-            {{ generalConfig | yesNo }}
-          </span>
-        </mat-list-item>
-      }
+      <mat-list-item>
+        <span class="label">{{ 'Allow Directory Service users to access WebUI' | translate }}:</span>
+        <span *ixWithLoadingState="generalConfig$ as generalConfig" class="value">
+          {{ generalConfig | yesNo }}
+        </span>
+      </mat-list-item>
       <mat-list-item [ixUiSearch]="searchableElements.elements.loginBanner">
         <span class="label">{{ 'Login Banner' | translate }}:</span>
         <span *ixWithLoadingState="loginBanner$ as loginBanner" class="value">
