@@ -8,7 +8,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { createRoutingFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 import { mockCall, mockApi } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
@@ -186,17 +186,9 @@ describe('ServiceNfsComponent', () => {
     expect(spectator.inject(MatDialog).open).toHaveBeenCalledWith(AddSpnDialogComponent);
   });
 
-  it('disables RDMA field unless it is an enterprise system with RDMA capable NIC', async () => {
+  it('enables RDMA field on a community system with an RDMA capable NIC', async () => {
     expect(await form.getDisabledState()).toMatchObject({
-      'Enable NFS over RDMA': true,
-    });
-
-    const mockStore$ = spectator.inject(MockStore);
-    mockStore$.overrideSelector(selectIsEnterprise, true);
-    spectator.detectChanges();
-
-    expect(await form.getDisabledState()).toMatchObject({
-      'Enable NFS over RDMA': true,
+      'Enable NFS over RDMA': false,
     });
   });
 });

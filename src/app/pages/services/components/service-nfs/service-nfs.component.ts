@@ -10,12 +10,11 @@ import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import {
   combineLatest, finalize, forkJoin, Observable, of, tap,
 } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { DirectoryServiceState } from 'app/enums/directory-service-state.enum';
 import { NfsProtocol, nfsProtocolLabels } from 'app/enums/nfs-protocol.enum';
@@ -43,8 +42,6 @@ import { TooltipComponent } from 'app/modules/tooltip/tooltip.component';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { AddSpnDialogComponent } from 'app/pages/services/components/service-nfs/add-spn-dialog/add-spn-dialog.component';
 import { ErrorHandlerService } from 'app/services/error-handler.service';
-import { AppState } from 'app/store';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -137,7 +134,6 @@ export class ServiceNfsComponent implements OnInit {
     private errorHandler: ErrorHandlerService,
     private formErrorHandler: FormErrorHandlerService,
     private fb: NonNullableFormBuilder,
-    private store$: Store<AppState>,
     private translate: TranslateService,
     private dialogService: DialogService,
     private snackbar: SnackbarService,
@@ -207,12 +203,9 @@ export class ServiceNfsComponent implements OnInit {
   }
 
   private checkForRdmaSupport(): Observable<void> {
-    return forkJoin([
-      this.api.call('rdma.capable_protocols'),
-      this.store$.select(selectIsEnterprise).pipe(take(1)),
-    ]).pipe(
-      map(([capableProtocols, isEnterprise]) => {
-        const hasRdmaSupport = capableProtocols.includes(RdmaProtocolName.Nfs) && isEnterprise;
+    return this.api.call('rdma.capable_protocols').pipe(
+      map((capableProtocols) => {
+        const hasRdmaSupport = capableProtocols.includes(RdmaProtocolName.Nfs);
         if (hasRdmaSupport) {
           this.form.controls.rdma.enable();
         } else {
