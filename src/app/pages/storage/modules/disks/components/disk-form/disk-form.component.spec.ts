@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -5,7 +9,6 @@ import { MatButtonHarness } from '@angular/material/button/testing';
 import {
   byText, createComponentFactory, mockProvider, Spectator,
 } from '@ngneat/spectator/jest';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { mockCall, mockApi } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { DiskPowerLevel } from 'app/enums/disk-power-level.enum';
@@ -18,14 +21,12 @@ import { IxFormHarness } from 'app/modules/forms/ix-forms/testing/ix-form.harnes
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 import { DiskFormComponent } from './disk-form.component';
 
 describe('DiskFormComponent', () => {
   let spectator: Spectator<DiskFormComponent>;
   let loader: HarnessLoader;
   let form: IxFormHarness;
-  let store$: MockStore;
 
   const dataDisk = {
     name: 'sdc',
@@ -61,12 +62,6 @@ describe('DiskFormComponent', () => {
         mockCall('disk.update', dataDisk),
       ]),
       mockAuth(),
-      provideMockStore({
-        selectors: [{
-          selector: selectIsEnterprise,
-          value: false,
-        }],
-      }),
     ],
   });
 
@@ -74,18 +69,12 @@ describe('DiskFormComponent', () => {
     spectator = createComponent();
     loader = TestbedHarnessEnvironment.loader(spectator.fixture);
     form = await loader.getHarness(IxFormHarness);
-    store$ = spectator.inject(MockStore);
   });
 
   describe('community edition', () => {
-    beforeEach(() => {
-      store$.overrideSelector(selectIsEnterprise, false);
-      store$.refreshState();
-    });
-
-    it('does not show SED section', () => {
-      expect(spectator.query(byText('SED Password'))).toBeNull();
-      expect(spectator.query(byText('Clear SED Password'))).toBeNull();
+    it('shows SED controls for an unconfigured disk', () => {
+      expect(spectator.query(byText('SED Password'))).not.toBeNull();
+      expect(spectator.query(byText('Clear SED Password'))).not.toBeNull();
     });
 
     it('sets disk settings when form is opened', async () => {
@@ -93,12 +82,14 @@ describe('DiskFormComponent', () => {
       expect(formValue).toEqual({
         'Advanced Power Management': 'Level 127 - Maximum power usage with Standby',
         Critical: '5',
+        'Clear SED Password': false,
         Description: 'Some disk description',
         Difference: '5',
         'Enable S.M.A.R.T.': false,
         'HDD Standby': '10',
         Informational: '5',
         Name: 'sdc',
+        'SED Password': '',
         Serial: 'VB9fbb6dfe-9cf26570',
       });
     });
@@ -130,12 +121,7 @@ describe('DiskFormComponent', () => {
     });
   });
 
-  describe('enterprise', () => {
-    beforeEach(() => {
-      store$.overrideSelector(selectIsEnterprise, true);
-      store$.refreshState();
-    });
-
+  describe('SED controls', () => {
     it('disables \'SED Password\' when \'Clear SED Password\' is checked', async () => {
       const clearPassword = await loader.getHarness(IxCheckboxHarness.with({ label: 'Clear SED Password' }));
       const sedPassword = await loader.getHarness(IxInputHarness.with({ label: 'SED Password' }));

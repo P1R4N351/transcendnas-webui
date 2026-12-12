@@ -1,8 +1,11 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { MatDialog } from '@angular/material/dialog';
 import {
   byText, createComponentFactory, Spectator, mockProvider,
 } from '@ngneat/spectator/jest';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 import { mockCall, mockApi } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
@@ -13,12 +16,10 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import {
   ManageDiskSedDialogComponent,
 } from 'app/pages/storage/modules/devices/components/hardware-disk-encryption/manage-disk-sed-dialog/manage-disk-sed-dialog.component';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 import { HardwareDiskEncryptionComponent } from './hardware-disk-encryption.component';
 
 describe('HardwareDiskEncryptionComponent', () => {
   let spectator: Spectator<HardwareDiskEncryptionComponent>;
-  let store$: MockStore;
 
   const createComponent = createComponentFactory({
     component: HardwareDiskEncryptionComponent,
@@ -36,12 +37,6 @@ describe('HardwareDiskEncryptionComponent', () => {
         })),
       }),
       mockAuth(),
-      provideMockStore({
-        selectors: [{
-          selector: selectIsEnterprise,
-          value: false,
-        }],
-      }),
     ],
   });
 
@@ -53,28 +48,15 @@ describe('HardwareDiskEncryptionComponent', () => {
         } as TopologyDisk,
       },
     });
-    store$ = spectator.inject(MockStore);
   });
 
-  describe('no SED support', () => {
-    beforeEach(() => {
-      store$.overrideSelector(selectIsEnterprise, true);
-      store$.refreshState();
-      spectator.detectChanges();
-    });
-
-    it('checks no hardware disk encryption support', () => {
-      expect(spectator.query('.mat-card')).not.toExist();
+  describe('community edition without configured SED passwords', () => {
+    it('shows hardware disk encryption settings', () => {
+      expect(spectator.query('.mat-card')).toExist();
     });
   });
 
   describe('with SED support', () => {
-    beforeEach(() => {
-      store$.overrideSelector(selectIsEnterprise, true);
-      store$.refreshState();
-      spectator.detectChanges();
-    });
-
     it('loads and shows whether password is set for the current disk', () => {
       expect(spectator.inject(ApiService).call)
         .toHaveBeenCalledWith('disk.query', [[['devname', '=', 'sda']], { extra: { passwords: true } }]);
