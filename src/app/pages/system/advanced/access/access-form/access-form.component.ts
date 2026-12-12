@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   Component, ChangeDetectionStrategy, OnInit, ChangeDetectorRef,
 } from '@angular/core';
@@ -25,7 +29,6 @@ import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service'
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { ErrorHandlerService } from 'app/services/error-handler.service';
-import { SystemGeneralService } from 'app/services/system-general.service';
 import { AppState } from 'app/store';
 import { defaultPreferences } from 'app/store/preferences/default-preferences.constant';
 import { lifetimeTokenUpdated } from 'app/store/preferences/preferences.actions';
@@ -72,10 +75,6 @@ export class AccessFormComponent implements OnInit {
     login_banner: [null as string | null],
   });
 
-  get isEnterprise(): boolean {
-    return this.systemGeneralService.isEnterprise;
-  }
-
   constructor(
     private fb: FormBuilder,
     private store$: Store<AppState>,
@@ -85,7 +84,6 @@ export class AccessFormComponent implements OnInit {
     private api: ApiService,
     private errorHandler: ErrorHandlerService,
     private dialogService: DialogService,
-    private systemGeneralService: SystemGeneralService,
     private authService: AuthService,
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {
@@ -123,8 +121,9 @@ export class AccessFormComponent implements OnInit {
         this.store$.dispatch(lifetimeTokenUpdated({ lifetime: this.form.getRawValue().token_lifetime }));
 
         const bannerChanged = this.form.controls.login_banner.dirty;
+        const dsAuthChanged = this.form.controls.ds_auth.dirty;
 
-        if (bannerChanged || this.isEnterprise) {
+        if (bannerChanged || dsAuthChanged) {
           const requests$ = [];
           this.isLoading = true;
 
@@ -132,8 +131,8 @@ export class AccessFormComponent implements OnInit {
             requests$.push(this.updateLoginBanner());
           }
 
-          if (this.isEnterprise) {
-            requests$.push(this.updateEnterpriseDsAuth());
+          if (dsAuthChanged) {
+            requests$.push(this.updateDirectoryServiceAuth());
           }
 
           forkJoin(requests$)
@@ -165,7 +164,7 @@ export class AccessFormComponent implements OnInit {
       }));
   }
 
-  private updateEnterpriseDsAuth(): Observable<unknown> {
+  private updateDirectoryServiceAuth(): Observable<unknown> {
     return this.api.call('system.general.update', [{ ds_auth: this.form.value.ds_auth }])
       .pipe(finalize(() => this.store$.dispatch(generalConfigUpdated())));
   }
