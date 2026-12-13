@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -8,7 +12,6 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   combineLatest, Observable, of, take,
@@ -30,9 +33,7 @@ import {
   datasetSyncLabels,
 } from 'app/enums/dataset.enum';
 import { DeduplicationSetting, deduplicationSettingLabels } from 'app/enums/deduplication-setting.enum';
-import { LicenseFeature } from 'app/enums/license-feature.enum';
 import { OnOff, onOffLabels } from 'app/enums/on-off.enum';
-import { ProductType } from 'app/enums/product-type.enum';
 import { inherit, WithInherit } from 'app/enums/with-inherit.enum';
 import { ZfsPropertySource } from 'app/enums/zfs-property-source.enum';
 import { buildNormalizedFileSize } from 'app/helpers/file-size.utils';
@@ -54,9 +55,6 @@ import {
   specialSmallBlockSizeOptions,
 } from 'app/pages/datasets/components/dataset-form/utils/special-small-block-size-options.constant';
 import { getFieldValue } from 'app/pages/datasets/components/dataset-form/utils/zfs-property.utils';
-import { SystemGeneralService } from 'app/services/system-general.service';
-import { AppState } from 'app/store';
-import { waitForSystemInfo } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -83,7 +81,7 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
   readonly advancedModeChange = output();
   readonly formValidityChange = output<boolean>();
 
-  hasDeduplication = false;
+  hasDeduplication = true;
   hasRecordsizeWarning = false;
   wasDedupChecksumWarningShown = false;
   minimumRecommendedRecordsize = '128K' as DatasetRecordSize;
@@ -155,9 +153,7 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
   constructor(
     private formBuilder: NonNullableFormBuilder,
     private translate: TranslateService,
-    private store$: Store<AppState>,
     private cdr: ChangeDetectorRef,
-    private systemGeneralService: SystemGeneralService,
     private dialogService: DialogService,
     private formatter: IxFormatterService,
     private api: ApiService,
@@ -192,7 +188,6 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
-    this.checkIfDedupIsSupported();
 
     this.form.controls.acltype.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.updateAclMode();
@@ -221,27 +216,6 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
     }
 
     return payload as Partial<DatasetCreate> | Partial<DatasetUpdate>;
-  }
-
-  private checkIfDedupIsSupported(): void {
-    this.hasDeduplication = false;
-    this.cdr.markForCheck();
-
-    if (this.systemGeneralService.getProductType() !== ProductType.Enterprise) {
-      this.hasDeduplication = true;
-      this.cdr.markForCheck();
-      return;
-    }
-
-    this.store$.pipe(waitForSystemInfo, untilDestroyed(this)).subscribe((systemInfo) => {
-      // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
-      if (!systemInfo.license || !systemInfo.license.features.includes(LicenseFeature.Dedup)) {
-        return;
-      }
-
-      this.hasDeduplication = true;
-      this.cdr.markForCheck();
-    });
   }
 
   private setFormValues(): void {

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -407,7 +411,7 @@ describe('OtherOptionsSectionComponent', () => {
       );
     });
 
-    it('does not show deduplication field on Enterprise systems that do not have a dedup license', async () => {
+    it('shows deduplication field on Enterprise systems without a dedup license', async () => {
       const systemGeneralService = spectator.inject(SystemGeneralService);
       jest.spyOn(systemGeneralService, 'getProductType').mockReturnValue(ProductType.Enterprise);
       const store$ = spectator.inject(MockStore);
@@ -417,7 +421,7 @@ describe('OtherOptionsSectionComponent', () => {
         },
       });
       spectator.component.ngOnInit();
-      expect(await form.getLabels()).not.toContain('ZFS Deduplication');
+      expect(await form.getLabels()).toContain('ZFS Deduplication');
 
       store$.overrideSelector(selectSystemInfo, {
         license: {
