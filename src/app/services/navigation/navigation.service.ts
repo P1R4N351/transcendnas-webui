@@ -1,10 +1,13 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Injectable } from '@angular/core';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { BehaviorSubject, of } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { LicenseFeature } from 'app/enums/license-feature.enum';
 import { ProductType } from 'app/enums/product-type.enum';
 import { MenuItem, MenuItemType } from 'app/interfaces/menu-item.interface';
 import { AuthService } from 'app/modules/auth/auth.service';
@@ -161,11 +164,12 @@ export class NavigationService {
 
     this.store$.pipe(waitForSystemInfo, untilDestroyed(this))
       .subscribe((systemInfo) => {
-        const hasVms = systemInfo.license && Boolean(systemInfo.license.features.includes(LicenseFeature.Vm));
-        this.hasVms$.next(hasVms);
-
-        const hasApps = systemInfo.license && Boolean(systemInfo.license.features.includes(LicenseFeature.Jails));
-        this.hasApps$.next(hasApps);
+        // Match the backend's appliance license prerequisite. Individual
+        // Apps, VM, and Instance feature entitlements are not required.
+        const hasApplianceLicense = Boolean(systemInfo.license);
+        this.hasVms$.next(hasApplianceLicense);
+        this.hasApps$.next(hasApplianceLicense);
+        this.hasInstances$.next(hasApplianceLicense);
       });
   }
 }
