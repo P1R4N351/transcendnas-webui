@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -165,15 +169,8 @@ describe('TargetGlobalConfigurationComponent', () => {
     expect(store$.dispatch).toHaveBeenCalledWith(checkIfServiceIsEnabled({ serviceName: ServiceName.Iscsi }));
   });
 
-  it('disables iSER field unless it is an enterprise system with RDMA capable NIC', async () => {
+  it('enables iSER with an RDMA capable NIC on a community system', async () => {
     const form = await loader.getHarness(IxFormHarness);
-
-    expect(await form.getDisabledState()).toMatchObject({
-      'Enable iSCSI Extensions for RDMA (iSER)': true,
-    });
-
-    mockStore$.overrideSelector(selectIsEnterprise, true);
-    spectator.component.ngOnInit();
 
     expect(await form.getDisabledState()).toMatchObject({
       'Enable iSCSI Extensions for RDMA (iSER)': false,
