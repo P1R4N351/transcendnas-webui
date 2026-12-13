@@ -1,8 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { UiSearchDirective } from 'app/directives/ui-search.directive';
 import { Role } from 'app/enums/role.enum';
 import { PageHeaderComponent } from 'app/modules/page-header/page-title-header/page-header.component';
@@ -16,8 +19,6 @@ import {
   NtpServersCardComponent,
 } from 'app/pages/system/advanced/ntp-servers/ntp-servers-card/ntp-servers-card.component';
 import { LicenseService } from 'app/services/license.service';
-import { AppState } from 'app/store';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 import { AccessCardComponent } from './access/access-card/access-card.component';
 import { AllowedAddressesCardComponent } from './allowed-addresses/allowed-addresses-card/allowed-addresses-card.component';
 import { AuditCardComponent } from './audit/audit-card/audit-card.component';
@@ -66,14 +67,10 @@ import { SystemSecurityCardComponent } from './system-security/system-security-c
 })
 export class AdvancedSettingsComponent {
   private api = inject(ApiService);
-  private store$ = inject<Store<AppState>>(Store);
   private license = inject(LicenseService);
 
   protected readonly isSystemLicensed = toSignal(this.api.call('system.security.info.fips_available'));
   protected readonly Role = Role;
   protected readonly searchableElements = advancedSettingsElements;
-  protected readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
-  protected readonly hasGlobalEncryption = toSignal(this.api.call('system.advanced.sed_global_password_is_set'));
-  protected readonly showSedCard = computed(() => this.isEnterprise() || this.hasGlobalEncryption());
   protected readonly hasFailover$ = this.license.hasFailover$;
 }

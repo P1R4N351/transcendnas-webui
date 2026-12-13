@@ -1,11 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, OnInit, signal, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { ReactiveFormsModule, NonNullableFormBuilder } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
@@ -25,8 +27,6 @@ import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service'
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { TranslateOptionsPipe } from 'app/modules/translate/translate-options/translate-options.pipe';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { AppState } from 'app/store';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 export type DiskFormResponse = (DiskUpdate & { identifier: string })[];
 
@@ -55,7 +55,6 @@ export type DiskFormResponse = (DiskUpdate & { identifier: string })[];
   ],
 })
 export class DiskFormComponent implements OnInit {
-  private store$ = inject<Store<AppState>>(Store);
   private translate = inject(TranslateService);
   private api = inject(ApiService);
   private fb = inject(NonNullableFormBuilder);
@@ -81,10 +80,6 @@ export class DiskFormComponent implements OnInit {
   readonly isLoading = signal<boolean>(false);
   readonly existingDisk = signal<Disk | null>(null);
 
-  readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
-  readonly showSedSection = computed(() => {
-    return this.isEnterprise() || (this.existingDisk()?.passwd && this.existingDisk()?.passwd !== '');
-  });
 
   constructor() {
     this.slideInRef.requireConfirmationWhen(() => {
@@ -94,9 +89,7 @@ export class DiskFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.showSedSection()) {
-      this.clearPasswordField();
-    }
+    this.clearPasswordField();
   }
 
   private setFormDisk(disk: Disk): void {

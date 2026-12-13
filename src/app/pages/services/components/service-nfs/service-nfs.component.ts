@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
 import { Validators, ReactiveFormsModule, NonNullableFormBuilder } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -96,6 +100,8 @@ export class ServiceNfsComponent implements OnInit {
     mountd_port: [null as number | null, portRangeValidator()],
     rpcstatd_port: [null as number | null, portRangeValidator()],
     rpclockd_port: [null as number | null, portRangeValidator()],
+    mountd_log: [false],
+    statd_lockd_log: [false],
     userd_manage_gids: [false],
     rdma: [false],
   });
@@ -111,6 +117,8 @@ export class ServiceNfsComponent implements OnInit {
     mountd_port: helptextServiceNfs.mountdPortTooltip,
     rpcstatd_port: helptextServiceNfs.rpcstatdPortTooltip,
     rpclockd_port: helptextServiceNfs.rpclockdPortTooltip,
+    mountd_log: helptextServiceNfs.mountdLogTooltip,
+    statd_lockd_log: helptextServiceNfs.statdLockdLogTooltip,
     userd_manage_gids: helptextServiceNfs.userdManageGids,
   };
 

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { MockComponents } from 'ng-mocks';
@@ -72,7 +76,6 @@ describe('AdvancedSettingsComponent', () => {
     providers: [
       mockApi([
         mockCall('system.security.info.fips_available', true),
-        mockCall('system.advanced.sed_global_password_is_set', false),
       ]),
       mockAuth(),
       provideMockStore({
@@ -104,7 +107,7 @@ describe('AdvancedSettingsComponent', () => {
     expect(spectator.query(AuditCardComponent)).toExist();
     expect(spectator.query(NtpServersCardComponent)).toExist();
     expect(spectator.query(AllowedAddressesCardComponent)).toExist();
-    expect(spectator.query(SelfEncryptingDriveCardComponent)).not.toExist();
+    expect(spectator.query(SelfEncryptingDriveCardComponent)).toExist();
     expect(spectator.query(IsolatedGpusCardComponent)).toExist();
     expect(spectator.query(GlobalTwoFactorAuthCardComponent)).toExist();
     expect(spectator.query(SystemSecurityCardComponent)).toExist();

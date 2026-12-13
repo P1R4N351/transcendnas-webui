@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1
+     AI-NOTICE:License=GPL-3.0-only
+     AI-NOTICE:Project=truenas-webui
+     AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <ix-modal-header
   [requiredRoles]="requiredRoles"
   [title]="'Access Settings' | translate"
@@ -13,12 +17,10 @@
           [label]="'Session Timeout' | translate"
           [tooltip]="'Time in seconds after which current user session will be disconnected. Interacting with UI extends the session.' | translate"
         ></ix-input>
-        @if (isEnterprise) {
-          <ix-checkbox
-            formControlName="ds_auth"
-            [label]="'Allow Directory Service users to access WebUI' | translate"
-          ></ix-checkbox>
-        }
+        <ix-checkbox
+          formControlName="ds_auth"
+          [label]="'Allow Directory Service users to access WebUI' | translate"
+        ></ix-checkbox>
         <ix-textarea
           formControlName="login_banner"
           [label]="'Login Banner' | translate"

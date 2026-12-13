@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { EventEmitter, Injectable, inject } from '@angular/core';
 import { sortBy } from 'lodash-es';
 import {
@@ -7,6 +11,7 @@ import {
 import { map, shareReplay } from 'rxjs/operators';
 import { languages } from 'app/constants/languages.constant';
 import { ProductType } from 'app/enums/product-type.enum';
+import { CertificateAuthority } from 'app/interfaces/certificate-authority.interface';
 import { Certificate } from 'app/interfaces/certificate.interface';
 import { Choices } from 'app/interfaces/choices.interface';
 import { Job } from 'app/interfaces/job.interface';
@@ -19,6 +24,7 @@ export class SystemGeneralService {
 
   private productType: ProductType;
   protected certificateList = 'certificate.query' as const;
+  protected caList = 'certificateauthority.query' as const;
 
   updateRunning = new EventEmitter<string>();
   updateRunningNoticeSent = new EventEmitter<string>();
@@ -66,6 +72,18 @@ export class SystemGeneralService {
 
   getCertificates(): Observable<Certificate[]> {
     return this.api.call(this.certificateList);
+  }
+
+  getCertificateAuthorities(): Observable<CertificateAuthority[]> {
+    return this.api.call(this.caList, []);
+  }
+
+  getUnsignedCertificates(): Observable<Certificate[]> {
+    return this.api.call(this.certificateList, [[['CSR', '!=', null]]]);
+  }
+
+  getUnsignedCas(): Observable<CertificateAuthority[]> {
+    return this.api.call(this.caList, [[['privatekey', '!=', null]]]);
   }
 
   getCertificateCountryChoices(): Observable<Choices> {

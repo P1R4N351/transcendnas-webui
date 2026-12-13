@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AlertPolicy } from 'app/enums/alert-policy.enum';
 import { AuthMechanism } from 'app/enums/auth-mechanism.enum';
 import { CloudsyncTransferSetting } from 'app/enums/cloudsync-transfer-setting.enum';
@@ -47,6 +51,9 @@ import {
   CertificateProfiles,
   ExtendedKeyUsageChoices,
 } from 'app/interfaces/certificate.interface';
+import {
+  CertificateAuthority, CertificateAuthorityProfiles, CertificateAuthoritySignRequest, CertificateAuthorityUpdate,
+} from 'app/interfaces/certificate-authority.interface';
 import { Choices } from 'app/interfaces/choices.interface';
 import {
   CloudBackup,
@@ -407,6 +414,16 @@ export interface ApiCallDirectory {
   'certificate.ec_curve_choices': { params: void; response: Choices };
   'certificate.extended_key_usage_choices': { params: void; response: ExtendedKeyUsageChoices };
   'certificate.query': { params: QueryParams<Certificate>; response: Certificate[] };
+
+  // Certificate Authority
+  'certificateauthority.ca_sign_csr': { params: [CertificateAuthoritySignRequest]; response: CertificateAuthority };
+  'certificateauthority.create': { params: [CertificateAuthorityUpdate]; response: CertificateAuthority };
+  'certificateauthority.delete': { params: [id: number]; response: boolean };
+  'certificateauthority.query': { params: QueryParams<CertificateAuthority>; response: CertificateAuthority[] };
+  'certificateauthority.update': {
+    params: [number, Partial<CertificateAuthorityUpdate>];
+    response: CertificateAuthority;
+  };
 
   // CloudBackup
   'cloud_backup.create': { params: [CloudBackupUpdate]; response: CloudBackup };
@@ -981,6 +998,7 @@ export interface ApiCallDirectory {
   // WebUI Crypto
   'webui.crypto.csr_profiles': { params: void; response: CertificateProfiles };
   'webui.crypto.get_certificate_domain_names': { params: [number]; response: string[] };
+  'webui.crypto.certificateauthority_profiles': { params: void; response: CertificateAuthorityProfiles };
 
   // ZFS
   'pool.snapshot.clone': { params: [CloneZfsSnapshot]; response: boolean };

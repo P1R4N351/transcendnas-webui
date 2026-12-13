@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -79,18 +83,20 @@ describe('DiskFormComponent', () => {
       store$.refreshState();
     });
 
-    it('does not show SED section', () => {
-      expect(spectator.query(byText('SED Password'))).toBeNull();
-      expect(spectator.query(byText('Clear SED Password'))).toBeNull();
+    it('shows SED controls before a password is configured', () => {
+      expect(spectator.query(byText('SED Password'))).not.toBeNull();
+      expect(spectator.query(byText('Clear SED Password'))).not.toBeNull();
     });
 
     it('sets disk settings when form is opened', async () => {
       const formValue = await form.getValues();
       expect(formValue).toEqual({
         'Advanced Power Management': 'Level 127 - Maximum power usage with Standby',
+        'Clear SED Password': false,
         Description: 'Some disk description',
         'HDD Standby': '10',
         Name: 'sdc',
+        'SED Password': '',
         Serial: 'VB9fbb6dfe-9cf26570',
       });
     });

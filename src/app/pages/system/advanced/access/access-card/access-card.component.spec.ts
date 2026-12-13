@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
@@ -23,7 +27,6 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import { AccessCardComponent } from 'app/pages/system/advanced/access/access-card/access-card.component';
 import { AccessFormComponent } from 'app/pages/system/advanced/access/access-form/access-form.component';
 import { FirstTimeWarningService } from 'app/services/first-time-warning.service';
-import { SystemGeneralService } from 'app/services/system-general.service';
 import { selectPreferences } from 'app/store/preferences/preferences.selectors';
 import { selectAdvancedConfig, selectGeneralConfig } from 'app/store/system-config/system-config.selectors';
 
@@ -97,9 +100,6 @@ describe('AccessCardComponent', () => {
         showFirstTimeWarningIfNeeded: jest.fn(() => of(true)),
       }),
       mockProvider(SlideInRef),
-      mockProvider(SystemGeneralService, {
-        isEnterprise: jest.fn(() => true),
-      }),
       mockAuth(),
     ],
   });
@@ -114,7 +114,7 @@ describe('AccessCardComponent', () => {
     expect(await lifetime.getFullText()).toBe('Session Timeout: 24 days 20 hours 31 minutes 22 seconds');
   });
 
-  it('shows whether DS users are allowed access to WebUI', async () => {
+  it('shows directory service access in the community UI', async () => {
     const allowed = (await loader.getAllHarnesses(MatListItemHarness))[1];
     expect(await allowed.getFullText()).toBe('Allow Directory Service users to access WebUI: Yes');
   });

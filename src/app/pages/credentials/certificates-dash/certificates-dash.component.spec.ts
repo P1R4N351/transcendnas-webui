@@ -1,7 +1,12 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Spectator, createComponentFactory } from '@ngneat/spectator/jest';
 import { MockComponents } from 'ng-mocks';
 import { AcmeDnsAuthenticatorListComponent } from 'app/pages/credentials/certificates-dash/acme-dns-authenticator-list/acme-dns-authenticator-list.component';
 import { CertificateListComponent } from 'app/pages/credentials/certificates-dash/certificate-list/certificate-list.component';
+import { CertificateAuthorityListComponent } from 'app/pages/credentials/certificates-dash/certificate-authority-list/certificate-authority-list.component';
 import { CertificatesDashComponent } from 'app/pages/credentials/certificates-dash/certificates-dash.component';
 import { CertificateSigningRequestsListComponent } from 'app/pages/credentials/certificates-dash/csr-list/csr-list.component';
 
@@ -12,6 +17,7 @@ describe('CertificatesDashComponent', () => {
     declarations: [
       MockComponents(
         CertificateListComponent,
+        CertificateAuthorityListComponent,
         CertificateSigningRequestsListComponent,
         AcmeDnsAuthenticatorListComponent,
       ),
@@ -25,6 +31,10 @@ describe('CertificatesDashComponent', () => {
   it('renders ix-certificate-list', () => {
     const certificateListElement = spectator.query('ix-certificate-list');
     expect(certificateListElement).toBeTruthy();
+  });
+
+  it('renders ix-certificate-authority-list', () => {
+    expect(spectator.query('ix-certificate-authority-list')).toBeTruthy();
   });
 
   it('renders ix-csr-list', () => {

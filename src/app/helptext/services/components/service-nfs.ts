@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextServiceNfs = {
@@ -33,6 +37,9 @@ export const helptextServiceNfs = {
   rpclockdPortTooltip: T('Enter a port to bind <a\
  href="https://linux.die.net/man/8/rpc.lockd"\
  target="_blank">rpc.lockd(8)</a>.'),
+
+  mountdLogTooltip: T('Log NFS mountd requests.'),
+  statdLockdLogTooltip: T('Log NFS statd and lockd requests.'),
 
   userdManageGids: T('Enable server-side management of group memberships. \
  This option allows the server to determine group IDs based on server-side lookups rather than relying solely on the information provided by the NFS client. \
