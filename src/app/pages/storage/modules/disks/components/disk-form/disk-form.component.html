@@ -32,6 +32,21 @@
 
       <mat-divider></mat-divider>
 
+      <ix-fieldset [title]="'Temperature Alerts' | translate">
+        <ix-input formControlName="critical" type="number" [label]="'Critical' | translate"></ix-input>
+        <ix-input formControlName="difference" type="number" [label]="'Difference' | translate"></ix-input>
+        <ix-input formControlName="informational" type="number" [label]="'Informational' | translate"></ix-input>
+      </ix-fieldset>
+
+      <mat-divider></mat-divider>
+
+      <ix-fieldset [title]="'S.M.A.R.T.' | translate">
+        <ix-checkbox formControlName="togglesmart" [label]="'Enable S.M.A.R.T.' | translate"></ix-checkbox>
+        <ix-input formControlName="smartoptions" [label]="'Additional S.M.A.R.T. Options' | translate"></ix-input>
+      </ix-fieldset>
+
+      <mat-divider></mat-divider>
+
       <ix-fieldset [title]="helptext.powerManagementTitle | translate">
         <ix-select
           formControlName="hddstandby"

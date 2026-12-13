@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { DiskBus } from 'app/enums/disk-bus.enum';
 import { DiskPowerLevel } from 'app/enums/disk-power-level.enum';
 import { DiskStandby } from 'app/enums/disk-standby.enum';
@@ -10,6 +14,11 @@ export interface Disk {
   advpowermgmt: DiskPowerLevel;
   bus: DiskBus;
   description: string;
+  critical: number | null;
+  difference: number | null;
+  informational: number | null;
+  togglesmart: boolean;
+  smartoptions: string;
   devname: string;
   duplicate_serial: string[];
   expiretime: string;
@@ -60,6 +69,11 @@ export interface ExtraDiskQueryOptions {
 export interface DiskUpdate {
   advpowermgmt?: DiskPowerLevel;
   description?: string;
+  critical?: number | null;
+  difference?: number | null;
+  informational?: number | null;
+  togglesmart?: boolean;
+  smartoptions?: string;
   hddstandby?: DiskStandby;
   passwd?: string;
   number?: number;

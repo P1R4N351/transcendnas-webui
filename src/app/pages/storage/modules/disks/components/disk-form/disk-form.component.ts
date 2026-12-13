@@ -3,7 +3,7 @@
 // AI-NOTICE:Project=truenas-webui
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { ChangeDetectionStrategy, Component, OnInit, signal, inject } from '@angular/core';
-import { ReactiveFormsModule, NonNullableFormBuilder } from '@angular/forms';
+import { ReactiveFormsModule, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
@@ -68,8 +68,13 @@ export class DiskFormComponent implements OnInit {
     name: [''],
     serial: [''],
     description: [''],
+    critical: [null as number | null, [Validators.min(0)]],
+    difference: [null as number | null, [Validators.min(0)]],
+    informational: [null as number | null, [Validators.min(0)]],
     hddstandby: [null as DiskStandby | null],
     advpowermgmt: [null as DiskPowerLevel | null],
+    togglesmart: [true],
+    smartoptions: [''],
     passwd: [''],
     clear_pw: [false],
   });
@@ -129,6 +134,11 @@ export class DiskFormComponent implements OnInit {
     delete transformedValue.clear_pw;
     delete transformedValue.name;
     delete transformedValue.serial;
+
+    for (const field of ['critical', 'difference', 'informational'] as const) {
+      const value = transformedValue[field];
+      transformedValue[field] = value == null ? null : Number(value);
+    }
 
     return transformedValue;
   }
