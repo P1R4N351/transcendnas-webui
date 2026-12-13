@@ -4,7 +4,6 @@
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Injectable } from '@angular/core';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { BehaviorSubject, of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -15,18 +14,17 @@ import { iconMarker } from 'app/modules/ix-icon/icon-marker.util';
 import { SystemGeneralService } from 'app/services/system-general.service';
 import { AppState } from 'app/store';
 import { selectIsHaLicensed } from 'app/store/ha-info/ha-info.selectors';
-import { selectHasEnclosureSupport, waitForSystemInfo } from 'app/store/system-info/system-info.selectors';
+import { selectHasEnclosureSupport } from 'app/store/system-info/system-info.selectors';
 
-@UntilDestroy()
 @Injectable({
   providedIn: 'root',
 })
 export class NavigationService {
   readonly hasFailover$ = this.store$.select(selectIsHaLicensed);
   readonly hasEnclosure$ = this.store$.select(selectHasEnclosureSupport);
-  readonly hasVms$ = new BehaviorSubject(false);
-  readonly hasApps$ = new BehaviorSubject(false);
-  readonly hasInstances$ = new BehaviorSubject(false);
+  readonly hasVms$ = new BehaviorSubject(true);
+  readonly hasApps$ = new BehaviorSubject(true);
+  readonly hasInstances$ = new BehaviorSubject(true);
 
   readonly menuItems: MenuItem[] = [
     {
@@ -150,26 +148,5 @@ export class NavigationService {
     private store$: Store<AppState>,
     private systemGeneralService: SystemGeneralService,
     private authService: AuthService,
-  ) {
-    this.checkForEnterpriseLicenses();
-  }
-
-  private checkForEnterpriseLicenses(): void {
-    if (this.systemGeneralService.getProductType() !== ProductType.Enterprise) {
-      this.hasVms$.next(true);
-      this.hasApps$.next(true);
-      this.hasInstances$.next(true);
-      return;
-    }
-
-    this.store$.pipe(waitForSystemInfo, untilDestroyed(this))
-      .subscribe((systemInfo) => {
-        // Match the backend's appliance license prerequisite. Individual
-        // Apps, VM, and Instance feature entitlements are not required.
-        const hasApplianceLicense = Boolean(systemInfo.license);
-        this.hasVms$.next(hasApplianceLicense);
-        this.hasApps$.next(hasApplianceLicense);
-        this.hasInstances$.next(hasApplianceLicense);
-      });
-  }
+  ) {}
 }
