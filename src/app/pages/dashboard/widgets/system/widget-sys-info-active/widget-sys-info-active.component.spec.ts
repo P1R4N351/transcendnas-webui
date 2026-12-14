@@ -129,6 +129,32 @@ describe('WidgetSysInfoActiveComponent', () => {
     ]);
   });
 
+  it('shows the supporter badge below Uptime only for verified local status', async () => {
+    expect(spectator.query('.supporter-row')).not.toExist();
+
+    systemInfo$.next({
+      isLoading: false,
+      error: null,
+      value: { ...systemInfo, supporter_status: { verified: true } },
+    });
+    spectator.detectChanges();
+
+    const row = spectator.query('.supporter-row');
+    expect(row).toHaveText('geNASis supporter');
+    expect(row.querySelector('img')).toHaveAttribute('src', 'assets/images/supporter-badge-genesis-selected.png');
+    expect(row.previousElementSibling?.textContent).toContain('Uptime:');
+
+    systemInfo$.next({
+      isLoading: false,
+      error: null,
+      value: { ...systemInfo, supporter_status: { verified: false } },
+    });
+    spectator.detectChanges();
+    expect(spectator.query('.supporter-row')).not.toExist();
+
+    systemInfo$.next({ isLoading: false, error: null, value: systemInfo });
+  });
+
   it('checks Uptime changed over time', () => {
     jest.useFakeTimers();
 
