@@ -29,18 +29,22 @@ export class NvmeOfService {
       this.isRdmaCapable(),
     ])
       .pipe(
-        map(([hasFibreChannel, isRdmaCapable]) => {
+        switchMap(([hasFibreChannel, isRdmaCapable]) => {
           const transports = [NvmeOfTransportType.Tcp];
-
-          if (hasFibreChannel) {
-            transports.push(NvmeOfTransportType.FibreChannel);
-          }
-
           if (isRdmaCapable) {
             transports.push(NvmeOfTransportType.Rdma);
           }
+          if (!hasFibreChannel) {
+            return of(transports);
+          }
 
-          return transports;
+          // Hardware capability alone does not mean the NVMe target has a usable FC address.
+          return this.api.call('nvmet.port.transport_address_choices', [NvmeOfTransportType.FibreChannel]).pipe(
+            map((addresses) => Object.keys(addresses).length > 0
+              ? [NvmeOfTransportType.Tcp, NvmeOfTransportType.FibreChannel, ...transports.slice(1)]
+              : transports),
+            catchError(() => of(transports)),
+          );
         }),
         take(1),
       );

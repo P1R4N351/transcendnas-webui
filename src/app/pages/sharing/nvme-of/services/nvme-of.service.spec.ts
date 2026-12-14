@@ -26,6 +26,7 @@ describe('NvmeOfService', () => {
         mockCall('nvmet.host_subsys.create'),
         mockCall('rdma.capable_protocols', [RdmaProtocolName.Nvmet]),
         mockCall('fc.capable', false),
+        mockCall('nvmet.port.transport_address_choices', {}),
         mockCall('nvmet.port_subsys.delete'),
       ]),
     ],
@@ -97,8 +98,19 @@ describe('NvmeOfService', () => {
       expect(transports).toEqual([NvmeOfTransportType.Tcp, NvmeOfTransportType.Rdma]);
     });
 
-    it('includes Fibre Channel when the backend reports capable hardware', async () => {
+    it('does not offer Fibre Channel when target address choices are unavailable', async () => {
       spectator.inject(MockApiService).mockCall('fc.capable', true);
+
+      const transports = await firstValueFrom(spectator.service.getSupportedTransports());
+
+      expect(transports).toEqual([NvmeOfTransportType.Tcp, NvmeOfTransportType.Rdma]);
+    });
+
+    it('includes Fibre Channel when hardware and target address choices are available', async () => {
+      spectator.inject(MockApiService).mockCall('fc.capable', true);
+      spectator.inject(MockApiService).mockCall('nvmet.port.transport_address_choices', {
+        'nn-0x20000025b500a123': 'nn-0x20000025b500a123',
+      });
 
       const transports = await firstValueFrom(spectator.service.getSupportedTransports());
 
