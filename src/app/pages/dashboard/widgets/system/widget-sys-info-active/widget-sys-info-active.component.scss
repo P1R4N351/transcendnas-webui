@@ -8,8 +8,16 @@
   align-items: center;
   display: inline-flex;
   gap: 8px;
+}
+
+.supporter-badges {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
 
   img {
+    flex: 0 0 auto;
     height: 28px;
     width: 28px;
   }

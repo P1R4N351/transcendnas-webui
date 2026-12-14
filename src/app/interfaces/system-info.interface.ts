@@ -30,8 +30,8 @@ export interface SystemInfo {
   version: string;
   remote_info?: SystemInfo;
   codename: Codename;
-  // Supplied by local middleware only after it verifies a persisted signed receipt.
-  supporter_status?: { verified: boolean };
+  // Supplied by local middleware only after it verifies each persisted signed receipt.
+  supporter_status?: { badges: { kind: 'supporter' }[] };
 }
 
 export interface SystemLicense {
