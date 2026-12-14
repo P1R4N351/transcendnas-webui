@@ -87,9 +87,16 @@ describe('TrainCardComponent', () => {
   });
 
   it('saves the selected update profile and refreshes eligible trains', () => {
+    jest.spyOn(spectator.inject(TrainService), 'getTrains').mockReturnValue(of({
+      trains: { 'new train': { sequence: '', description: 'geNASis [release] [developer]' } },
+      current: 'new train',
+      selected: 'new train',
+    } as SystemUpdateTrains));
     spectator.component.form.controls.profile.setValue('DEVELOPER');
 
     expect(spectator.inject(ApiService).call).toHaveBeenCalledWith('update.set_profile', ['DEVELOPER']);
     expect(spectator.inject(TrainService).getTrains).toHaveBeenCalledTimes(2);
+    expect(spectator.component.singleDescription).toBe('geNASis [release] [developer]');
+    expect(spectator.inject(TrainService).currentTrainDescription$.value).toBe('genasis [release] [developer]');
   });
 });
