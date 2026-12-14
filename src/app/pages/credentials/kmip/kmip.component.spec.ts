@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { HarnessLoader, parallel } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -181,7 +186,7 @@ describe('KmipComponent', () => {
     });
   });
 
-  it('checks no "Manage SED Passwords" checkbox are present when community edition', async () => {
+  it('shows Manage SED Passwords in Community Edition', async () => {
     const store$ = spectator.inject(MockStore);
     store$.overrideSelector(selectIsEnterprise, false);
     store$.refreshState();
@@ -189,6 +194,6 @@ describe('KmipComponent', () => {
     const checkboxes = await loader.getAllHarnesses(IxCheckboxHarness);
     const checkLabels = await parallel(() => checkboxes.map((control) => control.getLabelText()));
 
-    expect(checkLabels.find((label) => label === 'Manage SED Passwords')).not.toExist();
+    expect(checkLabels).toContain('Manage SED Passwords');
   });
 });
