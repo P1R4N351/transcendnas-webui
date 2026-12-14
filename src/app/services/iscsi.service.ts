@@ -1,10 +1,12 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { Injectable } from '@angular/core';
-import { Store } from '@ngrx/store';
 import {
-  BehaviorSubject,
-  combineLatest, distinctUntilChanged, filter, map, Observable,
+  BehaviorSubject, distinctUntilChanged, filter, Observable,
 } from 'rxjs';
-import { LicenseFeature } from 'app/enums/license-feature.enum';
 import { Choices } from 'app/interfaces/choices.interface';
 import { IscsiGlobalSession } from 'app/interfaces/iscsi-global-config.interface';
 import {
@@ -16,8 +18,6 @@ import {
 } from 'app/interfaces/iscsi.interface';
 import { AuthService } from 'app/modules/auth/auth.service';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { AppState } from 'app/store';
-import { waitForSystemInfo } from 'app/store/system-info/system-info.selectors';
 
 @Injectable({
   providedIn: 'root',
@@ -28,7 +28,6 @@ export class IscsiService {
   constructor(
     protected api: ApiService,
     protected auth: AuthService,
-    private store$: Store<AppState>,
   ) {}
 
   listenForDataRefresh(): Observable<IscsiTarget | null> {
@@ -80,14 +79,6 @@ export class IscsiService {
   }
 
   hasFibreChannel(): Observable<boolean> {
-    return combineLatest([
-      this.store$.pipe(
-        waitForSystemInfo,
-        map((systemInfo) => systemInfo.license?.features?.includes(LicenseFeature.FibreChannel)),
-      ),
-      this.api.call('fc.capable'),
-    ]).pipe(
-      map(([hasFibreChannel, isFcCapable]) => hasFibreChannel && isFcCapable),
-    );
+    return this.api.call('fc.capable');
   }
 }

@@ -1,8 +1,13 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
 import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 import { KiB } from 'app/constants/bytes.constant';
 import { mockCall, mockApi } from 'app/core/testing/utils/mock-api.utils';
@@ -15,7 +20,6 @@ import {
   DatasetSync,
 } from 'app/enums/dataset.enum';
 import { DeduplicationSetting } from 'app/enums/deduplication-setting.enum';
-import { LicenseFeature } from 'app/enums/license-feature.enum';
 import { OnOff } from 'app/enums/on-off.enum';
 import { ProductType } from 'app/enums/product-type.enum';
 import { inherit } from 'app/enums/with-inherit.enum';
@@ -407,25 +411,10 @@ describe('OtherOptionsSectionComponent', () => {
       );
     });
 
-    it('does not show deduplication field on Enterprise systems that do not have a dedup license', async () => {
+    it('shows deduplication on Enterprise hardware without a support-license feature', async () => {
       const systemGeneralService = spectator.inject(SystemGeneralService);
       jest.spyOn(systemGeneralService, 'getProductType').mockReturnValue(ProductType.Enterprise);
-      const store$ = spectator.inject(MockStore);
-      store$.overrideSelector(selectSystemInfo, {
-        license: {
-          features: [],
-        },
-      });
       spectator.component.ngOnInit();
-      expect(await form.getLabels()).not.toContain('ZFS Deduplication');
-
-      store$.overrideSelector(selectSystemInfo, {
-        license: {
-          features: [LicenseFeature.Dedup],
-        },
-      });
-      spectator.component.ngOnInit();
-
       expect(await form.getLabels()).toContain('ZFS Deduplication');
     });
   });
