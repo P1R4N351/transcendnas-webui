@@ -1,8 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef, Component, computed, Inject,
-  OnInit,
-  signal,
+  ChangeDetectorRef, Component, Inject,
 } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
@@ -18,7 +20,6 @@ import { choicesToOptions } from 'app/helpers/operators/options.operators';
 import { WINDOW } from 'app/helpers/window.helper';
 import { helptextSystemGeneral as helptext } from 'app/helptext/system/general';
 import { SystemGeneralConfig, SystemGeneralConfigUpdate } from 'app/interfaces/system-config.interface';
-import { SystemSecurityConfig } from 'app/interfaces/system-security-config.interface';
 import { DialogService } from 'app/modules/dialog/dialog.service';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
 import { IxCheckboxComponent } from 'app/modules/forms/ix-forms/components/ix-checkbox/ix-checkbox.component';
@@ -66,10 +67,9 @@ import { waitForGeneralConfig } from 'app/store/system-config/system-config.sele
     TranslateModule,
   ],
 })
-export class GuiFormComponent implements OnInit {
+export class GuiFormComponent {
   isFormLoading = true;
   configData: SystemGeneralConfig;
-  protected isStigMode = signal(false);
 
   formGroup = this.fb.nonNullable.group({
     theme: ['', [Validators.required]],
@@ -80,7 +80,6 @@ export class GuiFormComponent implements OnInit {
     ui_httpsport: [null as number | null, [Validators.required, Validators.min(1), Validators.max(65535)]],
     ui_httpsprotocols: [[] as string[], [Validators.required]],
     ui_httpsredirect: [false],
-    usage_collection: [false, [Validators.required]],
     ui_consolemsg: [false, [Validators.required]],
   });
 
@@ -93,14 +92,6 @@ export class GuiFormComponent implements OnInit {
   };
 
   readonly helptext = helptext;
-
-  protected usageCollectionTooltip = computed(() => {
-    if (this.isStigMode()) {
-      return this.translate.instant(helptext.usage_collection.stigModeTooltip);
-    }
-
-    return this.translate.instant(helptext.usage_collection.tooltip);
-  });
 
   constructor(
     private fb: FormBuilder,
@@ -127,20 +118,6 @@ export class GuiFormComponent implements OnInit {
     this.setupThemePreview();
   }
 
-  ngOnInit(): void {
-    this.api.call('system.security.config').pipe(
-      this.errorHandler.catchError(),
-      untilDestroyed(this),
-    ).subscribe((config: SystemSecurityConfig) => {
-      const isStigMode = config.enable_gpos_stig;
-      this.isStigMode.set(isStigMode);
-
-      if (isStigMode) {
-        this.formGroup.controls.usage_collection.disable();
-      }
-    });
-  }
-
   replaceHrefWhenWsConnected(href: string): void {
     this.wsStatus.isConnected$.pipe(untilDestroyed(this)).subscribe((isConnected) => {
       if (isConnected) {
@@ -157,10 +134,6 @@ export class GuiFormComponent implements OnInit {
       ui_certificate: parseInt(values.ui_certificate),
     };
     delete params.theme;
-
-    if (this.isStigMode()) {
-      delete params.usage_collection;
-    }
 
     (
       !this.configData.ui_httpsredirect && values.ui_httpsredirect
@@ -285,7 +258,6 @@ export class GuiFormComponent implements OnInit {
         ui_httpsport: config.ui_httpsport,
         ui_httpsprotocols: config.ui_httpsprotocols,
         ui_httpsredirect: config.ui_httpsredirect,
-        usage_collection: config.usage_collection,
         ui_consolemsg: config.ui_consolemsg,
       });
       this.isFormLoading = false;
