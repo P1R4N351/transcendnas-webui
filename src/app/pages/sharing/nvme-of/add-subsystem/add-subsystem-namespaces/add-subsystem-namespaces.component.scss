@@ -1,0 +1,25 @@
+/* AI-NOTICE:Schema-Version=0.1 */
+/* AI-NOTICE:License=GPL-3.0-only */
+/* AI-NOTICE:Project=genasis */
+/* AI-NOTICE:Repository=https:/*github.com/pi0n00r/truenas-webui */
+.section-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.empty-state {
+  font-style: italic;
+}
+
+.namespace {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+
+  ix-icon {
+    height: 20px;
+    width: 20px;
+  }
+}

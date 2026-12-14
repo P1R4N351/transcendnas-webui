@@ -1,0 +1,70 @@
+<!-- AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
+@if (noHostsExist() && !showAllowAnyHost()) {
+  <button
+    *ixRequiresRoles="requiredRoles"
+    mat-button
+    type="button"
+    [ixTest]="'add-host'"
+    (click)="openHostForm()"
+  >
+    {{ 'Add' | translate }}
+  </button>
+}
+@else {
+  <button
+    *ixRequiresRoles="requiredRoles"
+    mat-button
+    type="button"
+    [ixTest]="'add-host'"
+    [matMenuTriggerFor]="addMenu"
+  >
+    {{ 'Add' | translate }}
+
+    <ix-icon name="mdi-menu-down"></ix-icon>
+  </button>
+
+  <mat-menu #addMenu="matMenu">
+    @for (host of unusedHosts(); track host.id) {
+      <button
+        mat-menu-item
+        [ixTest]="['add-host', host.hostnqn]"
+        (click)="selectHost(host)"
+      >
+        {{ host.hostnqn }}
+      </button>
+    }
+
+    @if (unusedHosts().length) {
+      <mat-divider></mat-divider>
+    }
+
+    <button
+      mat-menu-item
+      ixTest="create-new-host"
+      (click)="openHostForm()"
+    >
+      {{ 'Create New' | translate }}
+    </button>
+
+    <button
+      mat-menu-item
+      ixTest="manage-hosts"
+      (click)="manageHosts()"
+    >
+      {{ 'Manage Hosts' | translate }}
+    </button>
+
+    @if (showAllowAnyHost()) {
+      <button
+        mat-menu-item
+        ixTest="allow-all-hosts"
+        (click)="allowAllHosts()"
+      >
+        {{ 'Allow all hosts' | translate }}
+      </button>
+    }
+  </mat-menu>
+}
