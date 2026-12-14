@@ -1,9 +1,10 @@
+<!-- AI-NOTICE:Schema-Version=0.1; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui -->
 <mat-card [class]="['card', size()]">
   <mat-card-content class="card-content">
     <div [class]="['container', size()]">
       <div class="content-left fn-theme-contrast-lighter">
         <div class="product-logo-container">
-          <ix-icon [name]="isIxHardware() ? iconMarker('ix-truenas-logo') : iconMarker('ix-truenas-logo-type')" [fullSize]="true"></ix-icon>
+          <span class="genasis-brand">geNASis</span>
         </div>
 
         <ix-product-image
@@ -83,13 +84,7 @@
           <mat-list-item>
             <strong>{{ 'Edition' | translate }}:</strong>
             @if (isLoaded()) {
-              <span>
-                @if (isEnterprise()) {
-                  {{ 'Enterprise' | translate }}
-                } @else {
-                  {{ 'Community' | translate }}
-                }
-              </span>
+              <span>Planet Forbidden</span>
             } @else {
               <ng-container *ngTemplateOutlet="skeletonLoader"></ng-container>
             }

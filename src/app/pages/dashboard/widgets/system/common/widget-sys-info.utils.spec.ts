@@ -1,9 +1,17 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Codename } from 'app/enums/codename.enum';
 import {
   getProductEnclosure, getProductImageSrc, getServerProduct, getSystemVersion,
 } from 'app/pages/dashboard/widgets/system/common/widget-sys-info.utils';
 
 describe('getSystemVersion', () => {
+  it('shows the Golden Gate release name for a 26.1.0 build', () => {
+    expect(getSystemVersion('26.1.0-GoldenGate.1', Codename.Goldeye)).toBe('Golden Gate 26.1.0');
+  });
+
   it('should return the correct system version when valid input is provided', () => {
     expect(getSystemVersion('TrueNAS-COMMUNITY_EDITION-25.10.0-MASTER-20250126-184805', Codename.Goldeye)).toBe(
       'Goldeye-25.10.0-MASTER-20250126-184805',

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 @import 'scss-imports/cssvars';
 
 .card {
@@ -217,6 +221,12 @@
 .product-logo-container {
   min-height: 87px;
   padding: 16px 32px;
+
+  .genasis-brand {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 }
 
 .card-action-container {
