@@ -1,8 +1,12 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=GPL-3.0-only
+# AI-NOTICE:Project=truenas-webui
+# AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 Source: truenas-webui
 Section: web
 Priority: optional
 Maintainer: Kris Moore <kris@ixsystems.com>
-Build-Depends: debhelper (>=10), debhelper-compat (= 12), make (>= 4.2.1), ca-certificates, yarn
+Build-Depends: debhelper (>=10), debhelper-compat (= 12), make (>= 4.2.1), ca-certificates
 Standards-Version: 4.0.0
 
 Package: truenas-webui
