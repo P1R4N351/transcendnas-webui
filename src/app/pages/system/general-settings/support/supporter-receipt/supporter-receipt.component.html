@@ -1,0 +1,37 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+-->
+<ix-modal-header
+  [requiredRoles]="requiredRoles"
+  [title]="'Import supporter receipt' | translate"
+  [loading]="isFormLoading"
+></ix-modal-header>
+
+<mat-card>
+  <mat-card-content>
+    <form class="ix-form-container" [formGroup]="form" (submit)="onSubmit()">
+      <ix-fieldset>
+        <ix-textarea
+          [formControlName]="receipt.fcName"
+          [label]="receipt.label | translate"
+          [required]="true"
+        ></ix-textarea>
+      </ix-fieldset>
+      <ix-form-actions>
+        <button
+          *ixRequiresRoles="requiredRoles"
+          mat-button
+          type="submit"
+          color="primary"
+          ixTest="import-receipt"
+          [disabled]="form.invalid || isFormLoading"
+        >
+          {{ 'Verify and import' | translate }}
+        </button>
+      </ix-form-actions>
+    </form>
+  </mat-card-content>
+</mat-card>
