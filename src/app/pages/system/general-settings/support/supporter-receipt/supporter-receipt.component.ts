@@ -48,7 +48,7 @@ import { systemInfoUpdated } from 'app/store/system-info/system-info.actions';
 })
 export class SupporterReceiptComponent {
   protected readonly requiredRoles = [Role.FullAdmin];
-  protected readonly receipt = { fcName: 'receipt', label: 'Signed supporter receipt' };
+  protected readonly receipt = { fcName: 'receipt', label: 'Signed supporter receipt or revocation' };
   protected readonly form = this.fb.nonNullable.group({
     receipt: ['', Validators.required],
   });
@@ -65,17 +65,20 @@ export class SupporterReceiptComponent {
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {}
 
-  onSubmit(): void {
+  onSubmit(kind: 'receipt' | 'revocation'): void {
     if (this.form.invalid || this.isFormLoading) {
       return;
     }
     this.isFormLoading = true;
-    const receipt = this.form.controls.receipt.value.trim();
-    this.api.call('supporter.import_receipts', [[receipt]]).pipe(untilDestroyed(this)).subscribe({
+    const record = this.form.controls.receipt.value.trim();
+    const request = kind === 'receipt'
+      ? this.api.call('supporter.import_receipts', [[record]])
+      : this.api.call('supporter.import_revocations', [[record]]);
+    request.pipe(untilDestroyed(this)).subscribe({
       next: (status) => {
         this.isFormLoading = false;
         this.store.dispatch(systemInfoUpdated());
-        this.snackbar.success(this.translate.instant('Verified supporter badges: {count}', {
+        this.snackbar.success(this.translate.instant('Verified supporter badges remaining: {count}', {
           count: status.badges.length,
         }));
         this.slideInRef.close({ response: true, error: null });
