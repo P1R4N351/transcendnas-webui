@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { enableProdMode } from '@angular/core';
 import { MockEnclosureScenario } from 'app/core/testing/mock-enclosure/enums/mock-enclosure.enum';
 import { EnclosureModel } from 'app/enums/enclosure-model.enum';
@@ -8,7 +12,7 @@ import {
 export const environment: WebUiEnvironment = {
   environmentVersion,
   remote,
-  buildYear: 2025,
+  buildYear: 2026,
   production: true,
   sentryPublicDsn,
   mockConfig: {
