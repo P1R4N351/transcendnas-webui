@@ -21,6 +21,7 @@ export interface DockerAddressPool {
 
 export interface DockerConfigUpdate {
   pool?: string | null;
+  migrate_applications?: boolean;
   nvidia?: boolean;
   address_pools?: DockerAddressPool[];
   enable_image_updates?: boolean;
