@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
@@ -35,10 +39,10 @@ export class EulaEffects {
     return this.api.call('truenas.get_eula').pipe(
       switchMap((eula) => {
         return this.dialogService.confirm({
-          title: this.translate.instant('End User License Agreement - TrueNAS'),
+          title: this.translate.instant('License information'),
           message: eula,
           hideCheckbox: true,
-          buttonText: this.translate.instant('I Agree'),
+          buttonText: this.translate.instant('Continue'),
           hideCancel: true,
         });
       }),

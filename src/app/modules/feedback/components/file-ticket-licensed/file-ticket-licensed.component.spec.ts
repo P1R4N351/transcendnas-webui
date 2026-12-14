@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule, ValidationErrors } from '@angular/forms';
@@ -87,8 +91,8 @@ describe('FileTicketLicensedFormComponent', () => {
     expect(window.open).toHaveBeenCalledWith('https://www.truenas.com/docs/hub/');
   });
 
-  it('redirects to eula page when EULA is pressed', async () => {
-    const button = await loader.getHarness(MatButtonHarness.with({ text: 'EULA' }));
+  it('opens license information when Licenses is pressed', async () => {
+    const button = await loader.getHarness(MatButtonHarness.with({ text: 'Licenses' }));
     await button.click();
 
     expect(spectator.inject(Router).navigate).toHaveBeenCalledWith(['system', 'support', 'eula']);

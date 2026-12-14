@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Routes } from '@angular/router';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { ServicesComponent } from 'app/pages/services/services.component';
@@ -126,7 +130,7 @@ export const systemRoutes: Routes = [
         }, {
           path: 'eula',
           component: EulaComponent,
-          data: { title: T('EULA'), breadcrumb: null },
+          data: { title: T('License information'), breadcrumb: null },
         },
       ],
     }, {
