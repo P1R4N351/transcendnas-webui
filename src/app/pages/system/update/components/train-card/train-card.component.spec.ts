@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -9,6 +14,7 @@ import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { SystemSecurityConfig } from 'app/interfaces/system-security-config.interface';
 import { SystemUpdateTrains } from 'app/interfaces/system-update.interface';
 import { IxFormHarness } from 'app/modules/forms/ix-forms/testing/ix-form.harness';
+import { ApiService } from 'app/modules/websocket/api.service';
 import { TrainCardComponent } from 'app/pages/system/update/components/train-card/train-card.component';
 import { TrainService } from 'app/pages/system/update/services/train.service';
 import { UpdateService } from 'app/pages/system/update/services/update.service';
@@ -27,6 +33,12 @@ describe('TrainCardComponent', () => {
       mockAuth(),
       mockApi([
         mockCall('system.security.config', { enable_gpos_stig: false, enable_fips: false } as SystemSecurityConfig),
+        mockCall('update.get_profile', 'GENERAL'),
+        mockCall('update.profile_choices', {
+          DEVELOPER: { name: 'Developer', description: 'Development releases.' },
+          GENERAL: { name: 'General', description: 'Field-tested releases.' },
+        }),
+        mockCall('update.set_profile', true),
       ]),
       mockProvider(TrainService, {
         getAutoDownload: jest.fn(() => of(false)),
@@ -72,5 +84,12 @@ describe('TrainCardComponent', () => {
     });
 
     expect(spectator.inject(TrainService).toggleAutoCheck).toHaveBeenCalledWith(true);
+  });
+
+  it('saves the selected update profile and refreshes eligible trains', () => {
+    spectator.component.form.controls.profile.setValue('DEVELOPER');
+
+    expect(spectator.inject(ApiService).call).toHaveBeenCalledWith('update.set_profile', ['DEVELOPER']);
+    expect(spectator.inject(TrainService).getTrains).toHaveBeenCalledTimes(2);
   });
 });

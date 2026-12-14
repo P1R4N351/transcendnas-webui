@@ -260,7 +260,7 @@ import { SystemSecurityConfig } from 'app/interfaces/system-security-config.inte
 import {
   SystemUpdate,
   SystemUpdateChange,
-  SystemUpdateTrains,
+  SystemUpdateTrains, UpdateProfileChoices,
 } from 'app/interfaces/system-update.interface';
 import {
   TrueCommandConfig, TrueCommandUpdateResponse,
@@ -924,9 +924,12 @@ export interface ApiCallDirectory {
   // Update
   'update.check_available': { params: void; response: SystemUpdate };
   'update.get_auto_download': { params: void; response: boolean };
+  'update.get_profile': { params: void; response: string };
+  'update.profile_choices': { params: void; response: UpdateProfileChoices };
   'update.get_pending': { params: void; response: SystemUpdateChange[] };
   'update.get_trains': { params: void; response: SystemUpdateTrains };
   'update.set_auto_download': { params: [boolean]; response: void };
+  'update.set_profile': { params: [profile: string]; response: boolean };
   'update.set_train': { params: [train: string]; response: void };
 
   // UPS
