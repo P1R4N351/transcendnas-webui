@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1 -->
+<!-- AI-NOTICE:License=GPL-3.0-only -->
+<!-- AI-NOTICE:Project=genasis -->
+<!-- AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <ix-modal-header
   [title]="'GUI Settings' | translate"
   [loading]="isFormLoading"
@@ -76,12 +80,6 @@
       </ix-fieldset>
 
       <ix-fieldset [title]="helptext.fieldset_other | translate">
-        <ix-checkbox
-          formControlName="usage_collection"
-          [label]="helptext.usage_collection.label | translate"
-          [tooltip]="usageCollectionTooltip()"
-        ></ix-checkbox>
-
         <ix-checkbox
           formControlName="ui_consolemsg"
           [label]="helptext.ui_consolemsg.label | translate"

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSystemGeneral = {
@@ -100,12 +104,6 @@ export const helptextSystemGeneral = {
   time_format: {
     placeholder: T('Time Format'),
     tooltip: T('Choose a time format.'),
-  },
-
-  usage_collection: {
-    label: T('Usage collection'),
-    tooltip: T('Enable sending anonymous usage statistics to iXsystems.'),
-    stigModeTooltip: T('This option is disabled in STIG mode.'),
   },
 
   ui_consolemsg: {

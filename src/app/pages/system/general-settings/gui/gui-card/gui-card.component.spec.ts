@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader, parallel } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
@@ -69,7 +73,6 @@ describe('GuiCardComponent', () => {
       'Web Interface HTTPS Port: 443',
       'HTTPS Protocols: TLSv1.2, TLSv1.3',
       'Web Interface HTTP -> HTTPS Redirect: Disabled',
-      'Usage collection: Enabled',
       'Show Console Messages: Disabled',
     ]);
   });
