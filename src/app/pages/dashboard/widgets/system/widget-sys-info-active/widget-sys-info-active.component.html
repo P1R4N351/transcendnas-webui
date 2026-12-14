@@ -169,10 +169,13 @@
           @if (systemInfo()?.supporter_status?.badges?.length) {
             <mat-list-item class="supporter-row">
               <span class="supporter-badge">
-                {{ 'geNASis supporter' | translate }}
-                <span class="supporter-badges" role="img" [attr.aria-label]="('Supporter badges' | translate) + ': ' + systemInfo()?.supporter_status?.badges?.length">
+                {{ 'geNASis badges' | translate }}
+                <span class="supporter-badges" role="group" [attr.aria-label]="('geNASis badges' | translate) + ': ' + systemInfo()?.supporter_status?.badges?.length">
                   @for (badge of systemInfo()?.supporter_status?.badges ?? []; track $index) {
-                    <img src="assets/images/supporter-badge-genesis.svg" alt="" aria-hidden="true" />
+                    <img
+                      [src]="badge.kind === 'contributor' ? 'assets/images/contributor-badge-planet-forbidden.svg' : 'assets/images/supporter-badge-genesis.svg'"
+                      [alt]="badge.kind === 'contributor' ? ('Planet Forbidden contributor badge' | translate) : ('geNASis supporter badge' | translate)"
+                    />
                   }
                 </span>
               </span>

@@ -31,7 +31,7 @@ export interface SystemInfo {
   remote_info?: SystemInfo;
   codename: Codename;
   // Supplied by local middleware only after it verifies each persisted signed receipt.
-  supporter_status?: { badges: { kind: 'supporter' }[] };
+  supporter_status?: { badges: { kind: 'supporter' | 'contributor' }[] };
 }
 
 export interface SystemLicense {

@@ -136,15 +136,18 @@ describe('WidgetSysInfoActiveComponent', () => {
     systemInfo$.next({
       isLoading: false,
       error: null,
-      value: { ...systemInfo, supporter_status: { badges: [{ kind: 'supporter' }, { kind: 'supporter' }] } },
+      value: { ...systemInfo, supporter_status: { badges: [{ kind: 'supporter' }, { kind: 'contributor' }] } },
     });
     spectator.detectChanges();
 
     const row = spectator.query('.supporter-row');
-    expect(row).toHaveText('geNASis supporter');
+    expect(row).toHaveText('geNASis badges');
     expect(row.querySelectorAll('img')).toHaveLength(2);
     expect(row.querySelectorAll('img')[0]).toHaveAttribute('src', 'assets/images/supporter-badge-genesis.svg');
-    expect(row.querySelector('.supporter-badges')).toHaveAttribute('aria-label', 'Supporter badges: 2');
+    expect(row.querySelectorAll('img')[1]).toHaveAttribute('src', 'assets/images/contributor-badge-planet-forbidden.svg');
+    expect(row.querySelectorAll('img')[0]).toHaveAttribute('alt', 'geNASis supporter badge');
+    expect(row.querySelectorAll('img')[1]).toHaveAttribute('alt', 'Planet Forbidden contributor badge');
+    expect(row.querySelector('.supporter-badges')).toHaveAttribute('aria-label', 'geNASis badges: 2');
     expect(row.previousElementSibling?.textContent).toContain('Uptime:');
 
     systemInfo$.next({
