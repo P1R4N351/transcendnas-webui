@@ -3,12 +3,10 @@
 // AI-NOTICE:Project=truenas-webui
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { UiSearchDirective } from 'app/directives/ui-search.directive';
 import { Role } from 'app/enums/role.enum';
 import { PageHeaderComponent } from 'app/modules/page-header/page-title-header/page-header.component';
-import { ApiService } from 'app/modules/websocket/api.service';
 import { advancedSettingsElements } from 'app/pages/system/advanced/advanced-settings.elements';
 import { AccessCardComponent } from './access/access-card/access-card.component';
 import { AllowedAddressesCardComponent } from './allowed-addresses/allowed-addresses-card/allowed-addresses-card.component';
@@ -56,9 +54,6 @@ import { SystemSecurityCardComponent } from './system-security/system-security-c
   ],
 })
 export class AdvancedSettingsComponent {
-  protected readonly isSystemLicensed = toSignal(this.api.call('system.security.info.fips_available'));
   protected readonly Role = Role;
   protected readonly searchableElements = advancedSettingsElements;
-
-  constructor(private api: ApiService) {}
 }

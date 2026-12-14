@@ -124,6 +124,7 @@ describe('PrivilegeFormComponent', () => {
         roles: [Role.SharingAdmin],
         web_shell: true,
       }]);
+      expect(api.call).toHaveBeenCalledWith('system.general.update', [{ ds_auth: true }]);
     });
   });
 

@@ -82,7 +82,7 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
   readonly advancedModeChange = output();
   readonly formValidityChange = output<boolean>();
 
-  hasDeduplication = false;
+  hasDeduplication = true;
   hasRecordsizeWarning = false;
   wasDedupChecksumWarningShown = false;
   minimumRecommendedRecordsize = '128K' as DatasetRecordSize;
@@ -189,7 +189,6 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
   }
 
   ngOnInit(): void {
-    this.checkIfDedupIsSupported();
 
     this.form.controls.acltype.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.updateAclMode();
@@ -218,11 +217,6 @@ export class OtherOptionsSectionComponent implements OnInit, OnChanges {
     }
 
     return payload as Partial<DatasetCreate> | Partial<DatasetUpdate>;
-  }
-
-  private checkIfDedupIsSupported(): void {
-    this.hasDeduplication = true;
-    this.cdr.markForCheck();
   }
 
   private setFormValues(): void {

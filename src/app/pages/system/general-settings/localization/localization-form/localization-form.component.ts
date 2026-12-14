@@ -1,4 +1,7 @@
-import { AsyncPipe } from '@angular/common';
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=truenas-webui
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnInit,
 } from '@angular/core';
@@ -33,7 +36,6 @@ import { AppState } from 'app/store';
 import { localizationFormSubmitted } from 'app/store/preferences/preferences.actions';
 import { generalConfigUpdated } from 'app/store/system-config/system-config.actions';
 import { systemInfoUpdated } from 'app/store/system-info/system-info.actions';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -54,7 +56,6 @@ import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors'
     MatButton,
     TestDirective,
     TranslateModule,
-    AsyncPipe,
   ],
 })
 export class LocalizationFormComponent implements OnInit {
@@ -135,7 +136,6 @@ export class LocalizationFormComponent implements OnInit {
       tooltip: helptext.time_format.tooltip,
     };
 
-  protected isEnterprise$ = this.store$.select(selectIsEnterprise);
 
   constructor(
     private sysGeneralService: SystemGeneralService,
