@@ -15,7 +15,7 @@ export function translateOptions<
   return options.map((option) => {
     return {
       ...option,
-      label: translate.instant(option.label),
+      label: translate.instant(option.label) as TranslatedString,
     };
   });
 }

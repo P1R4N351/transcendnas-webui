@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -86,6 +90,7 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
   value: string | string[];
   isDisabled = false;
   readonly nodes = signal<ExplorerNodeData[]>([]);
+  readonly lastSelectedNode = signal<TreeNode<ExplorerNodeData> | null>(null);
   readonly loadingError = signal<string | null>(null);
 
   onChange: (value: string | string[]) => void = (): void => {};
@@ -179,6 +184,8 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
       return;
     }
 
+    this.lastSelectedNode.set(event.node);
+
     if (this.multiple()) {
       this.selectTreeNodes([
         ...Object.keys(this.tree().treeModel.selectedLeafNodeIds),
@@ -192,6 +199,9 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
   }
 
   onNodeDeselect(event: { node: TreeNode<ExplorerNodeData> }): void {
+    if (event.node.id === this.lastSelectedNode()?.id) {
+      this.lastSelectedNode.set(null);
+    }
     if (this.multiple()) {
       this.selectTreeNodes(
         Object.keys(this.tree().treeModel.selectedLeafNodeIds).filter((node) => node !== event.node.id),
@@ -201,6 +211,12 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
     }
 
     this.onSelectionChanged();
+  }
+
+  refreshNode(node: TreeNode<ExplorerNodeData>): void {
+    node.data.children = null;
+    node.treeModel.update();
+    node.expand();
   }
 
   ariaLabel(node: TreeNode<ExplorerNodeData>): string {

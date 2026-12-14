@@ -42,7 +42,7 @@ export class ExplorerCreateZvolComponent implements AfterViewInit {
   protected isButtonDisabled = computed(() => {
     const nodeData = this.explorer.lastSelectedNode()?.data;
     const isZvolParent = nodeData?.path?.startsWith('/dev/zvol') && nodeData?.type === ExplorerNodeType.Directory;
-    return this.explorer.isDisabled() || !isZvolParent || !this.parent();
+    return this.explorer.isDisabled || !isZvolParent || !this.parent();
   });
 
   protected explorerValue = signal<string | string[]>('');
@@ -61,10 +61,15 @@ export class ExplorerCreateZvolComponent implements AfterViewInit {
   });
 
   protected onCreateZvol(): void {
+    const parentId = this.parent();
+    if (!parentId) {
+      return;
+    }
+
     this.slideIn.open(ZvolFormComponent, {
       data: {
         isNew: true,
-        parentOrZvolId: this.parent(),
+        parentId,
       },
     }).pipe(
       filter((response) => Boolean(response.response)),
