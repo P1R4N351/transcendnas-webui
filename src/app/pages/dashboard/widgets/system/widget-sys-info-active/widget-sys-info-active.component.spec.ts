@@ -130,25 +130,27 @@ describe('WidgetSysInfoActiveComponent', () => {
     ]);
   });
 
-  it('shows the supporter badge below Uptime only for verified local status', async () => {
+  it('shows each locally verified supporter badge below Uptime', async () => {
     expect(spectator.query('.supporter-row')).not.toExist();
 
     systemInfo$.next({
       isLoading: false,
       error: null,
-      value: { ...systemInfo, supporter_status: { verified: true } },
+      value: { ...systemInfo, supporter_status: { badges: [{ kind: 'supporter' }, { kind: 'supporter' }] } },
     });
     spectator.detectChanges();
 
     const row = spectator.query('.supporter-row');
     expect(row).toHaveText('geNASis supporter');
-    expect(row.querySelector('img')).toHaveAttribute('src', 'assets/images/supporter-badge-genesis.svg');
+    expect(row.querySelectorAll('img')).toHaveLength(2);
+    expect(row.querySelectorAll('img')[0]).toHaveAttribute('src', 'assets/images/supporter-badge-genesis.svg');
+    expect(row.querySelector('.supporter-badges')).toHaveAttribute('aria-label', 'Supporter badges: 2');
     expect(row.previousElementSibling?.textContent).toContain('Uptime:');
 
     systemInfo$.next({
       isLoading: false,
       error: null,
-      value: { ...systemInfo, supporter_status: { verified: false } },
+      value: { ...systemInfo, supporter_status: { badges: [] } },
     });
     spectator.detectChanges();
     expect(spectator.query('.supporter-row')).not.toExist();

@@ -166,11 +166,15 @@
             }
           </mat-list-item>
 
-          @if (systemInfo()?.supporter_status?.verified === true) {
+          @if (systemInfo()?.supporter_status?.badges?.length) {
             <mat-list-item class="supporter-row">
               <span class="supporter-badge">
-                <img src="assets/images/supporter-badge-genesis.svg" alt="" aria-hidden="true" />
                 {{ 'geNASis supporter' | translate }}
+                <span class="supporter-badges" role="img" [attr.aria-label]="('Supporter badges' | translate) + ': ' + systemInfo()?.supporter_status?.badges?.length">
+                  @for (badge of systemInfo()?.supporter_status?.badges ?? []; track $index) {
+                    <img src="assets/images/supporter-badge-genesis.svg" alt="" aria-hidden="true" />
+                  }
+                </span>
               </span>
             </mat-list-item>
           }
