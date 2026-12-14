@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef,
@@ -169,8 +173,8 @@ export class JbofListComponent implements OnInit {
     forkJoin([
       this.api.call('jbof.query').pipe(map((jbofs) => jbofs.length)),
       this.api.call('jbof.licensed'),
-    ]).pipe(untilDestroyed(this)).subscribe(([jbofsLength, licensedLength]) => {
-      this.canAddJbof = licensedLength > jbofsLength;
+    ]).pipe(untilDestroyed(this)).subscribe(([jbofsLength, supportedCapacity]) => {
+      this.canAddJbof = supportedCapacity > jbofsLength;
       this.cdr.markForCheck();
     });
   }

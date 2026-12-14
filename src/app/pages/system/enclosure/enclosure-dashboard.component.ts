@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, Component,
@@ -38,7 +42,7 @@ import { EnclosureStore } from 'app/pages/system/enclosure/services/enclosure.st
   ],
 })
 export class EnclosureDashboardComponent {
-  readonly isJbofLicensed$ = this.api.call('jbof.licensed');
+  readonly jbofCapacity$ = this.api.call('jbof.licensed');
 
   readonly selectedEnclosure = this.enclosureStore.selectedEnclosure;
 

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { Spectator, createComponentFactory, mockProvider } from '@ngneat/spectator/jest';
@@ -106,19 +110,19 @@ describe('JbofListComponent', () => {
     expect(spectator.inject(ApiService).call).toHaveBeenCalledWith('jbof.delete', [2, false]);
   });
 
-  it('enables Add button when existing are less than licensed', () => {
+  it('enables Add button when existing are below capacity', () => {
     spectator.inject(MockApiService).mockCall('jbof.licensed', 3);
     spectator.component.updateAvailableJbof();
     expect(spectator.component.canAddJbof).toBeTruthy();
   });
 
-  it('disables Add button when existing are equal to licensed', () => {
+  it('disables Add button when existing reach capacity', () => {
     spectator.inject(MockApiService).mockCall('jbof.licensed', 2);
     spectator.component.updateAvailableJbof();
     expect(spectator.component.canAddJbof).toBeFalsy();
   });
 
-  it('disables Add button when existing are more than licensed', () => {
+  it('disables Add button when existing exceed capacity', () => {
     spectator.inject(MockApiService).mockCall('jbof.licensed', 1);
     spectator.component.updateAvailableJbof();
     expect(spectator.component.canAddJbof).toBeFalsy();

@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1 -->
+<!-- AI-NOTICE:License=GPL-3.0-only -->
+<!-- AI-NOTICE:Project=genasis -->
+<!-- AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <ix-page-header>
   <ix-search-input1 [value]="filterString" (search)="onListFiltered($event)"></ix-search-input1>
   <button
@@ -6,7 +10,7 @@
     ixTest="add-jbof"
     color="primary"
     [disabled]="!canAddJbof"
-    [matTooltip]="'No available licensed Expansion Shelves ' | translate"
+    [matTooltip]="'No expansion shelf capacity available' | translate"
     [matTooltipDisabled]="canAddJbof"
     (click)="openForm()"
   >
