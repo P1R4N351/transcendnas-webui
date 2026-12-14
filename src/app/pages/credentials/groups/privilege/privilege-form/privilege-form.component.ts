@@ -1,7 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   Component, ChangeDetectionStrategy, ChangeDetectorRef, OnInit,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -34,7 +37,6 @@ import { UserService } from 'app/services/user.service';
 import { AppState } from 'app/store';
 import { generalConfigUpdated } from 'app/store/system-config/system-config.actions';
 import { waitForGeneralConfig } from 'app/store/system-config/system-config.selectors';
-import { selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
 
 @UntilDestroy()
 @Component({
@@ -74,7 +76,6 @@ export class PrivilegeFormComponent implements OnInit {
   });
 
   protected readonly helptext = helptextPrivilege;
-  protected readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
   protected existingPrivilege: Privilege | undefined;
 
   get isNew(): boolean {
@@ -179,7 +180,7 @@ export class PrivilegeFormComponent implements OnInit {
       }),
       switchMap(() => this.store$.pipe(waitForGeneralConfig)),
       switchMap((generalConfig) => {
-        if (this.isEnterprise() && !generalConfig.ds_auth) {
+        if (!generalConfig.ds_auth) {
           return this.enableDsAuth();
         }
         return of(null);
