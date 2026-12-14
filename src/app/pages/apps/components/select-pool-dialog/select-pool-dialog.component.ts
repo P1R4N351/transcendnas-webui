@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import {
   ChangeDetectionStrategy, Component, OnInit,
 } from '@angular/core';
@@ -16,6 +19,7 @@ import { helptextApps } from 'app/helptext/apps/apps';
 import { Option } from 'app/interfaces/option.interface';
 import { DialogService } from 'app/modules/dialog/dialog.service';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
+import { IxCheckboxComponent } from 'app/modules/forms/ix-forms/components/ix-checkbox/ix-checkbox.component';
 import { IxSelectComponent } from 'app/modules/forms/ix-forms/components/ix-select/ix-select.component';
 import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
@@ -36,6 +40,7 @@ import { ErrorHandlerService } from 'app/services/error-handler.service';
     MatDialogTitle,
     TranslateModule,
     IxSelectComponent,
+    IxCheckboxComponent,
     FormActionsComponent,
     MatButton,
     TestDirective,
@@ -45,6 +50,7 @@ import { ErrorHandlerService } from 'app/services/error-handler.service';
 })
 export class SelectPoolDialogComponent implements OnInit {
   protected readonly requiredRoles = [Role.AppsWrite];
+  protected selectedPool: string | null = null;
 
   form = this.formBuilder.nonNullable.group({
     pool: [''],
@@ -71,7 +77,10 @@ export class SelectPoolDialogComponent implements OnInit {
   }
 
   onSubmit(): void {
-    this.dockerStore.setDockerPool(this.form.getRawValue().pool).pipe(
+    const { pool, migrateApplications } = this.form.getRawValue();
+    const moveData = Boolean(this.selectedPool && pool !== this.selectedPool && migrateApplications);
+    const operation = moveData ? this.dockerStore.setDockerPool(pool, true) : this.dockerStore.setDockerPool(pool);
+    operation.pipe(
       untilDestroyed(this),
     ).subscribe(() => {
       this.snackbar.success(
@@ -89,6 +98,7 @@ export class SelectPoolDialogComponent implements OnInit {
       .pipe(this.loader.withLoader(), untilDestroyed(this))
       .subscribe({
         next: ([selectedPool, pools]) => {
+          this.selectedPool = selectedPool;
           this.form.patchValue({
             pool: selectedPool || '',
           });
