@@ -114,7 +114,7 @@ export class AdminLayoutComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get productTypeText(): string {
-    return 'Planet Forbidden';
+    return 'Community';
   }
 
   constructor(

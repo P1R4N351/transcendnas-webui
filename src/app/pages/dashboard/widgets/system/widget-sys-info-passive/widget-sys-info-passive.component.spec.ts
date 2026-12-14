@@ -132,7 +132,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
       const items = await parallel(() => matListItems.map((item) => item.getFullText()));
       expect(items).toEqual([
         'Platform: TRUENAS-M40-HA',
-        'Edition: Planet Forbidden',
+        'Edition: Community',
         'Version: Golden Gate 26.1.0',
         'Support License: Gold Contract,  Expires on 2025-01-01',
         'System Serial: AA-00002',
