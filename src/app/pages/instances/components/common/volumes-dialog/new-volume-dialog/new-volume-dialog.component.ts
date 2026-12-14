@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   FormsModule, NonNullableFormBuilder, ReactiveFormsModule, Validators,
@@ -30,7 +34,6 @@ import { ErrorHandlerService } from 'app/services/error-handler.service';
     FormActionsComponent,
   ],
   templateUrl: './new-volume-dialog.component.html',
-  styleUrl: './new-volume-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewVolumeDialogComponent {
