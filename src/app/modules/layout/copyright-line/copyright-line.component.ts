@@ -1,11 +1,12 @@
-import {
-  ChangeDetectionStrategy, Component, computed,
-} from '@angular/core';
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
-import { TestDirective } from 'app/modules/test-id/test.directive';
 import { AppState } from 'app/store';
-import { selectCopyrightHtml, selectIsEnterprise } from 'app/store/system-info/system-info.selectors';
+import { selectCopyrightHtml } from 'app/store/system-info/system-info.selectors';
 
 @Component({
   selector: 'ix-copyright-line',
@@ -13,15 +14,10 @@ import { selectCopyrightHtml, selectIsEnterprise } from 'app/store/system-info/s
   styleUrls: ['./copyright-line.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [TestDirective],
+  imports: [],
 })
 export class CopyrightLineComponent {
   readonly copyrightText = toSignal(this.store$.select(selectCopyrightHtml));
-
-  readonly isEnterprise = toSignal(this.store$.select(selectIsEnterprise));
-  readonly targetHref = computed(() => {
-    return this.isEnterprise() ? 'https://truenas.com/production' : 'https://truenas.com/testdrive';
-  });
 
   constructor(private store$: Store<AppState>) { }
 }

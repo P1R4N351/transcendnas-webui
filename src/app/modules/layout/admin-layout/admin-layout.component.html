@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1 -->
+<!-- AI-NOTICE:License=GPL-3.0-only -->
+<!-- AI-NOTICE:Project=genasis -->
+<!-- AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <mat-sidenav-container class="app-side-nav-container">
   <!-- Main side navigation -->
   <mat-sidenav
@@ -44,19 +48,7 @@
           }
 
           <p class="product-type">
-            @if (!isEnterprise()) {
-              <a
-                ixTest="navigate-to-enterprise-marketing-link"
-                target="_blank"
-                [href]="currentMessageHref()"
-              >
-                {{ productTypeText }}
-              </a>
-            } @else {
-              <span>
-                {{ productTypeText }}
-              </span>
-            }
+            <span>{{ productTypeText }}</span>
           </p>
 
           <ix-copyright-line class="copyright-line"></ix-copyright-line>

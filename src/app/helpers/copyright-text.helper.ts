@@ -1,9 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { environment } from 'environments/environment';
-import { ProductType, productTypeLabels } from 'app/enums/product-type.enum';
+import { ProductType } from 'app/enums/product-type.enum';
 
-export function getCopyrightHtml(productType?: ProductType): string {
-  if (productType) {
-    return `TrueNAS® ${productTypeLabels.get(productType)} <br /> © ${environment.buildYear}`;
-  }
-  return `TrueNAS® <br /> © ${environment.buildYear}`;
+export function getCopyrightHtml(_productType?: ProductType): string {
+  return `geNASis <br /> © ${environment.buildYear}`;
 }
