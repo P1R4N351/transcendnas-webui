@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -69,7 +73,7 @@ describe('FeedbackDialogComponent', () => {
     });
 
     it('shows the header', () => {
-      expect(spectator.query('h1')).toHaveText('Send Feedback');
+      expect(spectator.query('h1')).toHaveText('Send Feedback to Upstream TrueNAS');
     });
 
     describe('type selector', () => {

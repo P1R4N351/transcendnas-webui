@@ -1,4 +1,8 @@
-import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Inject, Injectable } from '@angular/core';
 import { MatSnackBar, MatSnackBarRef } from '@angular/material/snack-bar';
 import { Store, select } from '@ngrx/store';
@@ -6,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { environment } from 'environments/environment';
 import html2canvas, { Options } from 'html2canvas';
 import {
-  Observable, combineLatest, filter, first, map, of, switchMap, forkJoin, throwError, EMPTY,
+  Observable, combineLatest, filter, map, of, switchMap, forkJoin, throwError, EMPTY,
 } from 'rxjs';
 import { catchError, take } from 'rxjs/operators';
 import { TicketType } from 'app/enums/file-ticket.enum';
@@ -32,7 +36,7 @@ import { SystemGeneralService } from 'app/services/system-general.service';
 import { UploadService } from 'app/services/upload.service';
 import { AppState } from 'app/store';
 import { SystemInfoState } from 'app/store/system-info/system-info.reducer';
-import { selectProductType, selectSystemInfoState, waitForSystemInfo } from 'app/store/system-info/system-info.selectors';
+import { selectSystemInfoState } from 'app/store/system-info/system-info.selectors';
 
 type ReviewData = FileReviewComponent['form']['value'];
 type TicketData = FileTicketComponent['form']['value'];
@@ -43,7 +47,6 @@ type TicketLicensedData = FileTicketLicensedComponent['form']['value'];
 })
 export class FeedbackService {
   private readonly hostname = 'https://feedback.ui.truenas.com';
-  private isFeedbackAllowed: boolean | undefined;
 
   constructor(
     private httpClient: HttpClient,
@@ -132,33 +135,7 @@ export class FeedbackService {
   }
 
   checkIfReviewAllowed(): Observable<boolean> {
-    if (this.isFeedbackAllowed !== undefined) {
-      return of(this.isFeedbackAllowed);
-    }
-    return combineLatest([
-      this.store$.pipe(waitForSystemInfo),
-      this.store$.select(selectProductType),
-    ]).pipe(
-      first(),
-      switchMap(([systemInfo, productType]) => {
-        const params = new HttpParams()
-          .set('version', systemInfo.version)
-          .set('product_type', productType);
-
-        return this.httpClient
-          .get<{ value: boolean }>(`${this.hostname}/api/collect-blacklist/check/`, { params })
-          .pipe(
-            map((response) => {
-              this.isFeedbackAllowed = !response.value;
-              return !response.value;
-            }),
-            catchError(() => {
-              this.isFeedbackAllowed = false;
-              return of(false);
-            }),
-          );
-      }),
-    );
+    return of(true);
   }
 
   getSimilarIssues(query: string): Observable<SimilarIssue[]> {

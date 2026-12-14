@@ -1,7 +1,12 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorHandler, Injectable, Injector } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import * as Sentry from '@sentry/angular';
+import { environment } from 'environments/environment';
 import {
   catchError, EMPTY, MonoTypeOperatorFunction, Observable,
 } from 'rxjs';
@@ -266,6 +271,9 @@ export class ErrorHandlerService implements ErrorHandler {
   }
 
   private shouldLogToSentry(error: unknown): boolean {
+    if (!environment.sentryPublicDsn) {
+      return false;
+    }
     if (error instanceof CloseEvent) {
       return false;
     }

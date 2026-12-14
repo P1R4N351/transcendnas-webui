@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   MockEnclosureConfig,
 } from 'app/core/testing/mock-enclosure/interfaces/mock-enclosure.interface';
@@ -14,6 +18,6 @@ export interface WebUiEnvironment {
 
 export const environmentVersion = '0.0.3';
 
-export const sentryPublicDsn = 'https://7ac3e76fe2a94f77a58e1c38ea6b42d9@sentry.ixsystems.com/4';
+export const sentryPublicDsn = '';
 
 export const remote = document.location.host;

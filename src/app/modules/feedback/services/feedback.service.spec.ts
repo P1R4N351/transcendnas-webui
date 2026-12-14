@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import {
@@ -65,6 +69,7 @@ describe('FeedbackService', () => {
         ],
       }),
       mockProvider(HttpClient, {
+        get: jest.fn(),
         post: jest.fn(() => of(newReview)),
       }),
       mockProvider(SentryService, {
@@ -91,6 +96,11 @@ describe('FeedbackService', () => {
   beforeEach(() => {
     spectator = createService();
     fileUploadService = spectator.inject(UploadService);
+  });
+
+  it('does not contact the upstream service when opening feedback choices', async () => {
+    expect(await lastValueFrom(spectator.service.checkIfReviewAllowed())).toBe(true);
+    expect(spectator.inject(HttpClient).get).not.toHaveBeenCalled();
   });
 
   describe('addDebugInfoToMessage', () => {
