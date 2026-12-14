@@ -14,11 +14,11 @@ import { NvmeOfNamespaceType } from 'app/enums/nvme-of.enum';
 import { DeleteNamespaceParams, NvmeOfNamespace } from 'app/interfaces/nvme-of.interface';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
 import { IxCheckboxComponent } from 'app/modules/forms/ix-forms/components/ix-checkbox/ix-checkbox.component';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -42,7 +42,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
 export class DeleteNamespaceDialogComponent {
   private dialogRef = inject<MatDialogRef<DeleteNamespaceDialogComponent>>(MatDialogRef);
   private api = inject(ApiService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
   private snackbar = inject(SnackbarService);
   private translate = inject(TranslateService);
@@ -63,7 +63,7 @@ export class DeleteNamespaceDialogComponent {
     this.api.call('nvmet.namespace.delete', params)
       .pipe(
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {

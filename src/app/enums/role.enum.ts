@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export enum Role {
@@ -86,6 +90,8 @@ export enum Role {
   SharingIscsiTargetRead = 'SHARING_ISCSI_TARGET_READ',
   SharingIscsiTargetWrite = 'SHARING_ISCSI_TARGET_WRITE',
   SharingIscsiWrite = 'SHARING_ISCSI_WRITE',
+  SharingNvmeTargetRead = 'SHARING_NVME_TARGET_READ',
+  SharingNvmeTargetWrite = 'SHARING_NVME_TARGET_WRITE',
   SharingFtpRead = 'SHARING_FTP_READ',
   SharingFtpWrite = 'SHARING_FTP_WRITE',
   SharingAdmin = 'SHARING_ADMIN',
@@ -218,6 +224,8 @@ export const roleNames = new Map<Role, string>([
   [Role.SharingIscsiTargetRead, T('Sharing iSCSI Target Read')],
   [Role.SharingIscsiTargetWrite, T('Sharing iSCSI Target Write')],
   [Role.SharingIscsiWrite, T('Sharing iSCSI Write')],
+  [Role.SharingNvmeTargetRead, T('Sharing NVMe-oF Target Read')],
+  [Role.SharingNvmeTargetWrite, T('Sharing NVMe-oF Target Write')],
   [Role.SharingFtpRead, T('Sharing FTP Read')],
   [Role.SharingFtpWrite, T('Sharing FTP Write')],
   [Role.SharingAdmin, T('Sharing Admin')],

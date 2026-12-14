@@ -12,14 +12,12 @@ import { NvmeOfTransportType } from 'app/enums/nvme-of.enum';
 import { RdmaProtocolName } from 'app/enums/service-name.enum';
 import { NvmeOfHost, NvmeOfPort, NvmeOfSubsystem } from 'app/interfaces/nvme-of.interface';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { LicenseService } from 'app/services/license.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NvmeOfService {
   private api = inject(ApiService);
-  private license = inject(LicenseService);
 
   private maxConcurrentRequests = 15;
 
@@ -27,7 +25,7 @@ export class NvmeOfService {
 
   getSupportedTransports(): Observable<NvmeOfTransportType[]> {
     return combineLatest([
-      this.license.hasFibreChannel$,
+      this.api.call('fc.capable').pipe(catchError(() => of(false))),
       this.isRdmaCapable(),
     ])
       .pipe(

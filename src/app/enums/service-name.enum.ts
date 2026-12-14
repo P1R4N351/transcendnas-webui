@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 export enum ServiceName {
   Afp = 'afp',
   Ftp = 'ftp',
@@ -10,6 +14,7 @@ export enum ServiceName {
   Cifs = 'cifs',
   Ups = 'ups',
   Http = 'http',
+  NvmeOf = 'nvmet',
 }
 
 export const serviceNames = new Map<ServiceName, string>([
@@ -23,9 +28,11 @@ export const serviceNames = new Map<ServiceName, string>([
   [ServiceName.Ssh, 'SSH'],
   [ServiceName.Cifs, 'SMB'],
   [ServiceName.Ups, 'UPS'],
+  [ServiceName.NvmeOf, 'NVMe-oF'],
 ]);
 
 export enum RdmaProtocolName {
   Nfs = 'NFS',
   Iser = 'ISER',
+  Nvmet = 'NVMET',
 }

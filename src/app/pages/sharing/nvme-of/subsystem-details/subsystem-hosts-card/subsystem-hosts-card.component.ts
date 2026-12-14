@@ -18,14 +18,14 @@ import { Role } from 'app/enums/role.enum';
 import { helptextNvmeOf } from 'app/helptext/sharing/nvme-of/nvme-of';
 import { NvmeOfSubsystemDetails, NvmeOfHost } from 'app/interfaces/nvme-of.interface';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { AddHostMenuComponent } from 'app/pages/sharing/nvme-of/hosts/add-host-menu/add-host-menu.component';
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
 import { NvmeOfStore } from 'app/pages/sharing/nvme-of/services/nvme-of.store';
 import { subsystemHostsCardElements } from 'app/pages/sharing/nvme-of/subsystem-details/subsystem-hosts-card/subsystem-hosts-card.elements';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -49,7 +49,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
   ],
 })
 export class SubsystemHostsCardComponent {
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
   private nvmeOfService = inject(NvmeOfService);
   private snackbar = inject(SnackbarService);
@@ -75,7 +75,7 @@ export class SubsystemHostsCardComponent {
       .pipe(
         switchMap(() => this.nvmeOfService.associateHosts(subsystem, [host])),
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {
@@ -98,7 +98,7 @@ export class SubsystemHostsCardComponent {
           return removalCalls.length ? forkJoin(removalCalls) : of([]);
         }),
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {
@@ -111,7 +111,7 @@ export class SubsystemHostsCardComponent {
     this.nvmeOfService.removeHostAssociation(this.subsystem(), host)
       .pipe(
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {

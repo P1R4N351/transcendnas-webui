@@ -11,7 +11,7 @@ import {
   NvmeOfSubsystemDetails,
 } from 'app/interfaces/nvme-of.interface';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 export interface NvmeOfState {
   subsystems: NvmeOfSubsystem[];
@@ -102,7 +102,7 @@ export class NvmeOfStore extends ComponentStore<NvmeOfState> {
     return trigger$.pipe(
       switchMap(() => {
         return this.api.call('nvmet.port.query').pipe(
-          this.errorHandler.withErrorHandler(),
+          this.errorHandler.catchError(),
           tap((ports) => this.patchState({ ports })),
         );
       }),
@@ -113,7 +113,7 @@ export class NvmeOfStore extends ComponentStore<NvmeOfState> {
     return trigger$.pipe(
       switchMap(() => {
         return this.api.call('nvmet.host.query').pipe(
-          this.errorHandler.withErrorHandler(),
+          this.errorHandler.catchError(),
           tap((hosts) => this.patchState({ hosts })),
         );
       }),

@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/cor
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { NvmeOfNamespace } from 'app/interfaces/nvme-of.interface';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { ApiService } from 'app/modules/websocket/api.service';
@@ -33,7 +33,7 @@ export class NamespaceFormComponent {
   slideInRef = inject<SlideInRef<NamespaceFormParams, NamespaceChanges>>(SlideInRef);
   private api = inject(ApiService);
   private snackbar = inject(SnackbarService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private translate = inject(TranslateService);
 
   protected existingNamespace = signal<NvmeOfNamespace>(undefined);

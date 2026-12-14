@@ -25,7 +25,7 @@ import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service'
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 import { AppState } from 'app/store';
 import { selectIsHaLicensed } from 'app/store/ha-info/ha-info.selectors';
 
@@ -83,7 +83,7 @@ export class NvmeOfConfigurationComponent implements OnInit {
       this.api.call('nvmet.global.config'),
       this.nvmeOfService.isRdmaCapable(),
     ]).pipe(
-      this.errorHandler.withErrorHandler(),
+      this.errorHandler.catchError(),
       finalize(() => this.isLoading.set(false)),
       untilDestroyed(this),
     ).subscribe(([config, isRdmaCapable]) => {
@@ -105,7 +105,7 @@ export class NvmeOfConfigurationComponent implements OnInit {
     const payload = this.form.value;
 
     this.api.call('nvmet.global.update', [payload]).pipe(
-      this.errorHandler.withErrorHandler(),
+      this.errorHandler.catchError(),
       finalize(() => this.isLoading.set(false)),
       untilDestroyed(this),
     ).subscribe(() => {

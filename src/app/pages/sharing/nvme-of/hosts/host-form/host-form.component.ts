@@ -32,7 +32,7 @@ import { ModalHeaderComponent } from 'app/modules/slide-ins/components/modal-hea
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -118,7 +118,7 @@ export class HostFormComponent implements OnInit {
     this.api.call('nvmet.host.generate_key', [this.form.value.dhchap_hash, this.form.value.hostnqn])
       .pipe(
         finalize(() => this.isGeneratingHostKey.set(false)),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe((key) => {
@@ -137,7 +137,7 @@ export class HostFormComponent implements OnInit {
     )
       .pipe(
         finalize(() => this.isGeneratingTrueNasKey.set(false)),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe((key) => {
@@ -163,7 +163,7 @@ export class HostFormComponent implements OnInit {
 
     request$.pipe(
       finalize(() => this.isLoading.set(false)),
-      this.errorHandler.withErrorHandler(),
+      this.errorHandler.catchError(),
       untilDestroyed(this),
     ).subscribe({
       next: (savedHost) => {
