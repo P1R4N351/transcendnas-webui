@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, input, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -19,7 +23,6 @@ import { helptextSystemFailover } from 'app/helptext/system/failover';
 import { getLabelForContractType } from 'app/interfaces/system-info.interface';
 import { CopyButtonComponent } from 'app/modules/buttons/copy-button/copy-button.component';
 import { DialogService } from 'app/modules/dialog/dialog.service';
-import { iconMarker } from 'app/modules/ix-icon/icon-marker.util';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { selectUpdateJobForPassiveNode } from 'app/modules/jobs/store/job.selectors';
 import { LocaleService } from 'app/modules/language/locale.service';
@@ -125,6 +128,4 @@ export class WidgetSysInfoPassiveComponent {
       this.router.navigate(['/system-tasks/failover'], { skipLocationChange: true });
     });
   }
-
-  protected readonly iconMarker = iconMarker;
 }

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader, parallel } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatListItemHarness } from '@angular/material/list/testing';
@@ -33,7 +37,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
   const dashboardSystemInfo = {
     remote_info: {
       platform: 'TRUENAS-M40-HA',
-      version: '25.10.0-MASTER-20250126-184805',
+      version: '26.1.0-GoldenGate.1',
       codename: Codename.Goldeye,
       license: {
         contract_type: ContractType.Gold,
@@ -120,6 +124,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
 
     it('checks title', () => {
       expect(spectator.query('.header h3')).toHaveText('System Information standby');
+      expect(spectator.query('.genasis-brand')).toHaveText('geNASis');
     });
 
     it('checks system info rows', async () => {
@@ -127,8 +132,8 @@ describe('WidgetSysInfoPassiveComponent', () => {
       const items = await parallel(() => matListItems.map((item) => item.getFullText()));
       expect(items).toEqual([
         'Platform: TRUENAS-M40-HA',
-        'Edition: Enterprise',
-        'Version: 25.10.0-MASTER-20250126-184805 - Goldeye',
+        'Edition: Planet Forbidden',
+        'Version: Golden Gate 26.1.0',
         'Support License: Gold Contract,  Expires on 2025-01-01',
         'System Serial: AA-00002',
         'Uptime: 1 minute 17 seconds as of 10:34',

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { miniSeries, serverSeries } from 'app/constants/server-series.constant';
 import { Codename } from 'app/enums/codename.enum';
 import { ProductEnclosure } from 'app/enums/product-enclosure.enum';
@@ -36,6 +40,10 @@ export function getProductEnclosure(systemProduct: string): ProductEnclosure | n
 }
 
 export function getSystemVersion(version: string, codename?: Codename): string {
+  if (/^26\.1\.0(?:-|$)/.test(version)) {
+    return 'Golden Gate 26.1.0';
+  }
+
   if (codename) {
     return `${version} - ${codename}`;
   }
