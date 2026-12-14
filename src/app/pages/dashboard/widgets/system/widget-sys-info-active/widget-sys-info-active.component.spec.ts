@@ -142,7 +142,7 @@ describe('WidgetSysInfoActiveComponent', () => {
 
     const row = spectator.query('.supporter-row');
     expect(row).toHaveText('geNASis supporter');
-    expect(row.querySelector('img')).toHaveAttribute('src', 'assets/images/supporter-badge-genesis-selected.png');
+    expect(row.querySelector('img')).toHaveAttribute('src', 'assets/images/supporter-badge-genesis.svg');
     expect(row.previousElementSibling?.textContent).toContain('Uptime:');
 
     systemInfo$.next({
