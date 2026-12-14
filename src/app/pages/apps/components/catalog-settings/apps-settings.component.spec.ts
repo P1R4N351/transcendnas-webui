@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -32,6 +35,8 @@ describe('AppsSettingsComponent', () => {
       { base: '172.17.0.0/12', size: 12 },
     ],
     enable_image_updates: false,
+    secure_registry_mirrors: [],
+    insecure_registry_mirrors: [],
   } as DockerConfig;
 
   const slideInRef: SlideInRef<undefined, unknown> = {
@@ -145,6 +150,8 @@ describe('AppsSettingsComponent', () => {
       expect(spectator.inject(ApiService).job).toHaveBeenCalledWith('docker.update', [{
         nvidia: true,
         enable_image_updates: false,
+        secure_registry_mirrors: [],
+        insecure_registry_mirrors: [],
         address_pools: [
           {
             base: '172.17.0.0/12',
@@ -198,7 +205,37 @@ describe('AppsSettingsComponent', () => {
             { base: '173.17.0.0/12', size: 12 },
           ],
           nvidia: false,
+          secure_registry_mirrors: [],
+          insecure_registry_mirrors: [],
         }]);
+      });
+
+      it('saves secure and insecure registry mirrors', async () => {
+        const secure = await loader.getHarness(IxListHarness.with({ label: 'Secure Registry Mirrors' }));
+        await secure.pressAddButton();
+        await (await secure.getLastListItem()).fillForm({ 'HTTPS URL': 'https://mirror.example.test' });
+
+        const insecure = await loader.getHarness(IxListHarness.with({ label: 'Insecure Registry Mirrors' }));
+        await insecure.pressAddButton();
+        await (await insecure.getLastListItem()).fillForm({ URL: 'http://mirror.local.test:5000' });
+
+        await (await loader.getHarness(MatButtonHarness.with({ text: 'Save' }))).click();
+        expect(spectator.inject(ApiService).job).toHaveBeenCalledWith('docker.update', [{
+          enable_image_updates: false,
+          address_pools: [{ base: '172.17.0.0/12', size: 12 }],
+          nvidia: false,
+          secure_registry_mirrors: ['https://mirror.example.test'],
+          insecure_registry_mirrors: ['http://mirror.local.test:5000'],
+        }]);
+      });
+
+      it('requires HTTPS for a secure registry mirror', () => {
+        spectator.component.addRegistryMirror(true);
+        const mirror = spectator.component['form'].controls.secure_registry_mirrors.at(0);
+        mirror.setValue('http://mirror.example.test');
+        expect(mirror.invalid).toBe(true);
+        mirror.setValue('https://mirror.example.test');
+        expect(mirror.valid).toBe(true);
       });
     });
   });
