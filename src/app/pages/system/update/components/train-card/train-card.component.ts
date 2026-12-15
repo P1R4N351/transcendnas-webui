@@ -7,7 +7,6 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatMiniFabButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
@@ -16,7 +15,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 import {
-  Observable, forkJoin, map, of, pairwise, switchMap,
+  EMPTY, Observable, forkJoin, of, pairwise, switchMap,
 } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
@@ -75,9 +74,6 @@ export class TrainCardComponent implements OnInit {
   protected readonly writeRoles = [Role.SystemUpdateWrite];
   protected readonly clickForInformationLink = helptextSystemUpdate.clickForInformationLink;
   protected readonly SystemUpdateStatus = SystemUpdateStatus;
-  protected readonly isStigMode = toSignal(this.api.call('system.security.config').pipe(
-    map((config) => config.enable_gpos_stig),
-  ));
 
   constructor(
     private api: ApiService,
@@ -111,7 +107,7 @@ export class TrainCardComponent implements OnInit {
       this.api.call('update.profile_choices'),
     ]).pipe(untilDestroyed(this)).subscribe({
       next: ([isAutoDownloadOn, trains, profile, profileChoices]) => {
-        this.form.controls.auto_check.patchValue(isAutoDownloadOn);
+        this.form.controls.auto_check.patchValue(isAutoDownloadOn, { emitEvent: false });
         this.form.controls.profile.patchValue(profile);
         this.profiles = Object.entries(profileChoices).map(([value, choice]) => ({
           value,
@@ -204,13 +200,12 @@ export class TrainCardComponent implements OnInit {
       });
     });
 
-    if (!this.isStigMode()) {
-      this.form.controls.auto_check.valueChanges.pipe(
-        filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
-        untilDestroyed(this),
-      ).subscribe(() => {
-        this.trainService.toggleAutoCheck(this.form.controls.auto_check.value);
-      });
-    }
+    this.api.call('system.security.config').pipe(
+      switchMap((config) => config.enable_gpos_stig ? EMPTY : this.form.controls.auto_check.valueChanges),
+      filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
+      untilDestroyed(this),
+    ).subscribe(() => {
+      this.trainService.toggleAutoCheck(this.form.controls.auto_check.value);
+    });
   }
 }
