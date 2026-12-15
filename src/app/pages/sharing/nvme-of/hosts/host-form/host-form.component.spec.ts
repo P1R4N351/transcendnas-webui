@@ -88,6 +88,17 @@ describe('HostFormComponent', () => {
     });
   });
 
+  it('does not create an unauthenticated host when authentication is required', async () => {
+    await form.fillForm({
+      'Host NQN': 'nqn.2014-08.org',
+      'Require Host Authentication': true,
+    });
+    const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Save' }));
+    await saveButton.click();
+    expect(api.call).not.toHaveBeenCalledWith('nvmet.host.create', expect.anything());
+    expect(spectator.inject(SlideInRef).close).not.toHaveBeenCalled();
+  });
+
   describe('edits', () => {
     beforeEach(() => {
       slideInGetData.mockReturnValue({
