@@ -17,7 +17,7 @@ import { Role } from 'app/enums/role.enum';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
 import { IxFieldsetComponent } from 'app/modules/forms/ix-forms/components/ix-fieldset/ix-fieldset.component';
 import { IxTextareaComponent } from 'app/modules/forms/ix-forms/components/ix-textarea/ix-textarea.component';
-import { FormErrorHandlerService } from 'app/modules/forms/ix-forms/services/form-error-handler.service';
+import { DialogService } from 'app/modules/dialog/dialog.service';
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { ModalHeaderComponent } from 'app/modules/slide-ins/components/modal-header/modal-header.component';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
@@ -61,7 +61,7 @@ export class SupporterReceiptComponent implements OnDestroy {
     private snackbar: SnackbarService,
     private translate: TranslateService,
     private cdr: ChangeDetectorRef,
-    private errorHandler: FormErrorHandlerService,
+    private dialog: DialogService,
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {}
 
@@ -90,12 +90,15 @@ export class SupporterReceiptComponent implements OnDestroy {
         }));
         this.slideInRef.close({ response: true, error: null });
       },
-      error: (error: unknown) => {
+      error: () => {
         this.isFormLoading = false;
         if (this.destroyed) {
           return;
         }
-        this.errorHandler.handleValidationErrors(error, this.form);
+        this.dialog.error({
+          title: this.translate.instant('Signed record rejected'),
+          message: this.translate.instant('The signed record could not be verified. Check the record and try again.'),
+        });
         this.cdr.markForCheck();
       },
     });
