@@ -162,6 +162,13 @@ export class TrainCardComponent implements OnInit {
       },
     });
 
+    this.trainService.pendingTrainWrite$.pipe(untilDestroyed(this)).subscribe((pending) => {
+      if (pending) {
+        this.stateGeneration++;
+      }
+      this.cdr.markForCheck();
+    });
+
     this.trainService.trainValue$.pipe(untilDestroyed(this)).subscribe((trainValue) => {
       if (trainValue !== this.lastTrainValue) {
         this.stateGeneration++;
@@ -230,7 +237,7 @@ export class TrainCardComponent implements OnInit {
   }
 
   protected refreshTrains(): void {
-    if (this.updatingProfile) {
+    if (this.updatingProfile || this.trainService.pendingTrainWrite$.value) {
       return;
     }
     const request = ++this.stateGeneration;
@@ -238,7 +245,7 @@ export class TrainCardComponent implements OnInit {
     const train = this.form.controls.train.value;
     this.trainService.getTrains().pipe(take(1), untilDestroyed(this)).subscribe({
       next: (trains) => {
-        if (request !== this.stateGeneration || this.updatingProfile
+        if (request !== this.stateGeneration || this.updatingProfile || this.trainService.pendingTrainWrite$.value
             || profile !== this.form.controls.profile.value || train !== this.form.controls.train.value) {
           return;
         }

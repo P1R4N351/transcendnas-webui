@@ -48,6 +48,7 @@ describe('TrainCardComponent', () => {
           selected: 'some train',
         } as SystemUpdateTrains)),
         trainValue$: new BehaviorSubject('train1'),
+        pendingTrainWrite$: new BehaviorSubject(false),
         fullTrainList$: new BehaviorSubject(undefined),
         selectedTrain$: new BehaviorSubject(undefined),
         currentTrainDescription$: new BehaviorSubject<string>(''),
@@ -115,6 +116,26 @@ describe('TrainCardComponent', () => {
     pending.complete();
     expect(spectator.component.singleDescription).toBe('New profile train');
     expect(spectator.component.form.controls.train.value).toBe('new train');
+  });
+
+  it('discards a refresh result that arrives while a train write is pending', async () => {
+    const pending = new Subject<SystemUpdateTrains>();
+    const service = spectator.inject(TrainService);
+    jest.spyOn(service, 'getTrains').mockReturnValueOnce(pending);
+    const refreshButton = await loader.getHarness(MatButtonHarness.with({ selector: '[ixTest="refresh"]' }));
+    await refreshButton.click();
+
+    service.pendingTrainWrite$.next(true);
+    pending.next({
+      trains: { 'old train': { sequence: '', description: 'Stale train' } },
+      current: 'old train',
+      selected: 'old train',
+    } as SystemUpdateTrains);
+    pending.complete();
+
+    expect(spectator.component.form.controls.train.value).toBe('some train');
+    expect(spectator.component.singleDescription).toBe('Some train description');
+    expect(service.check).not.toHaveBeenCalled();
   });
 
   it('saves the selected update profile and refreshes eligible trains', () => {

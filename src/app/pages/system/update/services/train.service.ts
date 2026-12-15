@@ -32,6 +32,7 @@ export class TrainService {
   trainVersion$ = new BehaviorSubject<string | null>(null);
 
   trainValue$ = new BehaviorSubject<string>('');
+  pendingTrainWrite$ = new BehaviorSubject<boolean>(false);
 
   constructor(
     private updateService: UpdateService,
@@ -104,18 +105,22 @@ export class TrainService {
   }
 
   setTrainAndCheck(newTrain: string, prevTrain: string): void {
+    this.pendingTrainWrite$.next(true);
     this.updateService.isLoading$.next(true);
     this.api.call('update.set_train', [newTrain]).pipe(take(1), untilDestroyed(this)).subscribe({
       next: () => {
+        this.pendingTrainWrite$.next(false);
         this.check();
       },
       error: (error: unknown) => {
+        this.pendingTrainWrite$.next(false);
         this.dialogService.error(this.errorHandler.parseError(error));
         this.trainValue$.next(prevTrain);
         this.setTrainDescription();
         this.updateService.isLoading$.next(false);
       },
       complete: () => {
+        this.pendingTrainWrite$.next(false);
         this.updateService.isLoading$.next(false);
       },
     });
