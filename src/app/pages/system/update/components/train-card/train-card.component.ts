@@ -15,7 +15,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 import {
-  EMPTY, Observable, forkJoin, of, pairwise, switchMap,
+  Observable, combineLatest, forkJoin, of, take,
 } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
@@ -23,6 +23,7 @@ import { SystemUpdateStatus } from 'app/enums/system-update.enum';
 import { filterAsync } from 'app/helpers/operators/filter-async.operator';
 import { helptextSystemUpdate } from 'app/helptext/system/update';
 import { Option } from 'app/interfaces/option.interface';
+import { SystemUpdateTrains } from 'app/interfaces/system-update.interface';
 import { AuthService } from 'app/modules/auth/auth.service';
 import { IxCheckboxComponent } from 'app/modules/forms/ix-forms/components/ix-checkbox/ix-checkbox.component';
 import { IxSelectComponent } from 'app/modules/forms/ix-forms/components/ix-select/ix-select.component';
@@ -57,7 +58,9 @@ import { SystemGeneralService } from 'app/services/system-general.service';
   ],
 })
 export class TrainCardComponent implements OnInit {
-  private updatingProfile = false;
+  protected updatingProfile = false;
+  private confirmedProfile: string | null = null;
+  private lastTrainValue = '';
   isUpdateRunning = false;
   checkable = false;
   singleDescription: string;
@@ -65,7 +68,7 @@ export class TrainCardComponent implements OnInit {
   profiles: Option[] = [];
 
   form = this.fb.nonNullable.group({
-    auto_check: [false],
+    auto_check: [{ value: false, disabled: true }],
     profile: ['GENERAL', Validators.required],
     train: ['', Validators.required],
   });
@@ -108,7 +111,8 @@ export class TrainCardComponent implements OnInit {
     ]).pipe(untilDestroyed(this)).subscribe({
       next: ([isAutoDownloadOn, trains, profile, profileChoices]) => {
         this.form.controls.auto_check.patchValue(isAutoDownloadOn, { emitEvent: false });
-        this.form.controls.profile.patchValue(profile);
+        this.confirmedProfile = profile;
+        this.form.controls.profile.patchValue(profile, { emitEvent: false });
         this.profiles = Object.entries(profileChoices).map(([value, choice]) => ({
           value,
           label: `${choice.name} — ${choice.description}`,
@@ -117,7 +121,8 @@ export class TrainCardComponent implements OnInit {
         this.cdr.markForCheck();
         this.trainService.fullTrainList$.next(trains.trains);
 
-        this.trainService.trainValue$.next(trains.selected || '');
+        this.lastTrainValue = trains.selected || '';
+        this.trainService.trainValue$.next(this.lastTrainValue);
         this.trainService.selectedTrain$.next(trains.selected);
 
         if (isAutoDownloadOn) {
@@ -157,55 +162,105 @@ export class TrainCardComponent implements OnInit {
     });
 
     this.trainService.trainValue$.pipe(untilDestroyed(this)).subscribe((trainValue) => {
-      this.form.controls.train.patchValue(trainValue);
+      this.lastTrainValue = trainValue;
+      this.form.controls.train.patchValue(trainValue, { emitEvent: false });
     });
 
-    this.form.controls.train.valueChanges.pipe(pairwise(), untilDestroyed(this)).subscribe(([prevTrain, newTrain]) => {
-      if (!this.updatingProfile) {
-        this.trainService.onTrainChanged(newTrain, prevTrain);
+    this.form.controls.train.valueChanges.pipe(untilDestroyed(this)).subscribe((newTrain) => {
+      if (this.updatingProfile || !newTrain || newTrain === this.lastTrainValue) {
+        return;
       }
+      const previous = this.lastTrainValue;
+      this.lastTrainValue = newTrain;
+      this.trainService.onTrainChanged(newTrain, previous);
     });
 
     this.form.controls.profile.valueChanges.pipe(
-      pairwise(),
       filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
       untilDestroyed(this),
-    ).subscribe(([previous, profile]) => {
-      this.api.call('update.set_profile', [profile]).pipe(
-        switchMap(() => this.trainService.getTrains()),
-        untilDestroyed(this),
-      ).subscribe({
-        next: (trains) => {
-          this.updatingProfile = true;
-          this.trains = Object.entries(trains.trains).map(([value, train]) => ({
-            value,
-            label: train.description,
-          }));
-          this.singleDescription = Object.values(trains.trains)[0]?.description;
-          const selectedDescription = trains.trains[trains.selected]?.description?.toLowerCase() ?? '';
-          this.trainService.currentTrainDescription$.next(selectedDescription);
-          this.trainService.trainDescriptionOnPageLoad$.next(selectedDescription);
-          this.trainService.fullTrainList$.next(trains.trains);
-          this.trainService.selectedTrain$.next(trains.selected);
-          this.trainService.trainValue$.next(trains.selected);
-          this.form.controls.train.patchValue(trains.selected, { emitEvent: false });
-          this.updatingProfile = false;
-          this.trainService.check();
-          this.cdr.markForCheck();
+    ).subscribe((profile) => {
+      if (!this.confirmedProfile || this.updatingProfile || profile === this.confirmedProfile) {
+        return;
+      }
+      this.updatingProfile = true;
+      this.form.controls.profile.disable({ emitEvent: false });
+      this.form.controls.train.disable({ emitEvent: false });
+      this.api.call('update.set_profile', [profile]).pipe(take(1), untilDestroyed(this)).subscribe({
+        next: () => {
+          this.confirmedProfile = profile;
+          this.trainService.getTrains().pipe(take(1), untilDestroyed(this)).subscribe({
+            next: (trains) => {
+              this.applyProfileTrains(trains);
+              this.finishProfileUpdate();
+              this.trainService.check();
+            },
+            error: (error: unknown) => {
+              // The profile was saved; retain it and let Refresh retry the train lookup.
+              this.finishProfileUpdate();
+              this.errorHandler.showErrorModal(error);
+            },
+          });
         },
         error: (error: unknown) => {
-          this.form.controls.profile.patchValue(previous, { emitEvent: false });
+          this.form.controls.profile.setValue(this.confirmedProfile, { emitEvent: false });
+          this.finishProfileUpdate();
           this.errorHandler.showErrorModal(error);
         },
       });
     });
 
-    this.api.call('system.security.config').pipe(
-      switchMap((config) => config.enable_gpos_stig ? EMPTY : this.form.controls.auto_check.valueChanges),
-      filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
-      untilDestroyed(this),
-    ).subscribe(() => {
-      this.trainService.toggleAutoCheck(this.form.controls.auto_check.value);
+    combineLatest([
+      this.api.call('system.security.config'),
+      this.authService.hasRole(Role.SystemUpdateWrite),
+    ]).pipe(take(1), untilDestroyed(this)).subscribe(([config, canWrite]) => {
+      if (config.enable_gpos_stig || !canWrite) {
+        return;
+      }
+      this.form.controls.auto_check.enable({ emitEvent: false });
+      this.form.controls.auto_check.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
+        this.trainService.toggleAutoCheck(value);
+      });
     });
   }
+
+  protected refreshTrains(): void {
+    if (this.updatingProfile) {
+      return;
+    }
+    this.trainService.getTrains().pipe(take(1), untilDestroyed(this)).subscribe({
+      next: (trains) => {
+        this.applyProfileTrains(trains);
+        this.trainService.check();
+      },
+      error: (error: unknown) => this.errorHandler.showErrorModal(error),
+    });
+  }
+
+  private applyProfileTrains(trains: SystemUpdateTrains): void {
+    this.trains = Object.entries(trains.trains).map(([value, train]) => ({
+      value,
+      label: train.description,
+    }));
+    this.singleDescription = Object.values(trains.trains)[0]?.description;
+    const selectedDescription = trains.trains[trains.selected]?.description?.toLowerCase() ?? '';
+    this.trainService.currentTrainDescription$.next(selectedDescription);
+    this.trainService.trainDescriptionOnPageLoad$.next(selectedDescription);
+    this.trainService.fullTrainList$.next(trains.trains);
+    this.trainService.selectedTrain$.next(trains.selected);
+    this.lastTrainValue = trains.selected || '';
+    this.trainService.trainValue$.next(this.lastTrainValue);
+    this.form.controls.train.patchValue(this.lastTrainValue, { emitEvent: false });
+    this.cdr.markForCheck();
+  }
+
+  private finishProfileUpdate(): void {
+    this.updatingProfile = false;
+    if (this.confirmedProfile) {
+      this.form.controls.profile.setValue(this.confirmedProfile, { emitEvent: false });
+    }
+    this.form.controls.profile.enable({ emitEvent: false });
+    this.form.controls.train.enable({ emitEvent: false });
+    this.cdr.markForCheck();
+  }
+
 }

@@ -86,6 +86,16 @@ describe('TrainCardComponent', () => {
     expect(spectator.inject(TrainService).toggleAutoCheck).toHaveBeenCalledWith(true);
   });
 
+  it('sends the first user-selected train with the loaded train as previous', () => {
+    spectator.component.form.controls.train.setValue('another train');
+    expect(spectator.inject(TrainService).onTrainChanged).toHaveBeenCalledWith('another train', 'some train');
+  });
+
+  it('does not write profile or auto-check during the initial settings load', () => {
+    expect(spectator.inject(ApiService).call).not.toHaveBeenCalledWith('update.set_profile', expect.anything());
+    expect(spectator.inject(TrainService).toggleAutoCheck).not.toHaveBeenCalled();
+  });
+
   it('saves the selected update profile and refreshes eligible trains', () => {
     jest.spyOn(spectator.inject(TrainService), 'getTrains').mockReturnValue(of({
       trains: { 'new train': { sequence: '', description: 'geNASis [release] [developer]' } },

@@ -45,7 +45,8 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
           class="refresh-button"
           matTooltip="Refresh"
           ixTest="refresh"
-          (click)="trainService.check()"
+          [disabled]="!checkable || updatingProfile || isUpdateRunning"
+          (click)="refreshTrains()"
         >
           <ix-icon name="refresh"></ix-icon>
         </button>
@@ -64,8 +65,8 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
           class="single-train-refresh-button"
           ixTest="refresh"
           [matTooltip]="'Refresh' | translate"
-          [disabled]="!checkable || isUpdateRunning"
-          (click)="trainService.check()"
+          [disabled]="!checkable || updatingProfile || isUpdateRunning"
+          (click)="refreshTrains()"
         >
           <ix-icon name="refresh"></ix-icon>
         </button>
