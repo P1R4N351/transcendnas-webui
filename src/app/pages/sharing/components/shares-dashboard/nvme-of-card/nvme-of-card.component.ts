@@ -104,9 +104,9 @@ export class NvmeOfCardComponent implements OnInit {
     const isLoading = this.isLoading();
 
     const dataProvider = new ArrayDataProvider<NvmeOfSubsystemDetails>();
-    dataProvider.setEmptyType(EmptyType.None);
+    dataProvider.emptyType$.next(EmptyType.None);
     if (isLoading) {
-      dataProvider.setEmptyType(EmptyType.Loading);
+      dataProvider.emptyType$.next(EmptyType.Loading);
       return dataProvider;
     }
 
@@ -117,7 +117,7 @@ export class NvmeOfCardComponent implements OnInit {
       propertyName: 'name',
     });
     if (!subsystems.length) {
-      dataProvider.setEmptyType(EmptyType.NoPageData);
+      dataProvider.emptyType$.next(EmptyType.NoPageData);
     } else {
       dataProvider.expandedRow = subsystems[0];
     }

@@ -94,7 +94,7 @@ export class NvmeOfComponent implements OnInit {
 
       if (!isLoading) {
         if (!subsystems.length) {
-          this.dataProvider.setEmptyType(EmptyType.NoPageData);
+          this.dataProvider.emptyType$.next(EmptyType.NoPageData);
         } else {
           const urlName = this.activatedRoute.snapshot.paramMap.get('name');
           const selectedName = this.selectedSubsystemName || urlName;
