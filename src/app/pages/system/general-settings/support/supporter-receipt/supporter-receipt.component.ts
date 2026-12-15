@@ -5,7 +5,7 @@
  * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
  */
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -45,7 +45,8 @@ import { systemInfoUpdated } from 'app/store/system-info/system-info.actions';
     TranslateModule,
   ],
 })
-export class SupporterReceiptComponent {
+export class SupporterReceiptComponent implements OnDestroy {
+  private destroyed = false;
   protected readonly requiredRoles = [Role.FullAdmin];
   protected readonly receipt = { fcName: 'receipt', label: 'Signed supporter receipt or revocation' };
   protected readonly form = this.fb.nonNullable.group({
@@ -61,9 +62,12 @@ export class SupporterReceiptComponent {
     private translate: TranslateService,
     private cdr: ChangeDetectorRef,
     private errorHandler: FormErrorHandlerService,
-    private destroyRef: DestroyRef,
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {}
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+  }
 
   onSubmit(kind: 'receipt' | 'revocation'): void {
     if (this.form.invalid || this.isFormLoading) {
@@ -78,7 +82,7 @@ export class SupporterReceiptComponent {
       next: (status) => {
         this.isFormLoading = false;
         this.store.dispatch(systemInfoUpdated());
-        if (this.destroyRef.destroyed) {
+        if (this.destroyed) {
           return;
         }
         this.snackbar.success(this.translate.instant('Verified supporter badges remaining: {count}', {
@@ -88,7 +92,7 @@ export class SupporterReceiptComponent {
       },
       error: (error: unknown) => {
         this.isFormLoading = false;
-        if (this.destroyRef.destroyed) {
+        if (this.destroyed) {
           return;
         }
         this.errorHandler.handleValidationErrors(error, this.form);
