@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy, Component, Inject, OnInit,
 } from '@angular/core';
@@ -33,7 +37,7 @@ export class AppComponent implements OnInit {
     this.wsStatus.isAuthenticated$.pipe(untilDestroyed(this)).subscribe((isAuthenticated) => {
       this.isAuthenticated = isAuthenticated;
     });
-    this.title.setTitle('TrueNAS - ' + this.window.location.hostname);
+    this.title.setTitle('geNASis - ' + this.window.location.hostname);
 
     this.setFavicon(this.window.matchMedia('(prefers-color-scheme: dark)').matches);
 
