@@ -1,3 +1,9 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+-->
 @if (!!allCount()) {
   {{ 'Backup' | translate }}
   <a
@@ -15,9 +21,9 @@
     ixTest="another-TrueNAS"
     (click)="addReplicationTask.emit()"
   >
-    {{ 'to another TrueNAS' | translate }}
+    {{ 'to another ZFS host' | translate }}
   </a>
 } @else {
-  {{ 'Backup to Cloud or another TrueNAS via links below' | translate }}
+  {{ 'Backup to cloud or another ZFS host via links below' | translate }}
 }
 

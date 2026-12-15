@@ -1,3 +1,10 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { Spectator } from '@ngneat/spectator';
@@ -158,7 +165,7 @@ describe('WidgetBackupComponent', () => {
 
     it('hides tiles when no data', async () => {
       expect(await widgetBackup.getTiles()).toBeNull();
-      expect(await widgetBackup.getEmptyCardMessage()).toBe('Backup to Cloud or another TrueNAS via links below');
+      expect(await widgetBackup.getEmptyCardMessage()).toBe('Backup to cloud or another ZFS host via links below');
     });
   });
 
@@ -243,7 +250,7 @@ describe('WidgetBackupComponent', () => {
     it('shows backup actions only when one tile has received tasks', async () => {
       expect(await widgetBackup.getBannerMessage()).toBeNull();
       expect(await widgetBackup.getBackupActionMessages()).toEqual({
-        Replication: 'Backup  to cloud  or  to another TrueNAS',
+        Replication: 'Backup  to cloud  or  to another ZFS host',
         Rsync: null,
       });
     });
@@ -286,7 +293,7 @@ describe('WidgetBackupComponent', () => {
     it('shows backup actions only when one tile has received tasks', async () => {
       expect(await widgetBackup.getBannerMessage()).toBeNull();
       expect(await widgetBackup.getBackupActionMessages()).toEqual({
-        Replication: 'Backup  to cloud  or  to another TrueNAS',
+        Replication: 'Backup  to cloud  or  to another ZFS host',
         Rsync: null,
       });
     });
