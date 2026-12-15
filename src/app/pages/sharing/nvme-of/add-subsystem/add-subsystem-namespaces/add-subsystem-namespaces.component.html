@@ -27,8 +27,10 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
         <div class="namespace-actions">
           <button
             mat-icon-button
+            type="button"
             ixTest="delete-namespace"
             [matTooltip]="'Remove namespace' | translate"
+            [attr.aria-label]="'Remove namespace' | translate"
             (click)="onDeleteNamespace(i)"
           >
             <ix-icon name="clear"></ix-icon>

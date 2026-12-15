@@ -42,6 +42,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
                   mat-icon-button
                   [ixTest]="['delete-namespace', namespace.device_path]"
                   [matTooltip]="'Delete namespace' | translate"
+                  [attr.aria-label]="'Delete namespace' | translate"
                   (click)="onDeleteNamespace(namespace)"
                 >
                   <ix-icon name="mdi-delete"></ix-icon>

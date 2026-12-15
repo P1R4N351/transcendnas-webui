@@ -10,7 +10,7 @@ import {
 import { MatTooltip } from '@angular/material/tooltip';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { forkJoin, of } from 'rxjs';
+import { finalize, forkJoin, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { UiSearchDirective } from 'app/directives/ui-search.directive';
@@ -67,21 +67,18 @@ export class SubsystemHostsCardComponent {
   protected hostAdded(host: NvmeOfHost): void {
     const subsystem = this.subsystem();
 
-    const disallowAll$ = subsystem.allow_any_host
-      ? this.nvmeOfService.updateSubsystem(subsystem, { allow_any_host: false })
-      : of(null);
-
-    disallowAll$
+    this.nvmeOfService.associateHosts(subsystem, [host])
       .pipe(
-        switchMap(() => this.nvmeOfService.associateHosts(subsystem, [host])),
+        switchMap(() => subsystem.allow_any_host
+          ? this.nvmeOfService.updateSubsystem(subsystem, { allow_any_host: false })
+          : of(null)),
         this.loader.withLoader(),
         this.errorHandler.catchError(),
+        finalize(() => this.nvmeOfStore.initialize()),
         untilDestroyed(this),
       )
       .subscribe(() => {
-        // TODO: Consider reloading a single record or removing loading animation.
         this.snackbar.success(this.translate.instant('Host added to the subsystem'));
-        this.nvmeOfStore.initialize();
       });
   }
 
@@ -99,11 +96,11 @@ export class SubsystemHostsCardComponent {
         }),
         this.loader.withLoader(),
         this.errorHandler.catchError(),
+        finalize(() => this.nvmeOfStore.initialize()),
         untilDestroyed(this),
       )
       .subscribe(() => {
         this.snackbar.success(this.translate.instant('All hosts are now allowed'));
-        this.nvmeOfStore.initialize();
       });
   }
 

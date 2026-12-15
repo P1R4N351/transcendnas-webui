@@ -11,9 +11,9 @@ import { MatCard, MatCardContent } from '@angular/material/card';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
-  finalize, switchMap,
+  defer, finalize, switchMap,
 } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { map, startWith, tap } from 'rxjs/operators';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { NvmeOfTransportType, nvmeOfTransportTypeLabels } from 'app/enums/nvme-of.enum';
 import { Role } from 'app/enums/role.enum';
@@ -86,8 +86,9 @@ export class PortFormComponent implements OnInit {
     addr_traddr: ['', Validators.required],
   });
 
-  protected addresses$ = this.form.controls.addr_trtype.valueChanges.pipe(
-    startWith(this.form.value.addr_trtype),
+  protected addresses$ = defer(() => this.form.controls.addr_trtype.valueChanges.pipe(
+    tap(() => this.form.controls.addr_traddr.setValue('')),
+    startWith(this.form.controls.addr_trtype.value),
     switchMap((type) => {
       const transport = Object.values(NvmeOfTransportType).includes(type as NvmeOfTransportType)
         ? type as NvmeOfTransportType
@@ -95,7 +96,7 @@ export class PortFormComponent implements OnInit {
       return this.api.call('nvmet.port.transport_address_choices', [transport]);
     }),
     choicesToOptions(),
-  );
+  ));
 
   get isTcp(): boolean {
     return this.form.value.addr_trtype === NvmeOfTransportType.Tcp;
@@ -115,7 +116,7 @@ export class PortFormComponent implements OnInit {
     if (existingPort) {
       this.existingPort.set(existingPort);
 
-      this.form.patchValue(existingPort);
+      this.form.patchValue(existingPort, { emitEvent: false });
     }
   }
 

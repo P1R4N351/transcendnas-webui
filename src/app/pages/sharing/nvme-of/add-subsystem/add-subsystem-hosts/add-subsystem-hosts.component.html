@@ -37,7 +37,9 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
           <span class="host-actions">
             <button
               mat-icon-button
+              type="button"
               [ixTest]="['remove-host-association', host.hostnqn]"
+              [attr.aria-label]="'Remove host' | translate"
               (click)="onRemoveHost(host)"
             >
               <ix-icon class="icon" name="clear"></ix-icon>
