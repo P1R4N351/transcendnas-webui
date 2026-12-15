@@ -1,0 +1,19 @@
+<!-- AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
+<span>
+  {{ 'Details for' | translate }}
+  {{ subsystem()?.name }}
+</span>
+
+<div class="detail-actions">
+  <button
+    *ixRequiresRoles="requiredRoles"
+    mat-button
+    ixTest="delete-subsys"
+    (click)="deleteSubsystem()"
+  >
+    {{ 'Delete' | translate }}
+  </button>
+</div>
