@@ -163,7 +163,6 @@ export class HostFormComponent implements OnInit {
 
     request$.pipe(
       finalize(() => this.isLoading.set(false)),
-      this.errorHandler.catchError(),
       untilDestroyed(this),
     ).subscribe({
       next: (savedHost) => {

@@ -131,7 +131,7 @@ export class BaseNamespaceFormComponent implements OnInit, OnChanges {
         device_type: this.namespace().device_type === NvmeOfNamespaceType.Zvol
           ? FormNamespaceType.Zvol
           : FormNamespaceType.ExistingFile,
-      });
+      }, { emitEvent: false });
     }
   }
 
