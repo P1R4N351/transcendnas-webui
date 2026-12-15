@@ -122,7 +122,7 @@ export class ManagePortsDialog implements OnInit {
         return state.ports.map((port) => ({
           ...port,
           usedInSubsystems: state.subsystems
-            .filter((subsystem) => subsystem.ports.some((subsystemPort) => subsystemPort.id === port.id))
+            .filter((subsystem) => subsystem.ports?.includes(port.id))
             .length,
         }));
       }),
