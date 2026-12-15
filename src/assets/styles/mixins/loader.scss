@@ -1,13 +1,15 @@
+// AI-NOTICE:Schema-Version=0.1; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui
 @import 'scss-imports/variables';
 
 // TODO: Reloads image again. Consider using one from ix-icon sprite.
 @mixin background-logo-loader($zoom: 1) {
   &::after {
     animation: loading 2s linear infinite;
-    background: transparent url('assets/icons/custom/truenas-logo-mark.svg') no-repeat center center;
+    background: transparent url('assets/images/genasis-planet-genesis.png') no-repeat center center;
+    background-size: contain;
     color: var(--fg2);
     content: '';
-    filter: invert(1);
+    height: 100px * $zoom;
     left: 50%;
     opacity: 0.1;
     position: absolute;
@@ -16,6 +18,7 @@
     width: 100px * $zoom;
 
     @media (max-width: $breakpoint-tablet) {
+      height: 100px * $zoom * 0.75;
       width: 100px * $zoom * 0.75;
     }
   }

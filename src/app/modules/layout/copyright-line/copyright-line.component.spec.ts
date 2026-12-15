@@ -40,7 +40,7 @@ describe('CopyrightLineComponent', () => {
     store$.refreshState();
     spectator.detectChanges();
 
-    expect(spectator.fixture.nativeElement).toHaveText(`geNASis  © ${buildYear} Includes software © iXsystems, Inc.`);
+    expect(spectator.fixture.nativeElement).toHaveText(`© ${buildYear} geNASis contributors Portions of this software © iXsystems, Inc.`);
     expect(spectator.fixture.nativeElement).toHaveText('iXsystems, Inc');
     expect(spectator.query('a')).not.toExist();
   });
@@ -50,7 +50,7 @@ describe('CopyrightLineComponent', () => {
     store$.refreshState();
     spectator.detectChanges();
 
-    expect(spectator.fixture.nativeElement).toHaveText(`geNASis  © ${buildYear} Includes software © iXsystems, Inc.`);
+    expect(spectator.fixture.nativeElement).toHaveText(`© ${buildYear} geNASis contributors Portions of this software © iXsystems, Inc.`);
     expect(spectator.fixture.nativeElement).toHaveText('iXsystems, Inc');
     expect(spectator.query('a')).not.toExist();
   });
@@ -60,7 +60,7 @@ describe('CopyrightLineComponent', () => {
     store$.refreshState();
     spectator.detectChanges();
 
-    expect(spectator.fixture.nativeElement).toHaveText(`geNASis  © ${buildYear} Includes software © iXsystems, Inc.`);
+    expect(spectator.fixture.nativeElement).toHaveText(`© ${buildYear} geNASis contributors Portions of this software © iXsystems, Inc.`);
     expect(spectator.fixture.nativeElement).toHaveText('iXsystems, Inc');
     expect(spectator.query('a')).not.toExist();
   });
