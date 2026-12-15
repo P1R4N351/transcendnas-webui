@@ -13,13 +13,13 @@ import {
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
 import { NvmeOfSubsystemDetails } from 'app/interfaces/nvme-of.interface';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import {
   SubsystemDeleteDialogComponent,
 } from 'app/pages/sharing/nvme-of/subsystem-details-header/subsystem-delete-dialog/subsystem-delete-dialog.component';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -37,7 +37,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
 export class SubsystemsDetailsHeaderComponent {
   private matDialog = inject(MatDialog);
   private api = inject(ApiService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
 
   subsystem = input.required<NvmeOfSubsystemDetails>();
@@ -57,7 +57,7 @@ export class SubsystemsDetailsHeaderComponent {
         switchMap(({ force }) => {
           return this.api.call('nvmet.subsys.delete', [this.subsystem().id, { force }]).pipe(
             this.loader.withLoader(),
-            this.errorHandler.withErrorHandler(),
+            this.errorHandler.catchError(),
           );
         }),
         untilDestroyed(this),

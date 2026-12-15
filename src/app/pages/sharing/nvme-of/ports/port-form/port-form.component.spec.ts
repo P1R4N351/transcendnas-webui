@@ -74,6 +74,7 @@ describe('PortFormComponent', () => {
     }]);
     expect(spectator.inject(SlideInRef).close).toHaveBeenCalledWith({
       response: newPort,
+      error: null,
     });
   });
 
@@ -93,6 +94,7 @@ describe('PortFormComponent', () => {
     }]);
     expect(spectator.inject(SlideInRef).close).toHaveBeenCalledWith({
       response: newPort,
+      error: null,
     });
   });
 

@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextVolumes = {
@@ -46,7 +51,7 @@ the system dataset transfers back to the TrueNAS operating system device.'),
 
   upgradePoolDialog_warning: T('Proceed with upgrading the pool? WARNING: Upgrading a pool is a\
  one-way operation that might make some features of\
- the pool incompatible with older versions of TrueNAS: '),
+ the pool incompatible with older OpenZFS versions: '),
 
   acl_edit_msg: T('Root dataset ACL cannot be edited.'),
 

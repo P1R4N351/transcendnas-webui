@@ -1,3 +1,9 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+-->
 <mat-card class="train-card">
   @if (updateService.isLoading$ | async) {
     <mat-spinner
@@ -7,6 +13,15 @@
     </mat-spinner>
   }
   <form class="ix-form-container" [formGroup]="form">
+    <div class="train-card-row train-select-row">
+      <ix-select
+        *ixRequiresRoles="writeRoles"
+        formControlName="profile"
+        [label]="'Update profile' | translate"
+        [options]="profiles$"
+        [required]="true"
+      ></ix-select>
+    </div>
     <div class="train-card-row">
       <ix-checkbox
         *ixRequiresRoles="requiredRoles"

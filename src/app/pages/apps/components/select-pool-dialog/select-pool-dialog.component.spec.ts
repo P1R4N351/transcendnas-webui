@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -71,6 +74,14 @@ describe('SelectPoolDialogComponent', () => {
 
     expect(spectator.inject(DockerStore).setDockerPool).toHaveBeenCalledWith('pool2');
     expect(spectator.inject(MatDialogRef).close).toHaveBeenCalledWith(true);
+  });
+
+  it('requests a data move only when selected for a different existing pool', () => {
+    spectator.component['selectedPool'] = 'pool1';
+    spectator.component.form.patchValue({ pool: 'pool2', migrateApplications: true });
+    spectator.component.onSubmit();
+
+    expect(spectator.inject(DockerStore).setDockerPool).toHaveBeenCalledWith('pool2', true);
   });
 
   it('shows a warning when no pools are available and takes user to create one', () => {

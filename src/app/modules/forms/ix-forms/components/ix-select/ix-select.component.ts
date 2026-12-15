@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, ChangeDetectorRef,
@@ -63,6 +67,7 @@ export class IxSelectComponent implements ControlValueAccessor, OnInit, OnChange
   readonly tooltip = input<string>();
   readonly multiple = input<boolean>();
   readonly emptyValue = input<string | null>(null);
+  readonly emptyLabel = input('--');
   readonly hideEmpty = input(false);
   readonly showSelectAll = input(false);
   readonly compareWith = input<(val1: unknown, val2: unknown) => boolean>((val1, val2) => val1 === val2);

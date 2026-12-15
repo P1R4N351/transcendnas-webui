@@ -21,7 +21,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
             <ix-explorer
               formControlName="device_path"
               [label]="'Path To Zvol' | translate"
-              [rootNodes]="zvolsRootNode"
+              [root]="zvolsRootNode[0].path"
               [nodeProvider]="zvolProvider"
             >
               <ix-explorer-create-zvol></ix-explorer-create-zvol>
@@ -32,7 +32,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
             <ix-explorer
               formControlName="device_path"
               [label]="'Path To File' | translate"
-              [rootNodes]="datasetsRootNode"
+              [root]="datasetsRootNode[0].path"
               [nodeProvider]="fileProvider"
             ></ix-explorer>
           }
@@ -41,7 +41,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
             <ix-explorer
               formControlName="device_path"
               [label]="'Parent Directory' | translate"
-              [rootNodes]="datasetsRootNode"
+              [root]="datasetsRootNode[0].path"
               [nodeProvider]="directoryProvider"
             ></ix-explorer>
 

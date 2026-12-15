@@ -72,7 +72,7 @@ export class PortFormComponent implements OnInit {
     map((supportedTransports) => {
       const allOptions = mapToOptions(nvmeOfTransportTypeLabels, this.translate);
 
-      return allOptions.filter((option) => supportedTransports.includes(option.value));
+      return allOptions.filter((option) => supportedTransports.includes(option.value as NvmeOfTransportType));
     }),
   );
 
@@ -89,7 +89,10 @@ export class PortFormComponent implements OnInit {
   protected addresses$ = this.form.controls.addr_trtype.valueChanges.pipe(
     startWith(this.form.value.addr_trtype),
     switchMap((type) => {
-      return this.api.call('nvmet.port.transport_address_choices', [type]);
+      const transport = Object.values(NvmeOfTransportType).includes(type as NvmeOfTransportType)
+        ? type as NvmeOfTransportType
+        : NvmeOfTransportType.Tcp;
+      return this.api.call('nvmet.port.transport_address_choices', [transport]);
     }),
     choicesToOptions(),
   );
@@ -137,6 +140,7 @@ export class PortFormComponent implements OnInit {
       next: (port) => {
         this.slideInRef.close({
           response: port,
+          error: null,
         });
       },
       error: (error: unknown) => {

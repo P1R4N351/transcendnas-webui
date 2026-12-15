@@ -1,0 +1,27 @@
+<!-- AI-NOTICE:Schema-Version=0.1 AI-NOTICE:License=GPL-3.0-only AI-NOTICE:Project=genasis AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
+@if (!isOpen()) {
+  <button
+    class="edit-trigger"
+    type="button"
+    [ixTest]="[valueAsText(), 'edit']"
+    [attr.aria-label]="ariaLabel()"
+    [class.edit-trigger-empty]="isEmpty()"
+    [class.readonly]="readonly()"
+    [class.disabled]="disabled()"
+    (click)="open()"
+  >
+    <div #triggerValue (cdkObserveContent)="checkVisibleValue()">
+      <ng-content select="[view]"></ng-content>
+    </div>
+
+    @if (isEmpty()) {
+      {{ emptyValue() }}
+    }
+
+    <ix-icon class="edit-trigger-icon" name="mdi-pencil"></ix-icon>
+  </button>
+} @else {
+  <div class="edit-slot">
+    <ng-content select="[edit]"></ng-content>
+  </div>
+}

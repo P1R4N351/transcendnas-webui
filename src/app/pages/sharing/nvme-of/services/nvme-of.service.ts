@@ -12,14 +12,12 @@ import { NvmeOfTransportType } from 'app/enums/nvme-of.enum';
 import { RdmaProtocolName } from 'app/enums/service-name.enum';
 import { NvmeOfHost, NvmeOfPort, NvmeOfSubsystem } from 'app/interfaces/nvme-of.interface';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { LicenseService } from 'app/services/license.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NvmeOfService {
   private api = inject(ApiService);
-  private license = inject(LicenseService);
 
   private maxConcurrentRequests = 15;
 
@@ -27,22 +25,26 @@ export class NvmeOfService {
 
   getSupportedTransports(): Observable<NvmeOfTransportType[]> {
     return combineLatest([
-      this.license.hasFibreChannel$,
+      this.api.call('fc.capable').pipe(catchError(() => of(false))),
       this.isRdmaCapable(),
     ])
       .pipe(
-        map(([hasFibreChannel, isRdmaCapable]) => {
+        switchMap(([hasFibreChannel, isRdmaCapable]) => {
           const transports = [NvmeOfTransportType.Tcp];
-
-          if (hasFibreChannel) {
-            transports.push(NvmeOfTransportType.FibreChannel);
-          }
-
           if (isRdmaCapable) {
             transports.push(NvmeOfTransportType.Rdma);
           }
+          if (!hasFibreChannel) {
+            return of(transports);
+          }
 
-          return transports;
+          // Hardware capability alone does not mean the NVMe target has a usable FC address.
+          return this.api.call('nvmet.port.transport_address_choices', [NvmeOfTransportType.FibreChannel]).pipe(
+            map((addresses) => Object.keys(addresses).length > 0
+              ? [NvmeOfTransportType.Tcp, NvmeOfTransportType.FibreChannel, ...transports.slice(1)]
+              : transports),
+            catchError(() => of(transports)),
+          );
         }),
         take(1),
       );

@@ -1,3 +1,4 @@
+<!-- AI-NOTICE:Schema-Version=0.1 AI-NOTICE:License=GPL-3.0-only AI-NOTICE:Project=genasis AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <div class="full-width container has-tooltip">
   @if (label() || tooltip()) {
     <ix-label
@@ -52,7 +53,7 @@
             [value]="emptyValue()"
             [ixTest]="[controlDirective.name, 'select']"
           >
-            --
+            {{ emptyLabel() | translate }}
           </mat-option>
         }
         @for (option of opts; track option.label) {
