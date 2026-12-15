@@ -112,6 +112,7 @@ export class TrainService {
       error: (error: unknown) => {
         this.dialogService.error(this.errorHandler.parseError(error));
         this.trainValue$.next(prevTrain);
+        this.setTrainDescription();
         this.updateService.isLoading$.next(false);
       },
       complete: () => {

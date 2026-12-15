@@ -8,7 +8,7 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, of, Subject } from 'rxjs';
 import { mockApi, mockCall } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { SystemSecurityConfig } from 'app/interfaces/system-security-config.interface';
@@ -94,6 +94,27 @@ describe('TrainCardComponent', () => {
   it('does not write profile or auto-check during the initial settings load', () => {
     expect(spectator.inject(ApiService).call).not.toHaveBeenCalledWith('update.set_profile', expect.anything());
     expect(spectator.inject(TrainService).toggleAutoCheck).not.toHaveBeenCalled();
+  });
+
+  it('discards a refresh result from before a profile change', async () => {
+    const pending = new Subject<SystemUpdateTrains>();
+    const service = spectator.inject(TrainService);
+    jest.spyOn(service, 'getTrains').mockReturnValueOnce(pending).mockReturnValueOnce(of({
+      trains: { 'new train': { sequence: '', description: 'New profile train' } },
+      current: 'new train',
+      selected: 'new train',
+    } as SystemUpdateTrains));
+    const refreshButton = await loader.getHarness(MatButtonHarness.with({ selector: '[ixTest="refresh"]' }));
+    await refreshButton.click();
+    spectator.component.form.controls.profile.setValue('DEVELOPER');
+    pending.next({
+      trains: { 'old train': { sequence: '', description: 'Old profile train' } },
+      current: 'old train',
+      selected: 'old train',
+    } as SystemUpdateTrains);
+    pending.complete();
+    expect(spectator.component.singleDescription).toBe('New profile train');
+    expect(spectator.component.form.controls.train.value).toBe('new train');
   });
 
   it('saves the selected update profile and refreshes eligible trains', () => {

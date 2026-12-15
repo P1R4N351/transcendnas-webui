@@ -61,6 +61,7 @@ export class TrainCardComponent implements OnInit {
   protected updatingProfile = false;
   private confirmedProfile: string | null = null;
   private lastTrainValue = '';
+  private stateGeneration = 0;
   isUpdateRunning = false;
   checkable = false;
   singleDescription: string;
@@ -162,6 +163,9 @@ export class TrainCardComponent implements OnInit {
     });
 
     this.trainService.trainValue$.pipe(untilDestroyed(this)).subscribe((trainValue) => {
+      if (trainValue !== this.lastTrainValue) {
+        this.stateGeneration++;
+      }
       this.lastTrainValue = trainValue;
       this.form.controls.train.patchValue(trainValue, { emitEvent: false });
     });
@@ -171,6 +175,7 @@ export class TrainCardComponent implements OnInit {
         return;
       }
       const previous = this.lastTrainValue;
+      this.stateGeneration++;
       this.lastTrainValue = newTrain;
       this.trainService.onTrainChanged(newTrain, previous);
     });
@@ -182,6 +187,7 @@ export class TrainCardComponent implements OnInit {
       if (!this.confirmedProfile || this.updatingProfile || profile === this.confirmedProfile) {
         return;
       }
+      this.stateGeneration++;
       this.updatingProfile = true;
       this.form.controls.profile.disable({ emitEvent: false });
       this.form.controls.train.disable({ emitEvent: false });
@@ -227,12 +233,23 @@ export class TrainCardComponent implements OnInit {
     if (this.updatingProfile) {
       return;
     }
+    const request = ++this.stateGeneration;
+    const profile = this.form.controls.profile.value;
+    const train = this.form.controls.train.value;
     this.trainService.getTrains().pipe(take(1), untilDestroyed(this)).subscribe({
       next: (trains) => {
+        if (request !== this.stateGeneration || this.updatingProfile
+            || profile !== this.form.controls.profile.value || train !== this.form.controls.train.value) {
+          return;
+        }
         this.applyProfileTrains(trains);
         this.trainService.check();
       },
-      error: (error: unknown) => this.errorHandler.showErrorModal(error),
+      error: (error: unknown) => {
+        if (request === this.stateGeneration) {
+          this.errorHandler.showErrorModal(error);
+        }
+      },
     });
   }
 
