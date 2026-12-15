@@ -5,12 +5,12 @@
  * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
  */
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
+import { take } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
@@ -26,7 +26,6 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import { AppState } from 'app/store';
 import { systemInfoUpdated } from 'app/store/system-info/system-info.actions';
 
-@UntilDestroy()
 @Component({
   selector: 'ix-supporter-receipt',
   templateUrl: './supporter-receipt.component.html',
@@ -62,6 +61,7 @@ export class SupporterReceiptComponent {
     private translate: TranslateService,
     private cdr: ChangeDetectorRef,
     private errorHandler: FormErrorHandlerService,
+    private destroyRef: DestroyRef,
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {}
 
@@ -74,10 +74,13 @@ export class SupporterReceiptComponent {
     const request = kind === 'receipt'
       ? this.api.call('supporter.import_receipts', [[record]])
       : this.api.call('supporter.import_revocations', [[record]]);
-    request.pipe(untilDestroyed(this)).subscribe({
+    request.pipe(take(1)).subscribe({
       next: (status) => {
         this.isFormLoading = false;
         this.store.dispatch(systemInfoUpdated());
+        if (this.destroyRef.destroyed) {
+          return;
+        }
         this.snackbar.success(this.translate.instant('Verified supporter badges remaining: {count}', {
           count: status.badges.length,
         }));
@@ -85,6 +88,9 @@ export class SupporterReceiptComponent {
       },
       error: (error: unknown) => {
         this.isFormLoading = false;
+        if (this.destroyRef.destroyed) {
+          return;
+        }
         this.errorHandler.handleValidationErrors(error, this.form);
         this.cdr.markForCheck();
       },

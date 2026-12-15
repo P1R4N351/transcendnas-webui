@@ -9,6 +9,7 @@
     background-size: contain;
     color: var(--fg2);
     content: '';
+    height: 100px * $zoom;
     left: 50%;
     opacity: 0.1;
     position: absolute;
@@ -17,6 +18,7 @@
     width: 100px * $zoom;
 
     @media (max-width: $breakpoint-tablet) {
+      height: 100px * $zoom * 0.75;
       width: 100px * $zoom * 0.75;
     }
   }
