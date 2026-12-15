@@ -37,7 +37,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
   const systemInfo = {
     remote_info: {
       platform: 'TRUENAS-M40-HA',
-      version: '26.1.0-GoldenGate.1',
+      version: '26.2.0-GoldenGate.2',
       codename: Codename.Goldeye,
       license: {
         contract_type: ContractType.Gold,
@@ -134,7 +134,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
       expect(items).toEqual([
         'Platform: TRUENAS-M40-HA',
         'Edition: Planet Forbidden',
-        'Version: Golden Gate 26.1.0',
+        'Version: Golden Gate 26.2.0',
         'Support License: Gold Contract,  Expires on 2025-01-01',
         'System Serial: AA-00002',
         'Uptime: 1 minute 17 seconds as of 10:34',
