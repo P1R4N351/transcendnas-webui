@@ -24,7 +24,7 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 </ix-page-header>
 
 @let subsystem = dataProvider.expandedRow;
-@let showDetails = !masterList.filterString || subsystem.name.toLowerCase().includes(masterList.filterString.toLowerCase());
+@let showDetails = !!subsystem && (!masterList.filterString || subsystem.name.toLowerCase().includes(masterList.filterString.toLowerCase()));
 
 <ix-master-detail-view
   #masterDetailView="masterDetailViewContext"

@@ -47,15 +47,16 @@ export class SubsystemsDetailsHeaderComponent {
   protected readonly requiredRoles = [Role.SharingNvmeTargetWrite];
 
   deleteSubsystem(): void {
+    const subsystem = this.subsystem();
     this.matDialog.open(
       SubsystemDeleteDialogComponent,
-      { data: this.subsystem(), minWidth: '500px' },
+      { data: subsystem, minWidth: '500px' },
     )
       .afterClosed()
       .pipe(
         filter((data: { confirmed: boolean; force: boolean }) => data?.confirmed),
         switchMap(({ force }) => {
-          return this.api.call('nvmet.subsys.delete', [this.subsystem().id, { force }]).pipe(
+          return this.api.call('nvmet.subsys.delete', [subsystem.id, { force }]).pipe(
             this.loader.withLoader(),
             this.errorHandler.catchError(),
           );

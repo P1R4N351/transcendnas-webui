@@ -148,9 +148,16 @@ export class HostFormComponent implements OnInit {
   }
 
   protected onSubmit(): void {
+    const value = this.form.getRawValue();
+    if (value.requireHostAuthentication && !value.dhchap_key?.trim()) {
+      this.form.controls.dhchap_key.setErrors({ required: true });
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
     this.isLoading.set(true);
 
-    const value = this.form.getRawValue();
     const payload = {
       ...omit(value, 'requireHostAuthentication', 'addDhKeyExchange'),
       dhchap_key: value.requireHostAuthentication ? value.dhchap_key : null,
