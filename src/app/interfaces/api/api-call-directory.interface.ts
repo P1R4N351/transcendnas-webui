@@ -860,6 +860,8 @@ export interface ApiCallDirectory {
   'support.update': { params: [SupportConfigUpdate]; response: SupportConfig };
   'support.similar_issues': { params: SimilarIssuesParams; response: SimilarIssue[] };
   'support.attach_ticket_max_size': { params: void; response: number };
+  'supporter.import_receipts': { params: [receipts: string[]]; response: { badges: { kind: 'supporter' }[] } };
+  'supporter.import_revocations': { params: [revocations: string[]]; response: { badges: { kind: 'supporter' }[] } };
 
   // System
   'system.advanced.config': { params: void; response: AdvancedConfig };

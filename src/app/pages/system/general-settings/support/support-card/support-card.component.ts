@@ -1,3 +1,10 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
   signal,
@@ -34,6 +41,7 @@ import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { getProductImageSrc } from 'app/pages/dashboard/widgets/system/common/widget-sys-info.utils';
 import { LicenseComponent } from 'app/pages/system/general-settings/support/license/license.component';
+import { SupporterReceiptComponent } from 'app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component';
 import { LicenseInfoInSupport } from 'app/pages/system/general-settings/support/license-info-in-support.interface';
 import { ProactiveComponent } from 'app/pages/system/general-settings/support/proactive/proactive.component';
 import {
@@ -153,6 +161,10 @@ export class SupportCardComponent implements OnInit {
 
   updateLicense(): void {
     this.slideIn.open(LicenseComponent);
+  }
+
+  importSupporterReceipt(): void {
+    this.slideIn.open(SupporterReceiptComponent);
   }
 
   feedbackDialog(): void {

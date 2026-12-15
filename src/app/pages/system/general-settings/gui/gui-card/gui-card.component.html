@@ -1,3 +1,7 @@
+<!-- AI-NOTICE:Schema-Version=0.1 -->
+<!-- AI-NOTICE:License=GPL-3.0-only -->
+<!-- AI-NOTICE:Project=genasis -->
+<!-- AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
 <mat-card [ixUiSearch]="searchableElements.elements.gui">
   <mat-toolbar-row>
     <h3>{{ helptext.guiTitle| translate }}</h3>
@@ -63,12 +67,6 @@
         <span class="label">{{ helptext.ui_httpsredirect.label | translate }}:</span>
         <span *ixWithLoadingState="generalConfig$ as generalConfig" class="value">
           {{ generalConfig.ui_httpsredirect ? ('Enabled' | translate) : ('Disabled' | translate) }}
-        </span>
-      </mat-list-item>
-      <mat-list-item  [ixUiSearch]="searchableElements.elements.usageCollection">
-        <span class="label">{{ helptext.usage_collection.label | translate }}:</span>
-        <span *ixWithLoadingState="generalConfig$ as generalConfig" class="value">
-          {{ generalConfig.usage_collection ? ('Enabled' | translate) : ('Disabled' | translate) }}
         </span>
       </mat-list-item>
       <mat-list-item [ixUiSearch]="searchableElements.elements.consoleMsg">

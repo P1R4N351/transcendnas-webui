@@ -185,6 +185,10 @@ export class TrainCardComponent implements OnInit {
             value,
             label: train.description,
           }));
+          this.singleDescription = Object.values(trains.trains)[0]?.description;
+          const selectedDescription = trains.trains[trains.selected]?.description?.toLowerCase() ?? '';
+          this.trainService.currentTrainDescription$.next(selectedDescription);
+          this.trainService.trainDescriptionOnPageLoad$.next(selectedDescription);
           this.trainService.fullTrainList$.next(trains.trains);
           this.trainService.selectedTrain$.next(trains.selected);
           this.trainService.trainValue$.next(trains.selected);

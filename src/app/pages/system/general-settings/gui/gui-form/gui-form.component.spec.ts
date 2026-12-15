@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -11,7 +15,6 @@ import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { mockWindow } from 'app/core/testing/utils/mock-window.utils';
 import { Certificate } from 'app/interfaces/certificate.interface';
 import { SystemGeneralConfig } from 'app/interfaces/system-config.interface';
-import { SystemSecurityConfig } from 'app/interfaces/system-security-config.interface';
 import { DialogService } from 'app/modules/dialog/dialog.service';
 import {
   WithManageCertificatesLinkComponent,
@@ -72,9 +75,6 @@ describe('GuiFormComponent', () => {
       mockApi([
         mockCall('system.general.update', mockSystemGeneralConfig),
         mockCall('system.general.ui_restart'),
-        mockCall('system.security.config', {
-          enable_gpos_stig: false,
-        } as SystemSecurityConfig),
       ]),
       mockProvider(SlideInRef, slideInRef),
       mockProvider(WebSocketHandlerService),
@@ -146,7 +146,6 @@ describe('GuiFormComponent', () => {
           'HTTPS Protocols': ['TLSv1.2', 'TLSv1.3'],
           'Show Console Messages': false,
           Theme: 'iX Dark',
-          'Usage collection': false,
           'Web Interface HTTP -> HTTPS Redirect': false,
           'Web Interface HTTP Port': '80',
           'Web Interface HTTPS Port': '443',
@@ -160,19 +159,16 @@ describe('GuiFormComponent', () => {
       const form = await loader.getHarness(IxFormHarness);
       await form.fillForm({
         'Show Console Messages': true,
-        'Usage collection': true,
       });
 
       const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Save' }));
       await saveButton.click();
 
       expect(api.call).toHaveBeenCalledWith('system.general.update', [
-        {
-          ...mockSystemGeneralConfig,
-          ui_certificate: 1,
-          ui_consolemsg: true,
-          usage_collection: true,
-        },
+        expect.objectContaining({ ui_certificate: 1, ui_consolemsg: true }),
+      ]);
+      expect(api.call).not.toHaveBeenCalledWith('system.general.update', [
+        expect.objectContaining({ usage_collection: expect.anything() }),
       ]);
     });
 
@@ -230,42 +226,4 @@ describe('GuiFormComponent', () => {
     });
   });
 
-  describe('is STIG mode ON', () => {
-    beforeEach(() => {
-      spectator = createComponent({
-        providers: [
-          mockProvider(ApiService, {
-            call: jest.fn((method: string) => {
-              if (method === 'system.security.config') {
-                return of({ enable_gpos_stig: true });
-              }
-              return of(null);
-            }),
-          }),
-        ],
-      });
-      loader = TestbedHarnessEnvironment.loader(spectator.fixture);
-      api = spectator.inject(ApiService);
-    });
-
-    it('disables usage_collection control when GPOS STIG is enabled', () => {
-      const control = spectator.component.formGroup.controls.usage_collection;
-      expect(control.disabled).toBe(true);
-    });
-
-    it('does not include usage_collection in update payload', async () => {
-      const form = await loader.getHarness(IxFormHarness);
-      await form.fillForm({
-        'Web Interface HTTP -> HTTPS Redirect': true,
-      });
-
-      const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Save' }));
-      await saveButton.click();
-
-      const dialog = spectator.inject(DialogService);
-      expect(dialog.confirm).toHaveBeenCalledWith(expect.not.objectContaining({
-        title: 'Usage collection',
-      }));
-    });
-  });
 });

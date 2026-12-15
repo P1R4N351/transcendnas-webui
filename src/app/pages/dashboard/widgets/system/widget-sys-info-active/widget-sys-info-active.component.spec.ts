@@ -114,6 +114,7 @@ describe('WidgetSysInfoActiveComponent', () => {
   it('checks title', () => {
     expect(spectator.query('.header h3')).toHaveText('System Information');
     expect(spectator.query('.genasis-brand')).toHaveText('geNASis');
+    expect(spectator.query('.genasis-planet-logo')).toHaveAttribute('src', 'assets/images/genasis-planet-genesis.png');
   });
 
   it('checks system info rows', async () => {
@@ -127,6 +128,37 @@ describe('WidgetSysInfoActiveComponent', () => {
       'System Serial: AA-00001',
       'Uptime: 23 hours 12 minutes as of 10:34',
     ]);
+  });
+
+  it('shows each locally verified supporter badge below Uptime', async () => {
+    expect(spectator.query('.supporter-row')).not.toExist();
+
+    systemInfo$.next({
+      isLoading: false,
+      error: null,
+      value: { ...systemInfo, supporter_status: { badges: [{ kind: 'supporter' }, { kind: 'contributor' }] } },
+    });
+    spectator.detectChanges();
+
+    const row = spectator.query('.supporter-row');
+    expect(row).toHaveText('geNASis badges');
+    expect(row.querySelectorAll('img')).toHaveLength(2);
+    expect(row.querySelectorAll('img')[0]).toHaveAttribute('src', 'assets/images/supporter-badge-genesis.svg');
+    expect(row.querySelectorAll('img')[1]).toHaveAttribute('src', 'assets/images/contributor-badge-planet-forbidden.svg');
+    expect(row.querySelectorAll('img')[0]).toHaveAttribute('alt', 'geNASis supporter badge');
+    expect(row.querySelectorAll('img')[1]).toHaveAttribute('alt', 'Planet Forbidden contributor badge');
+    expect(row.querySelector('.supporter-badges')).toHaveAttribute('aria-label', 'geNASis badges: 2');
+    expect(row.previousElementSibling?.textContent).toContain('Uptime:');
+
+    systemInfo$.next({
+      isLoading: false,
+      error: null,
+      value: { ...systemInfo, supporter_status: { badges: [] } },
+    });
+    spectator.detectChanges();
+    expect(spectator.query('.supporter-row')).not.toExist();
+
+    systemInfo$.next({ isLoading: false, error: null, value: systemInfo });
   });
 
   it('checks Uptime changed over time', () => {

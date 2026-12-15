@@ -1,4 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=AGPL-3.0-or-later
+// AI-NOTICE:Project=genasis
 export enum EnclosureModel {
+  Generic = 'GENERIC',
   Es12 = 'ES12',
 
   Es24F = 'ES24F',

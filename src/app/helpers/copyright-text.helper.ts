@@ -6,5 +6,5 @@ import { environment } from 'environments/environment';
 import { ProductType } from 'app/enums/product-type.enum';
 
 export function getCopyrightHtml(_productType?: ProductType): string {
-  return `geNASis <br /> © ${environment.buildYear}`;
+  return `© ${environment.buildYear} geNASis contributors`;
 }

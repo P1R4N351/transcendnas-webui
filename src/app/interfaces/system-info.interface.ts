@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Codename } from 'app/enums/codename.enum';
 import { LicenseFeature } from 'app/enums/license-feature.enum';
 import { ApiDate, ApiTimestamp } from 'app/interfaces/api-date.interface';
@@ -26,6 +30,8 @@ export interface SystemInfo {
   version: string;
   remote_info?: SystemInfo;
   codename: Codename;
+  // Supplied by local middleware only after it verifies each persisted signed receipt.
+  supporter_status?: { badges: { kind: 'supporter' | 'contributor' }[] };
 }
 
 export interface SystemLicense {
