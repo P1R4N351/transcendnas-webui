@@ -1,12 +1,15 @@
-// AI-NOTICE:Schema-Version=0.1; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui
-// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 @import 'scss-imports/variables';
 
 // TODO: Reloads image again. Consider using one from ix-icon sprite.
 @mixin background-logo-loader($zoom: 1) {
   &::after {
     animation: loading 2s linear infinite;
-    background: transparent url('assets/images/genasis-planet-genesis.png') no-repeat center center;
+    background: transparent url('assets/images/genasis-planet-loader.png') no-repeat center center;
     background-size: contain;
     color: var(--fg2);
     content: '';
