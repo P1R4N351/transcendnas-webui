@@ -143,7 +143,9 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.addClickOutsideListener();
     this.addKeydownListener();
 
-    afterNextRender(() => {
+    // Wait for the edit slot to be rendered before focusing or scrolling.
+    setTimeout(() => {
+      if (!this.isOpen()) return;
       if (this.autoFocus()) {
         this.focusService.focusFirstFocusableElement(this.elementRef.nativeElement);
       }
@@ -154,7 +156,7 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
           block: 'center',
         });
       }
-    }, { injector: this.injector });
+    });
   }
 
   hasControl(control: AbstractControl): boolean {
