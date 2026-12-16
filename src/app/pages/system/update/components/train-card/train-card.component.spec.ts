@@ -139,15 +139,13 @@ describe('TrainCardComponent', () => {
     expect(service.check).not.toHaveBeenCalled();
   });
 
-  it('saves the selected update profile and refreshes eligible trains', async () => {
-    await spectator.fixture.whenStable();
+  it('saves the selected update profile and refreshes eligible trains', () => {
     jest.spyOn(spectator.inject(TrainService), 'getTrains').mockReturnValue(of({
       trains: { 'new train': { sequence: '', description: 'geNASis [release] [developer]' } },
       current: 'new train',
       selected: 'new train',
     } as SystemUpdateTrains));
     spectator.component.form.controls.profile.setValue('DEVELOPER');
-    await spectator.fixture.whenStable();
 
     expect(spectator.inject(ApiService).call).toHaveBeenCalledWith('update.set_profile', ['DEVELOPER']);
     expect(spectator.inject(TrainService).getTrains).toHaveBeenCalledTimes(2);
