@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { Injectable } from '@angular/core';
 import { ComponentStore } from '@ngrx/component-store';
 import { TranslateService } from '@ngx-translate/core';
@@ -79,9 +83,12 @@ export class DockerStore extends ComponentStore<DockerConfigState> {
     return this.api.call('docker.status');
   }
 
-  setDockerPool(poolName: string | null): Observable<Job<DockerConfig>> {
+  setDockerPool(poolName: string | null, migrateApplications = false): Observable<Job<DockerConfig>> {
     return this.dialogService.jobDialog(
-      this.api.job('docker.update', [{ pool: poolName }]),
+      this.api.job('docker.update', [{
+        pool: poolName,
+        ...(migrateApplications ? { migrate_applications: true } : {}),
+      }]),
       { title: this.translate.instant('Configuring...') },
     )
       .afterClosed()

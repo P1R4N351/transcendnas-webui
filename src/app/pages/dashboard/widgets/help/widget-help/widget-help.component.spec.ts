@@ -1,3 +1,11 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import { HarnessLoader, parallel } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
@@ -41,7 +49,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('TrueNAS Help');
+      expect(spectator.query('.header')).toHaveText('geNASis Help');
     });
 
     it('checks help lines', async () => {
@@ -76,7 +84,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('TrueNAS Help');
+      expect(spectator.query('.header')).toHaveText('geNASis Help');
     });
 
     it('checks help lines', async () => {
@@ -111,7 +119,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('TrueNAS Help');
+      expect(spectator.query('.header')).toHaveText('geNASis Help');
     });
 
     it('checks help lines', async () => {

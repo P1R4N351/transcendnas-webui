@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -17,6 +18,7 @@ import { Store } from '@ngrx/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
 import { filter, map } from 'rxjs';
+import { genasisEditionName } from 'app/constants/genasis-edition';
 import { getLabelForContractType } from 'app/interfaces/system-info.interface';
 import { CopyButtonComponent } from 'app/modules/buttons/copy-button/copy-button.component';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
@@ -60,6 +62,7 @@ import {
   ],
 })
 export class WidgetSysInfoActiveComponent {
+  protected readonly genasisEditionName = genasisEditionName;
   size = input.required<SlotSize>();
 
   isIxHardware = toSignal(this.store$.select(selectIsIxHardware));

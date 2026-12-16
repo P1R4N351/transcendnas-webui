@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -37,7 +38,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
   const systemInfo = {
     remote_info: {
       platform: 'TRUENAS-M40-HA',
-      version: '26.1.0-GoldenGate.1',
+      version: '26.2.0-GoldenGate.2',
       codename: Codename.Goldeye,
       license: {
         contract_type: ContractType.Gold,
@@ -125,6 +126,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
     it('checks title', () => {
       expect(spectator.query('.header h3')).toHaveText('System Information standby');
       expect(spectator.query('.genasis-brand')).toHaveText('geNASis');
+      expect(spectator.query('.genasis-planet-logo')).toHaveAttribute('src', 'assets/images/genasis-planet-genesis.png');
     });
 
     it('checks system info rows', async () => {
@@ -133,7 +135,7 @@ describe('WidgetSysInfoPassiveComponent', () => {
       expect(items).toEqual([
         'Platform: TRUENAS-M40-HA',
         'Edition: Planet Forbidden',
-        'Version: Golden Gate 26.1.0',
+        'Version: Golden Gate 26.2.0',
         'Support License: Gold Contract,  Expires on 2025-01-01',
         'System Serial: AA-00002',
         'Uptime: 1 minute 17 seconds as of 10:34',

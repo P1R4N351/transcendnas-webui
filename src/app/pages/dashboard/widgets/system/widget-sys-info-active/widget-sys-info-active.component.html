@@ -1,10 +1,12 @@
 <!-- AI-NOTICE:Schema-Version=0.1; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui -->
+<!-- AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui -->
 <mat-card [class]="['card', size()]">
   <mat-card-content class="card-content">
     <div [class]="['container', size()]">
       <div class="content-left fn-theme-contrast-lighter">
         <div class="product-logo-container">
           <span class="genasis-brand">geNASis</span>
+          <img class="genasis-planet-logo" src="assets/images/genasis-planet-genesis.png" alt="" aria-hidden="true" />
         </div>
 
         <ix-product-image
@@ -88,7 +90,7 @@
           <mat-list-item>
             <strong>{{ 'Edition' | translate }}: </strong>
             @if (isLoaded()) {
-              <span>Planet Forbidden</span>
+              <span>{{ genasisEditionName }}</span>
             } @else {
               <ng-container *ngTemplateOutlet="skeletonLoader"></ng-container>
             }
@@ -164,6 +166,22 @@
               <ng-container *ngTemplateOutlet="skeletonLoader"></ng-container>
             }
           </mat-list-item>
+
+          @if (systemInfo()?.supporter_status?.badges?.length) {
+            <mat-list-item class="supporter-row">
+              <span class="supporter-badge">
+                {{ 'geNASis badges' | translate }}
+                <span class="supporter-badges" role="group" [attr.aria-label]="('geNASis badges' | translate) + ': ' + systemInfo()?.supporter_status?.badges?.length">
+                  @for (badge of systemInfo()?.supporter_status?.badges ?? []; track $index) {
+                    <img
+                      [src]="badge.kind === 'contributor' ? 'assets/images/contributor-badge-planet-forbidden.svg' : 'assets/images/supporter-badge-genesis.svg'"
+                      [alt]="badge.kind === 'contributor' ? ('Planet Forbidden contributor badge' | translate) : ('geNASis supporter badge' | translate)"
+                    />
+                  }
+                </span>
+              </span>
+            </mat-list-item>
+          }
 
         </mat-list>
       </div>

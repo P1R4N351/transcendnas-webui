@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -219,6 +220,9 @@
 }
 
 .product-logo-container {
+  align-items: center;
+  display: flex;
+  gap: 12px;
   min-height: 87px;
   padding: 16px 32px;
 
@@ -226,6 +230,12 @@
     font-size: 2rem;
     font-weight: 700;
     line-height: 1.4;
+  }
+
+  .genasis-planet-logo {
+    height: 48px;
+    object-fit: contain;
+    width: 48px;
   }
 }
 

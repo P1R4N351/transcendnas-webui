@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -51,7 +52,7 @@ import {
 } from 'app/pages/sharing/nvme-of/add-subsystem/add-subsystem-ports/add-subsystem-ports.component';
 import { NamespaceChanges } from 'app/pages/sharing/nvme-of/namespaces/base-namespace-form/namespace-changes.interface';
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 import { AppState } from 'app/store';
 import { checkIfServiceIsEnabled } from 'app/store/services/services.actions';
 
@@ -114,16 +115,17 @@ export class AddSubsystemComponent {
 
   protected onSubmit(): void {
     this.isLoading.set(true);
+    const values = this.form.getRawValue();
 
-    this.createSubsystem().pipe(
+    this.createSubsystem(values).pipe(
       switchMap((subsystem) => {
-        return this.createRelatedEntities(subsystem).pipe(
+        return this.createRelatedEntities(subsystem, values).pipe(
           map((relatedErrors) => ({ subsystem, relatedErrors })),
         );
       }),
       tap(() => this.store$.dispatch(checkIfServiceIsEnabled({ serviceName: ServiceName.NvmeOf }))),
       finalize(() => this.isLoading.set(false)),
-      this.errorHandler.withErrorHandler(),
+      this.errorHandler.catchError(),
       untilDestroyed(this),
     ).subscribe(({ subsystem, relatedErrors }) => {
       if (subsystem && relatedErrors?.length > 0) {
@@ -136,17 +138,22 @@ export class AddSubsystemComponent {
       }
 
       this.snackbar.success(this.translate.instant('New subsystem added'));
-      this.slideInRef.close({ response: subsystem });
+      this.slideInRef.close({ response: subsystem, error: null });
     });
   }
 
-  private createRelatedEntities(subsystem: NvmeOfSubsystem): Observable<string[]> {
+  private createRelatedEntities(
+    subsystem: NvmeOfSubsystem,
+    values: { ports: NvmeOfPort[]; allowAnyHost: boolean | null; allowedHosts: NvmeOfHost[]; namespaces: NamespaceChanges[] },
+  ): Observable<string[]> {
     const errors: string[] = [];
 
     const withErrorHandling = (source$: Observable<unknown>, label: string): Observable<unknown> => {
       return source$.pipe(
         catchError((err: unknown) => {
-          const message = err instanceof Error ? err.message : String(err);
+          const parsed = this.errorHandler.parseError(err);
+          const message = (Array.isArray(parsed) ? parsed[0]?.message : parsed?.message)
+            ?? (err instanceof Error ? err.message : String(err));
           errors.push(this.translate.instant('{label} Error: {error}', { label, error: message }));
           return of(null);
         }),
@@ -154,17 +161,17 @@ export class AddSubsystemComponent {
     };
 
     const operations: Observable<unknown>[] = [
-      withErrorHandling(this.nvmeOfService.associatePorts(subsystem, this.form.value.ports), this.translate.instant('Ports')),
+      withErrorHandling(this.nvmeOfService.associatePorts(subsystem, values.ports), this.translate.instant('Ports')),
     ];
 
-    if (!this.form.value.allowAnyHost) {
+    if (!values.allowAnyHost) {
       operations.push(
-        withErrorHandling(this.nvmeOfService.associateHosts(subsystem, this.form.value.allowedHosts), this.translate.instant('Hosts')),
+        withErrorHandling(this.nvmeOfService.associateHosts(subsystem, values.allowedHosts), this.translate.instant('Hosts')),
       );
     }
 
-    if (this.form.value.namespaces?.length) {
-      const namespaceOps = this.createNamespaces(subsystem, this.form.value.namespaces)
+    if (values.namespaces?.length) {
+      const namespaceOps = this.createNamespaces(subsystem, values.namespaces)
         .map((ns$) => withErrorHandling(ns$, 'Namespaces'));
       operations.push(...namespaceOps);
     }
@@ -174,8 +181,7 @@ export class AddSubsystemComponent {
     );
   }
 
-  private createSubsystem(): Observable<NvmeOfSubsystem> {
-    const values = this.form.value;
+  private createSubsystem(values: { name: string | null; subnqn: string | null; allowAnyHost: boolean | null }): Observable<NvmeOfSubsystem> {
     const payload = {
       name: values.name,
       subnqn: values.subnqn || null,

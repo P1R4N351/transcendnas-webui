@@ -1,7 +1,14 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+-->
 <mat-card class="card">
   <mat-card-content class="card-content">
     <div class="header">
-      <h3>{{ 'TrueNAS Help' | translate }}</h3>
+      <h3>{{ 'geNASis Help' | translate }}</h3>
     </div>
 
     <div [class]="['container', size()]" [class.enterprise]="isEnterprise()">
@@ -9,9 +16,10 @@
         <div class="line-item">
           <div class="icon-wrapper">
             <a
-              href="https://www.truenas.com/docs/"
+              href="https://github.com/pi0n00r/genasis#readme"
               ixTest="documentation"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <ix-icon class="bullet-icon" name="assignment"></ix-icon>
               @if (!fullSize()) {
@@ -24,13 +32,14 @@
         <div class="line-item">
           <div class="icon-wrapper">
             <a
-              href="https://forums.truenas.com/"
+              href="https://github.com/pi0n00r/genasis/issues"
               ixTest="forums"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <ix-icon class="bullet-icon" name="group"></ix-icon>
               @if (!fullSize()) {
-                <span>{{ 'Forums' | translate }}</span>
+                <span>{{ 'Issues' | translate }}</span>
               }
             </a>
           </div>
@@ -39,13 +48,14 @@
         <div class="line-item">
           <div class="icon-wrapper">
             <a
-              href="https://www.truenas.com/newsletter/"
+              href="https://github.com/pi0n00r/genasis/releases"
               ixTest="newsletter"
               target="_blank"
+              rel="noopener noreferrer"
             >
               <ix-icon class="bullet-icon" name="mail"></ix-icon>
               @if (!fullSize()) {
-                <span>{{ 'Newsletter' | translate }}</span>
+                <span>{{ 'Releases' | translate }}</span>
               }
             </a>
           </div>

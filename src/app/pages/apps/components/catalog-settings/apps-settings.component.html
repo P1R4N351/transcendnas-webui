@@ -1,3 +1,9 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+-->
 <ix-modal-header
   [title]="'Settings' | translate"
   [loading]="isFormLoading()"
@@ -47,6 +53,34 @@
                   [tooltip]="helptext.dockerSettings.addressPoolsSize | translate"
                 ></ix-input>
               </div>
+            </ix-list-item>
+          }
+        </ix-list>
+
+        <ix-list
+          formArrayName="secure_registry_mirrors"
+          [label]="'Secure Registry Mirrors' | translate"
+          [empty]="form.controls.secure_registry_mirrors.controls.length === 0"
+          [formArray]="form.controls.secure_registry_mirrors"
+          (add)="addRegistryMirror(true)"
+        >
+          @for (mirror of form.controls.secure_registry_mirrors.controls; track mirror; let i = $index) {
+            <ix-list-item [label]="'Mirror' | translate" (delete)="removeRegistryMirror(true, i)">
+              <ix-input [formControlName]="i" [label]="'HTTPS URL' | translate" [required]="true"></ix-input>
+            </ix-list-item>
+          }
+        </ix-list>
+
+        <ix-list
+          formArrayName="insecure_registry_mirrors"
+          [label]="'Insecure Registry Mirrors' | translate"
+          [empty]="form.controls.insecure_registry_mirrors.controls.length === 0"
+          [formArray]="form.controls.insecure_registry_mirrors"
+          (add)="addRegistryMirror(false)"
+        >
+          @for (mirror of form.controls.insecure_registry_mirrors.controls; track mirror; let i = $index) {
+            <ix-list-item [label]="'Mirror' | translate" (delete)="removeRegistryMirror(false, i)">
+              <ix-input [formControlName]="i" [label]="'URL' | translate" [required]="true"></ix-input>
             </ix-list-item>
           }
         </ix-list>

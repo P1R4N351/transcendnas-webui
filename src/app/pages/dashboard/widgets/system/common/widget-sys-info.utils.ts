@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -40,6 +41,10 @@ export function getProductEnclosure(systemProduct: string): ProductEnclosure | n
 }
 
 export function getSystemVersion(version: string, codename?: Codename): string {
+  if (/^26\.2\.0(?:-|$)/.test(version)) {
+    return 'Golden Gate 26.2.0';
+  }
+
   if (/^26\.1\.0(?:-|$)/.test(version)) {
     return 'Golden Gate 26.1.0';
   }

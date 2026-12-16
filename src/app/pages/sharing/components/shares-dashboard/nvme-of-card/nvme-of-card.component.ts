@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -36,7 +37,7 @@ import { IxTableCellDirective } from 'app/modules/ix-table/directives/ix-table-c
 import { IxTableEmptyDirective } from 'app/modules/ix-table/directives/ix-table-empty.directive';
 import { SortDirection } from 'app/modules/ix-table/enums/sort-direction.enum';
 import { createTable } from 'app/modules/ix-table/utils';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SlideIn } from 'app/modules/slide-ins/slide-in';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
@@ -46,7 +47,7 @@ import { AddSubsystemComponent } from 'app/pages/sharing/nvme-of/add-subsystem/a
 import { NvmeOfStore } from 'app/pages/sharing/nvme-of/services/nvme-of.store';
 import { SubsystemDeleteDialogComponent } from 'app/pages/sharing/nvme-of/subsystem-details-header/subsystem-delete-dialog/subsystem-delete-dialog.component';
 import { SubSystemNameCellComponent } from 'app/pages/sharing/nvme-of/subsystems-list/subsystem-name-cell/subsystem-name-cell.component';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 import { ServicesState } from 'app/store/services/services.reducer';
 import { selectService } from 'app/store/services/services.selectors';
 
@@ -87,7 +88,7 @@ export class NvmeOfCardComponent implements OnInit {
   private nvmeOfStore = inject(NvmeOfStore);
   private matDialog = inject(MatDialog);
   private api = inject(ApiService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
   private router = inject(Router);
 
@@ -104,9 +105,9 @@ export class NvmeOfCardComponent implements OnInit {
     const isLoading = this.isLoading();
 
     const dataProvider = new ArrayDataProvider<NvmeOfSubsystemDetails>();
-    dataProvider.setEmptyType(EmptyType.None);
+    dataProvider.emptyType$.next(EmptyType.None);
     if (isLoading) {
-      dataProvider.setEmptyType(EmptyType.Loading);
+      dataProvider.emptyType$.next(EmptyType.Loading);
       return dataProvider;
     }
 
@@ -117,7 +118,7 @@ export class NvmeOfCardComponent implements OnInit {
       propertyName: 'name',
     });
     if (!subsystems.length) {
-      dataProvider.setEmptyType(EmptyType.NoPageData);
+      dataProvider.emptyType$.next(EmptyType.NoPageData);
     } else {
       dataProvider.expandedRow = subsystems[0];
     }
@@ -190,7 +191,7 @@ export class NvmeOfCardComponent implements OnInit {
         switchMap(({ force }) => {
           return this.api.call('nvmet.subsys.delete', [row.id, { force }]).pipe(
             this.loader.withLoader(),
-            this.errorHandler.withErrorHandler(),
+            this.errorHandler.catchError(),
           );
         }),
         untilDestroyed(this),

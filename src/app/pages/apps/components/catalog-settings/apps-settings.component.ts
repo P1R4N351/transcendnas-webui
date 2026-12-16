@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, Component, OnInit, signal,
@@ -31,6 +35,7 @@ import { IxListItemComponent } from 'app/modules/forms/ix-forms/components/ix-li
 import { IxListComponent } from 'app/modules/forms/ix-forms/components/ix-list/ix-list.component';
 import { FormErrorHandlerService } from 'app/modules/forms/ix-forms/services/form-error-handler.service';
 import { ipv4or6cidrValidator } from 'app/modules/forms/ix-forms/validators/ip-validation';
+import { UrlValidationService } from 'app/modules/forms/ix-forms/validators/url-validation.service';
 import { ModalHeaderComponent } from 'app/modules/slide-ins/components/modal-header/modal-header.component';
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
@@ -81,6 +86,8 @@ export class AppsSettingsComponent implements OnInit {
       base: FormControl<string>;
       size: FormControl<number | null>;
     }>>([]),
+    secure_registry_mirrors: new FormArray<FormControl<string>>([]),
+    insecure_registry_mirrors: new FormArray<FormControl<string>>([]),
   });
 
   protected allTrains$ = this.api.call('catalog.trains').pipe(
@@ -100,6 +107,7 @@ export class AppsSettingsComponent implements OnInit {
     private fb: FormBuilder,
     private snackbar: SnackbarService,
     private translate: TranslateService,
+    private urlValidation: UrlValidationService,
   ) {
     this.slideInRef.requireConfirmationWhen(() => {
       return of(this.form.dirty);
@@ -121,12 +129,16 @@ export class AppsSettingsComponent implements OnInit {
         dockerConfig.address_pools.forEach(() => {
           this.addAddressPool();
         });
+        dockerConfig.secure_registry_mirrors?.forEach(() => this.addRegistryMirror(true));
+        dockerConfig.insecure_registry_mirrors?.forEach(() => this.addRegistryMirror(false));
 
         this.form.patchValue({
           preferred_trains: catalogConfig.preferred_trains,
           enable_image_updates: dockerConfig.enable_image_updates,
           address_pools: dockerConfig.address_pools,
           nvidia: dockerConfig.nvidia,
+          secure_registry_mirrors: dockerConfig.secure_registry_mirrors ?? [],
+          insecure_registry_mirrors: dockerConfig.insecure_registry_mirrors ?? [],
         });
       });
   }
@@ -144,6 +156,19 @@ export class AppsSettingsComponent implements OnInit {
     this.form.controls.address_pools.removeAt(index);
   }
 
+  addRegistryMirror(secure: boolean): void {
+    const control = this.fb.nonNullable.control('', [
+      Validators.required,
+      Validators.pattern(this.urlValidation.urlRegex),
+      ...(secure ? [Validators.pattern(/^https:\/\//)] : []),
+    ]);
+    this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'].push(control);
+  }
+
+  removeRegistryMirror(secure: boolean, index: number): void {
+    this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'].removeAt(index);
+  }
+
   onSubmit(): void {
     const values = this.form.getRawValue();
 
@@ -154,6 +179,8 @@ export class AppsSettingsComponent implements OnInit {
         enable_image_updates: values.enable_image_updates,
         address_pools: values.address_pools,
         nvidia: Boolean(values.nvidia),
+        secure_registry_mirrors: values.secure_registry_mirrors,
+        insecure_registry_mirrors: values.insecure_registry_mirrors,
       }]),
     ])
       .pipe(untilDestroyed(this))

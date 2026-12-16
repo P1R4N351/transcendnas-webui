@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -8,6 +9,10 @@ import {
 } from 'app/pages/dashboard/widgets/system/common/widget-sys-info.utils';
 
 describe('getSystemVersion', () => {
+  it('shows the Golden Gate release name for a 26.2.0 build', () => {
+    expect(getSystemVersion('26.2.0-GoldenGate.2', Codename.Goldeye)).toBe('Golden Gate 26.2.0');
+  });
+
   it('shows the Golden Gate release name for a 26.1.0 build', () => {
     expect(getSystemVersion('26.1.0-GoldenGate.1', Codename.Goldeye)).toBe('Golden Gate 26.1.0');
   });
