@@ -13,7 +13,8 @@
   <div class="input-container" [class.disabled]="disabledState">
     <mat-select
       [required]="required()"
-      [compareWith]="compareWith()"
+      [compareWith]="compareValues"
+      [placeholder]="!multiple() && !required() && !hideEmpty() ? (emptyLabel() | translate) : ''"
       [disabled]="disabledState"
       [multiple]="multiple()"
       [ixTest]="controlDirective.name"

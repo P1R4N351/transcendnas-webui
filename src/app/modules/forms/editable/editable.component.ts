@@ -274,7 +274,9 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
   private handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       const target = event.target;
-      if (target instanceof HTMLElement && this.isInAllowedOverlay(target)) return;
+      if (target instanceof HTMLElement
+        && !this.elementRef.nativeElement.contains(target)
+        && this.isInAllowedOverlay(target)) return;
       this.tryToClose();
     }
   }

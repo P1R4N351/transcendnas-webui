@@ -85,6 +85,13 @@ export class IxSelectComponent implements ControlValueAccessor, OnInit, OnChange
 
   private opts: SelectOption[] = [];
 
+  protected compareValues = (left: unknown, right: unknown): boolean => {
+    if (left == null || right == null) {
+      return left === right;
+    }
+    return this.compareWith()(left, right);
+  };
+
   get selectedLabel(): string {
     if (this.value === undefined) {
       return '';
@@ -94,13 +101,13 @@ export class IxSelectComponent implements ControlValueAccessor, OnInit, OnChange
       return this.multipleLabels.join(',');
     }
 
-    const selectedOption = this.opts.find((opt) => this.compareWith()(opt.value, this.value));
+    const selectedOption = this.opts.find((opt) => this.compareValues(opt.value, this.value));
     return selectedOption ? selectedOption.label : '';
   }
 
   get isEmptyValueSelected(): boolean {
     return !this.multiple() && !this.required() && !this.hideEmpty()
-      && this.value !== undefined && this.compareWith()(this.emptyValue(), this.value);
+      && this.value !== undefined && this.compareValues(this.emptyValue(), this.value);
   }
 
   get multipleLabels(): string[] {

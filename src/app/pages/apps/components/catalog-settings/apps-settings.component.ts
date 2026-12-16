@@ -120,6 +120,7 @@ export class AppsSettingsComponent implements OnInit {
   }
 
   setupForm(): void {
+    this.form.disable({ emitEvent: false });
     combineLatest([
       this.api.call('catalog.config'),
       this.dockerStore.dockerConfig$.pipe(filter(Boolean), take(1)),
@@ -141,6 +142,7 @@ export class AppsSettingsComponent implements OnInit {
           insecure_registry_mirrors: dockerConfig.insecure_registry_mirrors ?? [],
         });
         this.form.markAsPristine();
+        this.form.enable({ emitEvent: false });
       });
   }
 

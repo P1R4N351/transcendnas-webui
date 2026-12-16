@@ -38,6 +38,7 @@ export class TrainService {
 
   invalidateCheck(): void {
     this.checkGeneration++;
+    this.updateService.isLoading$.next(false);
   }
 
   constructor(
