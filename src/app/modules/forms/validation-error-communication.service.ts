@@ -4,7 +4,7 @@
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Injectable, OnDestroy } from '@angular/core';
-import { ReplaySubject } from 'rxjs';
+import { Subject } from 'rxjs';
 
 export interface ValidationErrorEvent {
   fieldName: string;
@@ -12,7 +12,7 @@ export interface ValidationErrorEvent {
 
 @Injectable({ providedIn: 'root' })
 export class ValidationErrorCommunicationService implements OnDestroy {
-  private validationErrorSubject = new ReplaySubject<ValidationErrorEvent>(1);
+  private validationErrorSubject = new Subject<ValidationErrorEvent>();
 
   /**
    * Observable stream of validation errors for components to subscribe to
