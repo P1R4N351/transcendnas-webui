@@ -88,6 +88,7 @@ export class BaseNamespaceFormComponent implements OnInit, OnChanges {
 
   namespace = input<NvmeOfNamespace>();
   error = input<unknown>(null);
+  isSaving = input(false);
 
   submitted = output<NamespaceChanges>();
 
@@ -127,8 +128,14 @@ export class BaseNamespaceFormComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     if (this.namespace()) {
+      const namespace = this.namespace();
+      const devicePath = namespace.device_type === NvmeOfNamespaceType.Zvol
+        && namespace.device_path.startsWith('zvol/')
+        ? `/dev/${namespace.device_path}`
+        : namespace.device_path;
       this.form.patchValue({
-        ...this.namespace(),
+        ...namespace,
+        device_path: devicePath,
         device_type: this.namespace().device_type === NvmeOfNamespaceType.Zvol
           ? FormNamespaceType.Zvol
           : FormNamespaceType.ExistingFile,

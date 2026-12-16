@@ -6,6 +6,7 @@
 import { ChangeDetectionStrategy, Component, signal, inject } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
+import { finalize } from 'rxjs/operators';
 import { NvmeOfNamespace } from 'app/interfaces/nvme-of.interface';
 import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
@@ -39,6 +40,7 @@ export class NamespaceFormComponent {
 
   protected existingNamespace = signal<NvmeOfNamespace>(undefined);
   protected error = signal<unknown>(null);
+  protected isSaving = signal(false);
 
   constructor() {
     this.existingNamespace.set(this.slideInRef.getData().namespace);
@@ -49,6 +51,8 @@ export class NamespaceFormComponent {
   }
 
   protected onSubmit(newNamespace: NamespaceChanges): void {
+    if (this.isSaving()) return;
+    this.isSaving.set(true);
     const payload = {
       ...newNamespace,
       subsys_id: this.subsystemId,
@@ -60,6 +64,7 @@ export class NamespaceFormComponent {
 
     request$.pipe(
       this.loader.withLoader(),
+      finalize(() => this.isSaving.set(false)),
       untilDestroyed(this),
     )
       .subscribe({
