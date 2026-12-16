@@ -127,6 +127,7 @@ describe('EditableComponent', () => {
 
     it('focuses on the first focusable element when switching to edit mode', fakeAsync(async () => {
       await editable.open();
+      spectator.detectChanges();
       tick();
 
       const input = await editable.getHarness(IxInputHarness);
@@ -147,6 +148,7 @@ describe('EditableComponent', () => {
       const scrollIntoViewSpy = jest.spyOn(Element.prototype, 'scrollIntoView');
 
       await editable.open();
+      spectator.detectChanges();
       tick();
 
       expect(scrollIntoViewSpy).toHaveBeenCalledWith({
