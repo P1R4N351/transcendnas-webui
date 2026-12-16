@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { Routes } from '@angular/router';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { SharesDashboardComponent } from 'app/pages/sharing/components/shares-dashboard/shares-dashboard.component';
@@ -62,6 +67,11 @@ export const sharingRoutes: Routes = [
         path: 'iscsi',
         data: { title: T('iSCSI'), breadcrumb: null },
         loadChildren: () => import('./iscsi/iscsi.routes').then((module) => module.iscsiRoutes),
+      },
+      {
+        path: 'nvme-of',
+        data: { title: T('NVMe-oF'), breadcrumb: null },
+        loadChildren: () => import('./nvme-of/nvme-of.routes').then((module) => module.nvmeOfRoutes),
       },
     ],
   },

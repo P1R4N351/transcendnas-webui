@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -16,7 +17,7 @@ import { Role } from 'app/enums/role.enum';
 import { helptextNvmeOf } from 'app/helptext/sharing/nvme-of/nvme-of';
 import { NvmeOfPort, NvmeOfSubsystemDetails } from 'app/interfaces/nvme-of.interface';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { AddPortMenuComponent } from 'app/pages/sharing/nvme-of/ports/add-port-menu/add-port-menu.component';
@@ -24,7 +25,7 @@ import { PortDescriptionComponent } from 'app/pages/sharing/nvme-of/ports/port-d
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
 import { NvmeOfStore } from 'app/pages/sharing/nvme-of/services/nvme-of.store';
 import { subsystemPortsCardElements } from 'app/pages/sharing/nvme-of/subsystem-details/subsystem-ports-card/subsystem-ports-card.elements';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -49,7 +50,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
   ],
 })
 export class SubsystemPortsCardComponent {
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
   private nvmeOfService = inject(NvmeOfService);
   private snackbar = inject(SnackbarService);
@@ -68,7 +69,7 @@ export class SubsystemPortsCardComponent {
     this.nvmeOfService.associatePorts(this.subsystem(), [port])
       .pipe(
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {
@@ -82,7 +83,7 @@ export class SubsystemPortsCardComponent {
     this.nvmeOfService.removePortAssociation(this.subsystem(), port)
       .pipe(
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {

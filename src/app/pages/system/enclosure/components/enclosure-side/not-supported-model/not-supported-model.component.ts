@@ -1,7 +1,12 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=AGPL-3.0-or-later
+// AI-NOTICE:Project=genasis
 import {
   ChangeDetectionStrategy, Component, input, model, OnInit,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
+import { EnclosureModel } from 'app/enums/enclosure-model.enum';
 import { DashboardEnclosureSlot } from 'app/interfaces/enclosure.interface';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import {
@@ -26,6 +31,8 @@ export class NotSupportedModelComponent implements OnInit {
   protected readonly highCountThreshold = 60;
 
   ngOnInit(): void {
-    console.error(`Unsupported enclosure model: ${this.model()}`);
+    if (this.model() !== EnclosureModel.Generic) {
+      console.error(`Unsupported enclosure model: ${this.model()}`);
+    }
   }
 }
