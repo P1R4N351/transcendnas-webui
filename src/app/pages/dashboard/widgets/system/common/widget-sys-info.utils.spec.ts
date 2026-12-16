@@ -12,6 +12,12 @@ describe('getSystemVersion', () => {
     expect(getSystemVersion('26.1.0-GoldenGate.1', Codename.Goldeye)).toBe('Golden Gate 26.1.0');
   });
 
+  it('preserves the patch version for Golden Gate maintenance releases', () => {
+    expect(getSystemVersion('26.1.2-GoldenGate', Codename.Goldeye)).toBe('Golden Gate 26.1.2');
+    expect(getSystemVersion('26.1.3-GoldenGate', Codename.Goldeye)).toBe('Golden Gate 26.1.3');
+    expect(getSystemVersion('26.1.2x-GoldenGate', Codename.Goldeye)).toBe('26.1.2x-GoldenGate');
+  });
+
   it('should return the correct system version when valid input is provided', () => {
     expect(getSystemVersion('TrueNAS-COMMUNITY_EDITION-25.10.0-MASTER-20250126-184805', Codename.Goldeye)).toBe(
       'Goldeye-25.10.0-MASTER-20250126-184805',
