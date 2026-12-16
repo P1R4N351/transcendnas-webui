@@ -1,4 +1,5 @@
 <!-- AI-NOTICE:Schema-Version=0.1
+<!-- AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 AI-NOTICE:License=GPL-3.0-only
 AI-NOTICE:Project=genasis
 AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
@@ -47,14 +48,15 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
           </div>
         </ix-editable>
 
-        <a
+        <button
+          type="button"
           class="copy-link"
           ixTest="copy-link"
           [ixUiSearch]="searchableElements.elements.copyNqn"
           (click)="copyNqn()"
         >
           {{ 'Copy' | translate }}
-        </a>
+        </button>
       </ix-details-item>
     </ix-details-table>
   </mat-card-content>

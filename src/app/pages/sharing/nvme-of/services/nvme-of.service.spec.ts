@@ -1,9 +1,10 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
-import { createServiceFactory, mockProvider, SpectatorService } from '@ngneat/spectator/jest';
-import { firstValueFrom, of } from 'rxjs';
+import { createServiceFactory, SpectatorService } from '@ngneat/spectator/jest';
+import { firstValueFrom } from 'rxjs';
 import { MockApiService } from 'app/core/testing/classes/mock-api.service';
 import { mockApi, mockCall } from 'app/core/testing/utils/mock-api.utils';
 import { NvmeOfTransportType } from 'app/enums/nvme-of.enum';
@@ -13,7 +14,6 @@ import {
 } from 'app/interfaces/nvme-of.interface';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
-import { LicenseService } from 'app/services/license.service';
 
 describe('NvmeOfService', () => {
   let spectator: SpectatorService<NvmeOfService>;
@@ -26,11 +26,10 @@ describe('NvmeOfService', () => {
         mockCall('nvmet.port_subsys.create'),
         mockCall('nvmet.host_subsys.create'),
         mockCall('rdma.capable_protocols', [RdmaProtocolName.Nvmet]),
+        mockCall('fc.capable', false),
+        mockCall('nvmet.port.transport_address_choices', {}),
         mockCall('nvmet.port_subsys.delete'),
       ]),
-      mockProvider(LicenseService, {
-        hasFibreChannel$: of(false),
-      }),
     ],
   });
 
@@ -94,10 +93,33 @@ describe('NvmeOfService', () => {
   });
 
   describe('getSupportedTransports', () => {
-    it('should return supported transports based on license and RDMA', async () => {
+    it('returns TCP and RDMA when Fibre Channel hardware is absent', async () => {
       const transports = await firstValueFrom(spectator.service.getSupportedTransports());
 
       expect(transports).toEqual([NvmeOfTransportType.Tcp, NvmeOfTransportType.Rdma]);
+    });
+
+    it('does not offer Fibre Channel when target address choices are unavailable', async () => {
+      spectator.inject(MockApiService).mockCall('fc.capable', true);
+
+      const transports = await firstValueFrom(spectator.service.getSupportedTransports());
+
+      expect(transports).toEqual([NvmeOfTransportType.Tcp, NvmeOfTransportType.Rdma]);
+    });
+
+    it('includes Fibre Channel when hardware and target address choices are available', async () => {
+      spectator.inject(MockApiService).mockCall('fc.capable', true);
+      spectator.inject(MockApiService).mockCall('nvmet.port.transport_address_choices', {
+        'nn-0x20000025b500a123': 'nn-0x20000025b500a123',
+      });
+
+      const transports = await firstValueFrom(spectator.service.getSupportedTransports());
+
+      expect(transports).toEqual([
+        NvmeOfTransportType.Tcp,
+        NvmeOfTransportType.FibreChannel,
+        NvmeOfTransportType.Rdma,
+      ]);
     });
   });
 

@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -27,7 +28,7 @@ import { IxTableBodyComponent } from 'app/modules/ix-table/components/ix-table-b
 import { IxTableHeadComponent } from 'app/modules/ix-table/components/ix-table-head/ix-table-head.component';
 import { IxTableEmptyDirective } from 'app/modules/ix-table/directives/ix-table-empty.directive';
 import { createTable } from 'app/modules/ix-table/utils';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SlideIn } from 'app/modules/slide-ins/slide-in';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
@@ -35,7 +36,7 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import { PortFormComponent } from 'app/pages/sharing/nvme-of/ports/port-form/port-form.component';
 import { NvmeOfStore } from 'app/pages/sharing/nvme-of/services/nvme-of.store';
 import { SubsystemPortOrHostDeleteDialogComponent } from 'app/pages/sharing/nvme-of/subsystem-details/subsystem-port-ot-host-delete-dialog/subsystem-port-ot-host-delete-dialog.component';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 interface NvmeOfPortAndUsage extends NvmeOfPort {
   usedInSubsystems: number;
@@ -70,7 +71,7 @@ export class ManagePortsDialog implements OnInit {
   private slideIn = inject(SlideIn);
   private api = inject(ApiService);
   private errorHandler = inject(ErrorHandlerService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private matDialog = inject(MatDialog);
   private snackbar = inject(SnackbarService);
 
@@ -122,7 +123,7 @@ export class ManagePortsDialog implements OnInit {
         return state.ports.map((port) => ({
           ...port,
           usedInSubsystems: state.subsystems
-            .filter((subsystem) => subsystem.ports.some((subsystemPort) => subsystemPort === port.id))
+            .filter((subsystem) => subsystem.ports?.includes(port.id))
             .length,
         }));
       }),
@@ -180,7 +181,7 @@ export class ManagePortsDialog implements OnInit {
         filter((data: { confirmed: boolean; force: boolean }) => !!data?.confirmed),
         switchMap(({ force }) => {
           return this.api.call('nvmet.port.delete', [port.id, { force }]).pipe(
-            this.errorHandler.withErrorHandler(),
+            this.errorHandler.catchError(),
             this.loader.withLoader(),
           );
         }),

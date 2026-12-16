@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -11,7 +12,7 @@ import {
   NvmeOfSubsystemDetails,
 } from 'app/interfaces/nvme-of.interface';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 export interface NvmeOfState {
   subsystems: NvmeOfSubsystem[];
@@ -102,7 +103,7 @@ export class NvmeOfStore extends ComponentStore<NvmeOfState> {
     return trigger$.pipe(
       switchMap(() => {
         return this.api.call('nvmet.port.query').pipe(
-          this.errorHandler.withErrorHandler(),
+          this.errorHandler.catchError(),
           tap((ports) => this.patchState({ ports })),
         );
       }),
@@ -113,7 +114,7 @@ export class NvmeOfStore extends ComponentStore<NvmeOfState> {
     return trigger$.pipe(
       switchMap(() => {
         return this.api.call('nvmet.host.query').pipe(
-          this.errorHandler.withErrorHandler(),
+          this.errorHandler.catchError(),
           tap((hosts) => this.patchState({ hosts })),
         );
       }),

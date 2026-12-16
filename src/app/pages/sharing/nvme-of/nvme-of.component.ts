@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -94,7 +95,7 @@ export class NvmeOfComponent implements OnInit {
 
       if (!isLoading) {
         if (!subsystems.length) {
-          this.dataProvider.setEmptyType(EmptyType.NoPageData);
+          this.dataProvider.emptyType$.next(EmptyType.NoPageData);
         } else {
           const urlName = this.activatedRoute.snapshot.paramMap.get('name');
           const selectedName = this.selectedSubsystemName || urlName;

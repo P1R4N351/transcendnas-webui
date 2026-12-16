@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -32,7 +33,7 @@ import { ModalHeaderComponent } from 'app/modules/slide-ins/components/modal-hea
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -118,7 +119,7 @@ export class HostFormComponent implements OnInit {
     this.api.call('nvmet.host.generate_key', [this.form.value.dhchap_hash, this.form.value.hostnqn])
       .pipe(
         finalize(() => this.isGeneratingHostKey.set(false)),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe((key) => {
@@ -137,7 +138,7 @@ export class HostFormComponent implements OnInit {
     )
       .pipe(
         finalize(() => this.isGeneratingTrueNasKey.set(false)),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe((key) => {
@@ -148,9 +149,16 @@ export class HostFormComponent implements OnInit {
   }
 
   protected onSubmit(): void {
+    const value = this.form.getRawValue();
+    if (value.requireHostAuthentication && !value.dhchap_key?.trim()) {
+      this.form.controls.dhchap_key.setErrors({ required: true });
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
     this.isLoading.set(true);
 
-    const value = this.form.getRawValue();
     const payload = {
       ...omit(value, 'requireHostAuthentication', 'addDhKeyExchange'),
       dhchap_key: value.requireHostAuthentication ? value.dhchap_key : null,
@@ -163,12 +171,12 @@ export class HostFormComponent implements OnInit {
 
     request$.pipe(
       finalize(() => this.isLoading.set(false)),
-      this.errorHandler.withErrorHandler(),
       untilDestroyed(this),
     ).subscribe({
       next: (savedHost) => {
         this.slideInRef.close({
           response: savedHost,
+          error: null,
         });
       },
       error: (error: unknown) => {

@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -84,7 +85,19 @@ describe('HostFormComponent', () => {
     }]);
     expect(spectator.inject(SlideInRef).close).toHaveBeenCalledWith({
       response: savedHost,
+      error: null,
     });
+  });
+
+  it('does not create an unauthenticated host when authentication is required', async () => {
+    await form.fillForm({
+      'Host NQN': 'nqn.2014-08.org',
+      'Require Host Authentication': true,
+    });
+    const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Save' }));
+    await saveButton.click();
+    expect(api.call).not.toHaveBeenCalledWith('nvmet.host.create', expect.anything());
+    expect(spectator.inject(SlideInRef).close).not.toHaveBeenCalled();
   });
 
   describe('edits', () => {

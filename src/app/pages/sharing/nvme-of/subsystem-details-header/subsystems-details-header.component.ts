@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -13,13 +14,13 @@ import {
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
 import { NvmeOfSubsystemDetails } from 'app/interfaces/nvme-of.interface';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import {
   SubsystemDeleteDialogComponent,
 } from 'app/pages/sharing/nvme-of/subsystem-details-header/subsystem-delete-dialog/subsystem-delete-dialog.component';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -37,7 +38,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
 export class SubsystemsDetailsHeaderComponent {
   private matDialog = inject(MatDialog);
   private api = inject(ApiService);
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
 
   subsystem = input.required<NvmeOfSubsystemDetails>();
@@ -47,17 +48,18 @@ export class SubsystemsDetailsHeaderComponent {
   protected readonly requiredRoles = [Role.SharingNvmeTargetWrite];
 
   deleteSubsystem(): void {
+    const subsystem = this.subsystem();
     this.matDialog.open(
       SubsystemDeleteDialogComponent,
-      { data: this.subsystem(), minWidth: '500px' },
+      { data: subsystem, minWidth: '500px' },
     )
       .afterClosed()
       .pipe(
         filter((data: { confirmed: boolean; force: boolean }) => data?.confirmed),
         switchMap(({ force }) => {
-          return this.api.call('nvmet.subsys.delete', [this.subsystem().id, { force }]).pipe(
+          return this.api.call('nvmet.subsys.delete', [subsystem.id, { force }]).pipe(
             this.loader.withLoader(),
-            this.errorHandler.withErrorHandler(),
+            this.errorHandler.catchError(),
           );
         }),
         untilDestroyed(this),

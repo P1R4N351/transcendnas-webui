@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -10,7 +11,7 @@ import {
 import { MatTooltip } from '@angular/material/tooltip';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { forkJoin, of } from 'rxjs';
+import { finalize, forkJoin, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { UiSearchDirective } from 'app/directives/ui-search.directive';
@@ -18,14 +19,14 @@ import { Role } from 'app/enums/role.enum';
 import { helptextNvmeOf } from 'app/helptext/sharing/nvme-of/nvme-of';
 import { NvmeOfSubsystemDetails, NvmeOfHost } from 'app/interfaces/nvme-of.interface';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
-import { LoaderService } from 'app/modules/loader/loader.service';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { AddHostMenuComponent } from 'app/pages/sharing/nvme-of/hosts/add-host-menu/add-host-menu.component';
 import { NvmeOfService } from 'app/pages/sharing/nvme-of/services/nvme-of.service';
 import { NvmeOfStore } from 'app/pages/sharing/nvme-of/services/nvme-of.store';
 import { subsystemHostsCardElements } from 'app/pages/sharing/nvme-of/subsystem-details/subsystem-hosts-card/subsystem-hosts-card.elements';
-import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
+import { ErrorHandlerService } from 'app/services/error-handler.service';
 
 @UntilDestroy()
 @Component({
@@ -49,7 +50,7 @@ import { ErrorHandlerService } from 'app/services/errors/error-handler.service';
   ],
 })
 export class SubsystemHostsCardComponent {
-  private loader = inject(LoaderService);
+  private loader = inject(AppLoaderService);
   private errorHandler = inject(ErrorHandlerService);
   private nvmeOfService = inject(NvmeOfService);
   private snackbar = inject(SnackbarService);
@@ -67,21 +68,18 @@ export class SubsystemHostsCardComponent {
   protected hostAdded(host: NvmeOfHost): void {
     const subsystem = this.subsystem();
 
-    const disallowAll$ = subsystem.allow_any_host
-      ? this.nvmeOfService.updateSubsystem(subsystem, { allow_any_host: false })
-      : of(null);
-
-    disallowAll$
+    this.nvmeOfService.associateHosts(subsystem, [host])
       .pipe(
-        switchMap(() => this.nvmeOfService.associateHosts(subsystem, [host])),
+        switchMap(() => subsystem.allow_any_host
+          ? this.nvmeOfService.updateSubsystem(subsystem, { allow_any_host: false })
+          : of(null)),
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
+        finalize(() => this.nvmeOfStore.initialize()),
         untilDestroyed(this),
       )
       .subscribe(() => {
-        // TODO: Consider reloading a single record or removing loading animation.
         this.snackbar.success(this.translate.instant('Host added to the subsystem'));
-        this.nvmeOfStore.initialize();
       });
   }
 
@@ -98,12 +96,12 @@ export class SubsystemHostsCardComponent {
           return removalCalls.length ? forkJoin(removalCalls) : of([]);
         }),
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
+        finalize(() => this.nvmeOfStore.initialize()),
         untilDestroyed(this),
       )
       .subscribe(() => {
         this.snackbar.success(this.translate.instant('All hosts are now allowed'));
-        this.nvmeOfStore.initialize();
       });
   }
 
@@ -111,7 +109,7 @@ export class SubsystemHostsCardComponent {
     this.nvmeOfService.removeHostAssociation(this.subsystem(), host)
       .pipe(
         this.loader.withLoader(),
-        this.errorHandler.withErrorHandler(),
+        this.errorHandler.catchError(),
         untilDestroyed(this),
       )
       .subscribe(() => {
