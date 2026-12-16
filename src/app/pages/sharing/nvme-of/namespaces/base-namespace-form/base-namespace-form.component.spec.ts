@@ -138,7 +138,7 @@ describe('BaseNamespaceFormComponent', () => {
 
       expect(values).toEqual({
         Type: 'Zvol',
-        'Path To Zvol': 'zvol/tank/test-zvol',
+        'Path To Zvol': '/dev/zvol/tank/test-zvol',
       });
     });
 

@@ -140,6 +140,7 @@ export class AppsSettingsComponent implements OnInit {
           secure_registry_mirrors: dockerConfig.secure_registry_mirrors ?? [],
           insecure_registry_mirrors: dockerConfig.insecure_registry_mirrors ?? [],
         });
+        this.form.markAsPristine();
       });
   }
 
@@ -162,11 +163,15 @@ export class AppsSettingsComponent implements OnInit {
       Validators.pattern(this.urlValidation.urlRegex),
       ...(secure ? [Validators.pattern(/^https:\/\//)] : []),
     ]);
-    this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'].push(control);
+    const mirrors = this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'];
+    mirrors.push(control);
+    mirrors.markAsDirty();
   }
 
   removeRegistryMirror(secure: boolean, index: number): void {
-    this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'].removeAt(index);
+    const mirrors = this.form.controls[secure ? 'secure_registry_mirrors' : 'insecure_registry_mirrors'];
+    mirrors.removeAt(index);
+    mirrors.markAsDirty();
   }
 
   onSubmit(): void {

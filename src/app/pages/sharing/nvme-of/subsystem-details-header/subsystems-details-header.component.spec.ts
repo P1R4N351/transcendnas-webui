@@ -8,10 +8,11 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { mockApi, mockCall } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { NvmeOfSubsystemDetails } from 'app/interfaces/nvme-of.interface';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { ApiService } from 'app/modules/websocket/api.service';
 import {
   SubsystemDeleteDialogComponent,
@@ -26,6 +27,9 @@ describe('SubsystemsDetailsHeaderComponent', () => {
   const createComponent = createComponentFactory({
     component: SubsystemsDetailsHeaderComponent,
     providers: [
+      mockProvider(AppLoaderService, {
+        withLoader: () => <T>(source$: Observable<T>): Observable<T> => source$,
+      }),
       mockApi([
         mockCall('nvmet.subsys.delete'),
       ]),

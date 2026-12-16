@@ -4,9 +4,9 @@
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { createComponentFactory, Spectator, mockProvider } from '@ngneat/spectator/jest';
-import { MockComponent } from 'ng-mocks';
 import { MiB } from 'app/constants/bytes.constant';
 import { mockApi, mockCall } from 'app/core/testing/utils/mock-api.utils';
+import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
 import { NvmeOfNamespaceType } from 'app/enums/nvme-of.enum';
 import { NvmeOfNamespace } from 'app/interfaces/nvme-of.interface';
 import { SlideInRef } from 'app/modules/slide-ins/slide-in-ref';
@@ -36,10 +36,9 @@ describe('NamespaceFormComponent', () => {
 
   const createComponent = createComponentFactory({
     component: NamespaceFormComponent,
-    imports: [
-      MockComponent(BaseNamespaceFormComponent),
-    ],
+    shallow: true,
     providers: [
+      mockAuth(),
       mockApi([
         mockCall('nvmet.namespace.create'),
         mockCall('nvmet.namespace.update'),

@@ -5,12 +5,41 @@
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { CdkObserveContent } from '@angular/cdk/observers';
 import { DOCUMENT } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, computed, contentChildren, ElementRef, input, OnDestroy, output, signal, viewChild, inject, afterNextRender, Injector } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  ElementRef,
+  input,
+  OnDestroy,
+  output,
+  signal,
+  viewChild,
+  inject,
+  afterNextRender,
+  Injector,
+} from '@angular/core';
 import { AbstractControl, NgControl } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { combineLatest, fromEvent, Subject, Subscription, timer } from 'rxjs';
-import { debounceTime, distinctUntilChanged, filter, startWith, takeUntil } from 'rxjs/operators';
-import { ValidationErrorCommunicationService } from 'app/modules/forms/validation-error-communication.service';
+import {
+  combineLatest,
+  fromEvent,
+  Subject,
+  Subscription,
+  timer,
+} from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  filter,
+  startWith,
+  takeUntil,
+} from 'rxjs/operators';
+import {
+  ValidationErrorCommunicationService,
+} from 'app/modules/forms/validation-error-communication.service';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { FocusService } from 'app/services/focus.service';
@@ -107,7 +136,6 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.setupReactiveErrorWatcher();
   }
 
-
   ngOnDestroy(): void {
     this.removeClickOutsideListener();
     this.removeKeydownListener();
@@ -115,42 +143,21 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  /**
-   * Determines whether the given target element should be considered "inside"
-   * this editable component. This prevents the editable from being closed when:
-   *
-   * - The click occurs within the editable itself.
-   * - The click occurs within allowed overlay components like autocomplete, select dropdowns, menus, or datepickers.
-   * - Any modal/dialog container is currently open (assumes it overlaps the editable contextually).
-   *
-   * @param target - The DOM element that was clicked or interacted with.
-   * @returns True if the target is within the editable or a valid overlay area; otherwise, false.
-  */
+  /** Keep the editor open only for a click in this editor or its active overlay. */
   isElementWithin(target: HTMLElement): boolean {
-    const editableEl = this.elementRef.nativeElement;
+    return this.elementRef.nativeElement.contains(target) || this.isInAllowedOverlay(target);
+  }
 
-    if (editableEl.contains(target)) return true;
-
-    const allowedOverlaySelectors = [
+  private isInAllowedOverlay(target: HTMLElement): boolean {
+    const selectors = [
       '.mat-mdc-autocomplete-panel',
       '.mat-mdc-select-panel',
       '.mat-mdc-menu-panel',
       '.mat-datepicker-content',
+      '.mat-mdc-dialog-container',
     ];
-
-    try {
-      if (
-        allowedOverlaySelectors.some((sel) => document.querySelector(sel)?.contains(target))
-        || document.querySelector('.mat-mdc-dialog-container')
-      ) {
-        return true;
-      }
-    } catch (error) {
-      console.warn('Error checking overlay selectors:', error);
-      return false;
-    }
-
-    return false;
+    return selectors.some((selector) => Array.from(this.document.querySelectorAll(selector))
+      .some((overlay) => overlay.contains(target)));
   }
 
   open(): void {
@@ -164,7 +171,9 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.addClickOutsideListener();
     this.addKeydownListener();
 
-    afterNextRender(() => {
+    // Wait for the edit slot to be rendered before focusing or scrolling.
+    setTimeout(() => {
+      if (!this.isOpen()) return;
       if (this.autoFocus()) {
         this.focusService.focusFirstFocusableElement(this.elementRef.nativeElement);
       }
@@ -175,7 +184,7 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
           block: 'center',
         });
       }
-    }, { injector: this.injector });
+    });
   }
 
   hasControl(control: AbstractControl): boolean {
@@ -264,6 +273,8 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
 
   private handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
+      const target = event.target;
+      if (target instanceof HTMLElement && this.isInAllowedOverlay(target)) return;
       this.tryToClose();
     }
   }
@@ -357,7 +368,6 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
       }
     });
   }
-
 
   private setupReactiveErrorWatcher(): void {
     afterNextRender(() => {

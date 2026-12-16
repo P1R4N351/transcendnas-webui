@@ -12,7 +12,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { EditableComponent } from 'app/modules/forms/editable/editable.component';
 import { EditableHarness } from 'app/modules/forms/editable/editable.harness';
 import { IxInputHarness } from 'app/modules/forms/ix-forms/components/ix-input/ix-input.harness';
-import { ValidationErrorCommunicationService } from 'app/modules/forms/validation-error-communication.service';
+import {
+  ValidationErrorCommunicationService,
+} from 'app/modules/forms/validation-error-communication.service';
 import { IxIconHarness } from 'app/modules/ix-icon/ix-icon.harness';
 
 describe('EditableComponent', () => {
@@ -127,6 +129,7 @@ describe('EditableComponent', () => {
 
     it('focuses on the first focusable element when switching to edit mode', fakeAsync(async () => {
       await editable.open();
+      spectator.detectChanges();
       tick();
 
       const input = await editable.getHarness(IxInputHarness);
@@ -147,6 +150,7 @@ describe('EditableComponent', () => {
       const scrollIntoViewSpy = jest.spyOn(Element.prototype, 'scrollIntoView');
 
       await editable.open();
+      spectator.detectChanges();
       tick();
 
       expect(scrollIntoViewSpy).toHaveBeenCalledWith({
@@ -154,7 +158,6 @@ describe('EditableComponent', () => {
         block: 'center',
       });
     }));
-
 
     it('restores focus to previously focused element when closing', fakeAsync(async () => {
       const focusedElement = document.createElement('input');
@@ -209,6 +212,20 @@ describe('EditableComponent', () => {
       const innerElement = spectator.query<HTMLElement>('.edit-trigger');
 
       expect(spectator.component.isElementWithin(innerElement)).toBe(true);
+    });
+
+    it('does not treat an unrelated click as inside when a dialog is open', () => {
+      const dialog = document.createElement('div');
+      dialog.className = 'mat-mdc-dialog-container';
+      const outside = document.createElement('button');
+      document.body.append(dialog, outside);
+      try {
+        expect(spectator.component.isElementWithin(outside)).toBe(false);
+        expect(spectator.component.isElementWithin(dialog)).toBe(true);
+      } finally {
+        dialog.remove();
+        outside.remove();
+      }
     });
   });
 
@@ -318,6 +335,20 @@ describe('EditableComponent', () => {
       tick();
 
       expect(await editable.isOpen()).toBe(false);
+    }));
+
+    it('lets an active overlay handle Escape before closing the editor', fakeAsync(async () => {
+      await editable.open();
+      const overlay = document.createElement('div');
+      overlay.className = 'mat-mdc-select-panel';
+      document.body.append(overlay);
+      try {
+        overlay.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        tick();
+        expect(await editable.isOpen()).toBe(true);
+      } finally {
+        overlay.remove();
+      }
     }));
 
     it('does not close when other keys are pressed', fakeAsync(async () => {
@@ -457,7 +488,6 @@ describe('EditableComponent', () => {
       expect(await editable.isOpen()).toBe(false);
     }));
   });
-
 
   describe('error state integration', () => {
     it('maintains closed state when controls have no errors', async () => {

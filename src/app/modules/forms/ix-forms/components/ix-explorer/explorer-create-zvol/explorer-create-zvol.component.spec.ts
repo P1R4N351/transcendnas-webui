@@ -21,7 +21,7 @@ describe('ExplorerCreateZvolComponent', () => {
   let spectator: Spectator<ExplorerCreateZvolComponent>;
 
   const fakeExplorer = {
-    isDisabled: signal(false),
+    isDisabled: false,
 
     lastSelectedNode: signal({
       data: {
@@ -75,7 +75,7 @@ describe('ExplorerCreateZvolComponent', () => {
     expect(spectator.inject(SlideIn).open).toHaveBeenCalledWith(ZvolFormComponent, {
       data: {
         isNew: true,
-        parentOrZvolId: 'test-pool',
+        parentId: 'test-pool',
       },
     });
 

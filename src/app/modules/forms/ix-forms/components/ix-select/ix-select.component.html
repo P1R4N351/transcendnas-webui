@@ -23,7 +23,11 @@
       (ngModelChange)="onChange($event)"
     >
       <mat-select-trigger>
-        {{ selectedLabel }}
+        @if (isEmptyValueSelected) {
+          {{ emptyLabel() | translate }}
+        } @else {
+          {{ selectedLabel }}
+        }
       </mat-select-trigger>
 
       @if (multiple() && showSelectAll()) {

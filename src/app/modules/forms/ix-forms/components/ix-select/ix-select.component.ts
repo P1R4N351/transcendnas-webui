@@ -98,6 +98,11 @@ export class IxSelectComponent implements ControlValueAccessor, OnInit, OnChange
     return selectedOption ? selectedOption.label : '';
   }
 
+  get isEmptyValueSelected(): boolean {
+    return !this.multiple() && !this.required() && !this.hideEmpty()
+      && this.value !== undefined && this.compareWith()(this.emptyValue(), this.value);
+  }
+
   get multipleLabels(): string[] {
     const selectedLabels: string[] = [];
     this.opts.forEach((opt) => {

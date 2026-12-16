@@ -1,5 +1,12 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import {
   MatDialogRef, MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose,
@@ -9,7 +16,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
-import { IxCheckboxComponent } from 'app/modules/forms/ix-forms/components/ix-checkbox/ix-checkbox.component';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 
 export interface SetProductionStatusDialogResult {
@@ -26,8 +32,6 @@ export interface SetProductionStatusDialogResult {
   imports: [
     MatDialogTitle,
     MatDialogContent,
-    IxCheckboxComponent,
-    ReactiveFormsModule,
     FormActionsComponent,
     MatDialogActions,
     MatButton,
@@ -40,13 +44,11 @@ export interface SetProductionStatusDialogResult {
 export class SetProductionStatusDialogComponent {
   protected readonly requiredRoles = [Role.FullAdmin];
 
-  sendInitialDebugCheckbox = new FormControl(false, { nonNullable: true });
-
   constructor(
     private dialogRef: MatDialogRef<SetProductionStatusDialogComponent, SetProductionStatusDialogResult>,
   ) { }
 
   onSubmit(): void {
-    this.dialogRef.close({ sendInitialDebug: this.sendInitialDebugCheckbox.value });
+    this.dialogRef.close({ sendInitialDebug: false });
   }
 }

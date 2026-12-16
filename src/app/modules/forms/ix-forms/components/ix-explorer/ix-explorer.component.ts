@@ -32,11 +32,21 @@ import { zvolPath } from 'app/helpers/storage.helper';
 import { Dataset, DatasetCreate } from 'app/interfaces/dataset.interface';
 import { IxSimpleChanges } from 'app/interfaces/simple-changes.interface';
 import { ExplorerNodeData, TreeNode } from 'app/interfaces/tree-node.interface';
-import { IxErrorsComponent } from 'app/modules/forms/ix-forms/components/ix-errors/ix-errors.component';
-import { CreateDatasetDialogComponent } from 'app/modules/forms/ix-forms/components/ix-explorer/create-dataset-dialog/create-dataset-dialog.component';
-import { TreeNodeProvider } from 'app/modules/forms/ix-forms/components/ix-explorer/tree-node-provider.interface';
-import { IxLabelComponent } from 'app/modules/forms/ix-forms/components/ix-label/ix-label.component';
-import { registeredDirectiveConfig } from 'app/modules/forms/ix-forms/directives/registered-control.directive';
+import {
+  IxErrorsComponent,
+} from 'app/modules/forms/ix-forms/components/ix-errors/ix-errors.component';
+import {
+  CreateDatasetDialogComponent,
+} from 'app/modules/forms/ix-forms/components/ix-explorer/create-dataset-dialog/create-dataset-dialog.component';
+import {
+  TreeNodeProvider,
+} from 'app/modules/forms/ix-forms/components/ix-explorer/tree-node-provider.interface';
+import {
+  IxLabelComponent,
+} from 'app/modules/forms/ix-forms/components/ix-label/ix-label.component';
+import {
+  registeredDirectiveConfig,
+} from 'app/modules/forms/ix-forms/directives/registered-control.directive';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { TestOverrideDirective } from 'app/modules/test-id/test-override/test-override.directive';
 import { TestDirective } from 'app/modules/test-id/test.directive';
@@ -89,7 +99,16 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
 
   inputValue = '';
   value: string | string[];
-  isDisabled = false;
+  private readonly disabled = signal(false);
+
+  get isDisabled(): boolean {
+    return this.disabled() || this.readonly();
+  }
+
+  set isDisabled(value: boolean) {
+    this.disabled.set(value);
+  }
+
   readonly nodes = signal<ExplorerNodeData[]>([]);
   readonly lastSelectedNode = signal<TreeNode<ExplorerNodeData> | null>(null);
   readonly loadingError = signal<string | null>(null);
@@ -176,7 +195,7 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    this.isDisabled = isDisabled || this.readonly();
+    this.isDisabled = isDisabled;
     this.cdr.markForCheck();
   }
 
