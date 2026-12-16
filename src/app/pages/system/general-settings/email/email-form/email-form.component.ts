@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
@@ -10,6 +15,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
+import { genasisEditionName } from 'app/constants/genasis-edition';
 import { MailSecurity } from 'app/enums/mail-security.enum';
 import { Role } from 'app/enums/role.enum';
 import { helptextSystemEmail } from 'app/helptext/system/email';
@@ -35,7 +41,6 @@ import { SnackbarService } from 'app/modules/snackbar/services/snackbar.service'
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { ErrorHandlerService } from 'app/services/error-handler.service';
-import { SystemGeneralService } from 'app/services/system-general.service';
 
 @UntilDestroy()
 @Component({
@@ -147,7 +152,6 @@ export class EmailFormComponent implements OnInit {
     private errorHandler: ErrorHandlerService,
     private validatorService: IxValidatorsService,
     private snackbar: SnackbarService,
-    private systemGeneralService: SystemGeneralService,
     public slideInRef: SlideInRef<MailConfig | undefined, boolean>,
   ) {
     this.slideInRef.requireConfirmationWhen(() => {
@@ -238,10 +242,9 @@ export class EmailFormComponent implements OnInit {
   }
 
   private sendTestEmail(): void {
-    const productType = this.systemGeneralService.getProductType();
     const email = {
       subject: 'Test Message',
-      text: `This is a test message from TrueNAS ${productType.replace('_', ' ')}.`,
+      text: 'This is a test message from geNASis ' + genasisEditionName + ' Edition.',
     };
     const config = this.prepareConfigUpdate();
 

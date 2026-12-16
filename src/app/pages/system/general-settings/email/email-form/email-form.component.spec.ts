@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -201,7 +206,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from TrueNAS COMMUNITY EDITION.',
+            text: 'This is a test message from geNASis Community Edition.',
           },
           {
             fromemail: 'from@ixsystems.com',
@@ -310,7 +315,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from TrueNAS COMMUNITY EDITION.',
+            text: 'This is a test message from geNASis Community Edition.',
           },
           {
             fromemail: 'from@ixsystems.com',
@@ -393,7 +398,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from TrueNAS COMMUNITY EDITION.',
+            text: 'This is a test message from geNASis Community Edition.',
           },
           {
             fromemail: 'from@ixsystems.com',
