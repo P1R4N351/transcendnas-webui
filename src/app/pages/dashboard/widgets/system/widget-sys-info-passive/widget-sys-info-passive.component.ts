@@ -23,6 +23,7 @@ import {
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
 import { helptextSystemFailover } from 'app/helptext/system/failover';
+import { genasisEditionName } from 'app/constants/genasis-edition';
 import { getLabelForContractType } from 'app/interfaces/system-info.interface';
 import { CopyButtonComponent } from 'app/modules/buttons/copy-button/copy-button.component';
 import { DialogService } from 'app/modules/dialog/dialog.service';
@@ -67,6 +68,7 @@ import {
   ],
 })
 export class WidgetSysInfoPassiveComponent {
+  protected readonly genasisEditionName = genasisEditionName;
   size = input.required<SlotSize>();
 
   protected readonly requiredRoles = [Role.FailoverWrite];

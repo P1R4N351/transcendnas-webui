@@ -90,7 +90,7 @@
           <mat-list-item>
             <strong>{{ 'Edition' | translate }}: </strong>
             @if (isLoaded()) {
-              <span>Planet Forbidden</span>
+              <span>{{ genasisEditionName }}</span>
             } @else {
               <ng-container *ngTemplateOutlet="skeletonLoader"></ng-container>
             }
