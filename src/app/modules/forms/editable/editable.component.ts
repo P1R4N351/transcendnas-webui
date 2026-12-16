@@ -5,12 +5,16 @@
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { CdkObserveContent } from '@angular/cdk/observers';
 import { DOCUMENT } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, Component, computed, contentChildren, ElementRef, input, OnDestroy, output, signal, viewChild, inject, afterNextRender, Injector } from '@angular/core';
+import {
+  AfterViewInit, ChangeDetectionStrategy, Component, computed, contentChildren, ElementRef, input, OnDestroy, output, signal, viewChild, inject, afterNextRender, Injector,
+} from '@angular/core';
 import { AbstractControl, NgControl } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { combineLatest, fromEvent, Subject, Subscription, timer } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter, startWith, takeUntil } from 'rxjs/operators';
-import { ValidationErrorCommunicationService } from 'app/modules/forms/validation-error-communication.service';
+import {
+  ValidationErrorCommunicationService,
+} from 'app/modules/forms/validation-error-communication.service';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 import { FocusService } from 'app/services/focus.service';
@@ -106,7 +110,6 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.setupValidationErrorListener();
     this.setupReactiveErrorWatcher();
   }
-
 
   ngOnDestroy(): void {
     this.removeClickOutsideListener();
@@ -340,7 +343,6 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
       }
     });
   }
-
 
   private setupReactiveErrorWatcher(): void {
     afterNextRender(() => {

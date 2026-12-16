@@ -12,7 +12,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { EditableComponent } from 'app/modules/forms/editable/editable.component';
 import { EditableHarness } from 'app/modules/forms/editable/editable.harness';
 import { IxInputHarness } from 'app/modules/forms/ix-forms/components/ix-input/ix-input.harness';
-import { ValidationErrorCommunicationService } from 'app/modules/forms/validation-error-communication.service';
+import {
+  ValidationErrorCommunicationService,
+} from 'app/modules/forms/validation-error-communication.service';
 import { IxIconHarness } from 'app/modules/ix-icon/ix-icon.harness';
 
 describe('EditableComponent', () => {
@@ -156,7 +158,6 @@ describe('EditableComponent', () => {
         block: 'center',
       });
     }));
-
 
     it('restores focus to previously focused element when closing', fakeAsync(async () => {
       const focusedElement = document.createElement('input');
@@ -487,7 +488,6 @@ describe('EditableComponent', () => {
       expect(await editable.isOpen()).toBe(false);
     }));
   });
-
 
   describe('error state integration', () => {
     it('maintains closed state when controls have no errors', async () => {

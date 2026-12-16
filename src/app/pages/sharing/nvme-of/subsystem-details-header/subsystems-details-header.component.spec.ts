@@ -11,8 +11,8 @@ import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectat
 import { Observable, of } from 'rxjs';
 import { mockApi, mockCall } from 'app/core/testing/utils/mock-api.utils';
 import { mockAuth } from 'app/core/testing/utils/mock-auth.utils';
-import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { NvmeOfSubsystemDetails } from 'app/interfaces/nvme-of.interface';
+import { AppLoaderService } from 'app/modules/loader/app-loader.service';
 import { ApiService } from 'app/modules/websocket/api.service';
 import {
   SubsystemDeleteDialogComponent,

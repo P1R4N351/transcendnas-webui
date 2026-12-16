@@ -15,7 +15,9 @@ import { ApiService } from 'app/modules/websocket/api.service';
 import {
   BaseNamespaceFormComponent,
 } from 'app/pages/sharing/nvme-of/namespaces/base-namespace-form/base-namespace-form.component';
-import { NamespaceChanges } from 'app/pages/sharing/nvme-of/namespaces/base-namespace-form/namespace-changes.interface';
+import {
+  NamespaceChanges,
+} from 'app/pages/sharing/nvme-of/namespaces/base-namespace-form/namespace-changes.interface';
 
 export interface NamespaceFormParams {
   namespace?: NvmeOfNamespace;
