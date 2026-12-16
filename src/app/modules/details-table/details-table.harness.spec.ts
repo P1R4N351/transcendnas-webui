@@ -14,6 +14,7 @@ import { DetailsTableComponent } from 'app/modules/details-table/details-table.c
 import { DetailsTableHarness } from 'app/modules/details-table/details-table.harness';
 import { EditableComponent } from 'app/modules/forms/editable/editable.component';
 import { EditableHarness } from 'app/modules/forms/editable/editable.harness';
+import { IxInputComponent } from 'app/modules/forms/ix-forms/components/ix-input/ix-input.component';
 import { IxInputHarness } from 'app/modules/forms/ix-forms/components/ix-input/ix-input.harness';
 
 /**
@@ -29,6 +30,7 @@ describe('DetailsTableHarness', () => {
       DetailsItemComponent,
       ReactiveFormsModule,
       EditableComponent,
+      IxInputComponent,
     ],
   });
 
