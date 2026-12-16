@@ -34,6 +34,11 @@ export class TrainService {
 
   trainValue$ = new BehaviorSubject<string>('');
   pendingTrainWrite$ = new BehaviorSubject<boolean>(false);
+  private checkGeneration = 0;
+
+  invalidateCheck(): void {
+    this.checkGeneration++;
+  }
 
   constructor(
     private updateService: UpdateService,
@@ -52,6 +57,10 @@ export class TrainService {
   }
 
   onTrainChanged(newTrain: string, prevTrain: string): void {
+    if (this.pendingTrainWrite$.value) {
+      this.trainValue$.next(prevTrain);
+      return;
+    }
     combineLatest([this.fullTrainList$, this.selectedTrain$, this.trainDescriptionOnPageLoad$])
       .pipe(take(1), untilDestroyed(this)).subscribe(([fullTrainList, selectedTrain, trainDescriptionOnPageLoad]) => {
         // For the case when the user switches away, then BACK to the train of the current OS
@@ -71,6 +80,11 @@ export class TrainService {
           title: this.translate.instant('Switch Train'),
           message: warning + this.translate.instant('Switch update trains?'),
         }).pipe(take(1), untilDestroyed(this)).subscribe((confirmSwitch: boolean) => {
+          if (this.pendingTrainWrite$.value) {
+            this.trainValue$.next(prevTrain);
+            this.setTrainDescription();
+            return;
+          }
           if (confirmSwitch) {
             this.trainValue$.next(newTrain);
             this.setTrainDescription();
@@ -106,12 +120,16 @@ export class TrainService {
   }
 
   setTrainAndCheck(newTrain: string, prevTrain: string): void {
+    if (this.pendingTrainWrite$.value) {
+      return;
+    }
+    this.invalidateCheck();
     this.pendingTrainWrite$.next(true);
     this.updateService.isLoading$.next(true);
+    let saved = false;
     this.api.call('update.set_train', [newTrain]).pipe(take(1), untilDestroyed(this)).subscribe({
       next: () => {
-        this.pendingTrainWrite$.next(false);
-        this.check();
+        saved = true;
       },
       error: (error: unknown) => {
         this.pendingTrainWrite$.next(false);
@@ -123,11 +141,15 @@ export class TrainService {
       complete: () => {
         this.pendingTrainWrite$.next(false);
         this.updateService.isLoading$.next(false);
+        if (saved) {
+          this.check();
+        }
       },
     });
   }
 
   check(): void {
+    const generation = ++this.checkGeneration;
     // Reset the template
     this.updateService.updatesAvailable$.next(false);
     this.updateService.releaseNotesUrl$.next('');
@@ -142,6 +164,9 @@ export class TrainService {
       this.currentTrainDescription$,
     ]).pipe(take(1), untilDestroyed(this)).subscribe({
       next: ([update, currentTrainDescription]) => {
+        if (generation !== this.checkGeneration) {
+          return;
+        }
         if (update.version) {
           this.trainVersion$.next(update.version);
         }
@@ -205,6 +230,9 @@ export class TrainService {
         this.updateService.isLoading$.next(false);
       },
       error: (err: unknown) => {
+        if (generation !== this.checkGeneration) {
+          return;
+        }
         const apiError = extractApiError(err);
         this.updateService.generalUpdateError$.next(
           `${apiError?.reason?.replace('>', '')?.replace('<', '')}: ${this.translate.instant('Automatic update check failed. Please check system network settings.')}`,
@@ -212,7 +240,9 @@ export class TrainService {
         this.updateService.isLoading$.next(false);
       },
       complete: () => {
-        this.updateService.isLoading$.next(false);
+        if (generation === this.checkGeneration) {
+          this.updateService.isLoading$.next(false);
+        }
       },
     });
   }
