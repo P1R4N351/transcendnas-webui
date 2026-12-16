@@ -1,0 +1,23 @@
+<!-- AI-NOTICE:Schema-Version=0.1 AI-NOTICE:License=GPL-3.0-only AI-NOTICE:Project=genasis AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
+<!-- AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc. AI-NOTICE:License=GPL-3.0-only AI-NOTICE:Project=genasis AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">geNASis Planet Forbidden contributor badge</title>
+<desc id="desc">A green and blue planet with a purple rim and a gold Genesis streak ending in a golden glow.</desc>
+<defs>
+<linearGradient id="gold-streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0a6"/><stop offset="0.4" stop-color="#ffd34a"/><stop offset="0.75" stop-color="#f1a914"/><stop offset="1" stop-color="#ffe36b"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a42bff"/><stop offset="0.5" stop-color="#9c21fa"/><stop offset="1" stop-color="#9120f8"/></linearGradient>
+<radialGradient id="sea" cx="66%" cy="48%" r="69%" fx="65%" fy="48%"><stop offset="0" stop-color="#168fb4"/><stop offset="0.4" stop-color="#006aa9"/><stop offset="0.72" stop-color="#002fa7"/><stop offset="1" stop-color="#0318a2"/></radialGradient>
+<linearGradient id="land" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#05ce25"/><stop offset="0.5" stop-color="#01c82e"/><stop offset="1" stop-color="#03b93c"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff4a9"/><stop offset="0.13" stop-color="#ffde00"/><stop offset="0.36" stop-color="#ff9b00" stop-opacity="0.95"/><stop offset="0.7" stop-color="#fc6c00" stop-opacity="0.55"/><stop offset="1" stop-color="#ff6b00" stop-opacity="0"/></radialGradient>
+<clipPath id="face"><circle cx="251.5" cy="266.5" r="153.8"/></clipPath>
+</defs>
+<circle cx="251.5" cy="266.5" r="161.5" fill="url(#rim)"/>
+<circle cx="251.5" cy="266.5" r="153.8" fill="url(#sea)"/>
+<g clip-path="url(#face)">
+<path d="M 239.5 114 L 271.5 114 L 272.5 115 L 277.5 115 L 278.5 116 L 282.5 116 L 291 118.5 L 281.5 127 L 264.5 136 L 258 142.5 Q 256.3 144.3 257 148.5 L 263.5 154 L 265.5 154 L 268.5 156 L 274 161.5 L 276 166.5 L 276 174.5 Q 272.6 186.1 263.5 192 L 251.5 198 L 227.5 200 L 210.5 205 L 195.5 214 L 186 223.5 L 179 240.5 L 173.5 246 L 159.5 252 L 150.5 253 L 145.5 251 L 141 246.5 L 139 239.5 L 134.5 235 L 127.5 234 L 114.5 240 L 105.5 240 L 104 237.5 L 111 215.5 L 123 191.5 Q 137.7 167.7 158.5 150 L 180.5 134 L 200.5 124 L 218.5 118 L 231.5 116 L 232.5 115 L 238.5 115 L 239.5 114 Z " fill="url(#land)"/>
+<path d="M 360.5 254 L 373.5 254 Q 380.9 256.1 385 261.5 L 391 273.5 L 394.5 277 L 403 279.5 L 402 289.5 L 401 290.5 L 401 295.5 L 400 296.5 L 398 307.5 L 392 323.5 L 384 339.5 Q 370.5 362 351.5 379 L 329.5 396 L 304.5 409 L 287.5 415 L 284.5 415 L 275.5 418 L 261.5 419 L 260.5 420 L 253.5 420 L 253 417.5 Q 255.9 409.4 262.5 405 Q 272.2 400.7 278 392.5 L 280 388.5 L 280 383.5 L 276.5 379 L 267.5 376 L 253.5 376 L 252.5 377 L 237.5 377 L 230 370.5 L 229 364.5 Q 230.8 363.8 230 360.5 L 236 349.5 L 245 340.5 L 257 319.5 L 263.5 313 L 278.5 306 Q 282.5 307 283.5 305 L 292.5 305 L 293.5 304 L 307.5 304 Q 308.2 302.3 311.5 303 Q 321.3 300.3 326 292.5 L 335 272.5 L 343.5 262 L 353.5 256 L 359.5 255 L 360.5 254 Z " fill="url(#land)"/>
+<path d="M 165.5 318 L 176.5 318 L 181 320.5 L 184 326.5 L 184 331.5 L 186.5 334 Q 193.3 336.3 197 341.5 L 199 348.5 L 196 356.5 L 191.5 362 L 185.5 366 L 175.5 370 L 166.5 370 L 162 367.5 Q 159.8 360.8 154.5 357 L 150.5 355 L 142.5 354 L 135 348.5 Q 132.8 345.7 134 339.5 Q 136.7 332.7 142.5 329 L 156.5 321 L 165.5 318 Z " fill="url(#land)"/>
+<circle cx="370" cy="219" r="33" fill="url(#glow)"/>
+<path d="M 340.5 213 L 358.5 213 L 359.5 214 L 367.5 215 L 374 219.5 L 373.5 221 L 355.5 224 L 330.5 233 L 313.5 242 L 281.5 262 L 259.5 273 L 257.5 273 L 239.5 281 L 230.5 283 L 223.5 286 L 220.5 286 L 211.5 289 L 207.5 289 L 206.5 290 L 202.5 290 L 201.5 291 L 196.5 291 L 195.5 292 L 177.5 293 L 176.5 294 L 156.5 294 L 155.5 293 L 146.5 293 L 145.5 292 L 136.5 291 L 124.5 287 L 109.5 278 L 105 273.5 L 106.5 274 L 123.5 281 L 131.5 282 L 132.5 283 L 137.5 283 L 138.5 284 L 167.5 284 L 168.5 283 L 174.5 283 L 175.5 282 L 180.5 282 L 181.5 281 L 194.5 279 L 223.5 269 L 250.5 256 L 279.5 238 L 309.5 222 L 326.5 216 L 339.5 214 L 340.5 213 Z " fill="url(#gold-streak)"/>
+</g>
+</svg>
