@@ -6,12 +6,37 @@
 import { CdkObserveContent } from '@angular/cdk/observers';
 import { DOCUMENT } from '@angular/common';
 import {
-  AfterViewInit, ChangeDetectionStrategy, Component, computed, contentChildren, ElementRef, input, OnDestroy, output, signal, viewChild, inject, afterNextRender, Injector,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChildren,
+  ElementRef,
+  input,
+  OnDestroy,
+  output,
+  signal,
+  viewChild,
+  inject,
+  afterNextRender,
+  Injector,
 } from '@angular/core';
 import { AbstractControl, NgControl } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { combineLatest, fromEvent, Subject, Subscription, timer } from 'rxjs';
-import { debounceTime, distinctUntilChanged, filter, startWith, takeUntil } from 'rxjs/operators';
+import {
+  combineLatest,
+  fromEvent,
+  Subject,
+  Subscription,
+  timer,
+} from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  filter,
+  startWith,
+  takeUntil,
+} from 'rxjs/operators';
 import {
   ValidationErrorCommunicationService,
 } from 'app/modules/forms/validation-error-communication.service';
