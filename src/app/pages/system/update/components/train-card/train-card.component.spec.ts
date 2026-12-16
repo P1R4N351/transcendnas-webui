@@ -140,6 +140,7 @@ describe('TrainCardComponent', () => {
   });
 
   it('saves the selected update profile and refreshes eligible trains', async () => {
+    await spectator.fixture.whenStable();
     jest.spyOn(spectator.inject(TrainService), 'getTrains').mockReturnValue(of({
       trains: { 'new train': { sequence: '', description: 'geNASis [release] [developer]' } },
       current: 'new train',
