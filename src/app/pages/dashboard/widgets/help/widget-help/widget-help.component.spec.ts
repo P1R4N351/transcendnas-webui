@@ -144,7 +144,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('checks open source row', () => {
-      expect(spectator.query('.open-source')).toHaveText('TrueNAS is Free');
+      expect(spectator.query('.open-source')).toHaveText('geNASis is an independent open-source project.');
     });
 
     it('renders copyright', () => {
