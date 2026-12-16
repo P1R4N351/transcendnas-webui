@@ -14,7 +14,9 @@ import { take } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
+import { isApiError, isErrorResponse } from 'app/helpers/api.helper';
 import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
+import { FormErrorHandlerService } from 'app/modules/forms/ix-forms/services/form-error-handler.service';
 import { IxFieldsetComponent } from 'app/modules/forms/ix-forms/components/ix-fieldset/ix-fieldset.component';
 import { IxTextareaComponent } from 'app/modules/forms/ix-forms/components/ix-textarea/ix-textarea.component';
 import { DialogService } from 'app/modules/dialog/dialog.service';
@@ -62,6 +64,7 @@ export class SupporterReceiptComponent implements OnDestroy {
     private translate: TranslateService,
     private cdr: ChangeDetectorRef,
     private dialog: DialogService,
+    private errorHandler: FormErrorHandlerService,
     public slideInRef: SlideInRef<undefined, boolean>,
   ) {}
 
@@ -90,15 +93,22 @@ export class SupporterReceiptComponent implements OnDestroy {
         }));
         this.slideInRef.close({ response: true, error: null });
       },
-      error: () => {
+      error: (error: unknown) => {
         this.isFormLoading = false;
         if (this.destroyed) {
           return;
         }
-        this.dialog.error({
-          title: this.translate.instant('Signed record rejected'),
-          message: this.translate.instant('The signed record could not be verified. Check the record and try again.'),
-        });
+        const reason = isErrorResponse(error) && isApiError(error.error.data)
+          ? error.error.data.reason
+          : '';
+        if (reason.startsWith('Invalid supporter receipt:') || reason.startsWith('Invalid supporter revocation:')) {
+          this.dialog.error({
+            title: this.translate.instant('Signed record rejected'),
+            message: this.translate.instant('The signed record could not be verified. Check the record and try again.'),
+          });
+        } else {
+          this.errorHandler.handleValidationErrors(error, this.form);
+        }
         this.cdr.markForCheck();
       },
     });
