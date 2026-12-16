@@ -10,9 +10,8 @@ import {
 import { MatIconButton } from '@angular/material/button';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { isObservable } from 'rxjs';
+import { isObservable, Subscription } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
 import { Role } from 'app/enums/role.enum';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
@@ -20,7 +19,6 @@ import { IconActionConfig } from 'app/modules/ix-table/components/ix-table-body/
 import { ColumnComponent, Column } from 'app/modules/ix-table/interfaces/column-component.class';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 
-@UntilDestroy()
 @Component({
   selector: 'ix-cell-actions-with-menu',
   templateUrl: './ix-cell-actions-with-menu.component.html',
@@ -49,26 +47,33 @@ export class IxCellActionsWithMenuComponent<T> extends ColumnComponent<T> {
   constructor() {
     super();
 
-    effect(() => {
-      this.visibleActions.set([]);
+    effect((onCleanup) => {
+      const hidden = new Map<IconActionConfig<T>, boolean>();
+      const subscriptions: Subscription[] = [];
+      const updateVisibleActions = (): void => {
+        this.visibleActions.set(this.actions.filter((action) => !hidden.get(action)));
+      };
 
       this.actions.forEach((action) => {
         if (!action.hidden) {
-          this.visibleActions.update((item) => [...item, action]);
-        } else {
-          const result$ = action.hidden(this.row());
+          hidden.set(action, false);
+          return;
+        }
 
-          if (isObservable(result$)) {
-            result$.pipe(untilDestroyed(this)).subscribe((shouldHide) => {
-              if (!shouldHide) {
-                this.visibleActions.update((item) => [...item, action]);
-              }
-            });
-          } else if (!result$) {
-            this.visibleActions.update((item) => [...item, action]);
-          }
+        const result$ = action.hidden(this.row());
+        if (isObservable(result$)) {
+          hidden.set(action, true);
+          subscriptions.push(result$.subscribe((shouldHide) => {
+            hidden.set(action, shouldHide);
+            updateVisibleActions();
+          }));
+        } else {
+          hidden.set(action, result$);
         }
       });
+
+      updateVisibleActions();
+      onCleanup(() => subscriptions.forEach((subscription) => subscription.unsubscribe()));
     });
   }
 }
