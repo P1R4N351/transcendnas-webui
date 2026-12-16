@@ -12,6 +12,7 @@ import {
 } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { NvmeOfSubsystem } from 'app/interfaces/nvme-of.interface';
+import { FormActionsComponent } from 'app/modules/forms/ix-forms/components/form-actions/form-actions.component';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { TestDirective } from 'app/modules/test-id/test.directive';
 
@@ -30,6 +31,7 @@ import { TestDirective } from 'app/modules/test-id/test.directive';
     TestDirective,
     TranslateModule,
     IxIconComponent,
+    FormActionsComponent,
   ],
 })
 export class SubsystemPartiallyCreatedDialogComponent {

@@ -154,6 +154,10 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
   }
 
   open(): void {
+    if (this.disabled() || this.readonly() || this.isOpen()) {
+      return;
+    }
+
     // Store the currently focused element for restoration later
     this.previouslyFocusedElement = this.document.activeElement as HTMLElement;
     this.isOpen.set(true);
@@ -189,18 +193,14 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.removeClickOutsideListener();
     this.removeKeydownListener();
 
-    // Restore focus to the previously focused element
-    if (this.previouslyFocusedElement) {
-      try {
-        if (this.document.contains(this.previouslyFocusedElement)
-          && this.previouslyFocusedElement.isConnected) {
-          this.previouslyFocusedElement.focus();
-        }
-      } catch (error) {
-        console.warn('Failed to restore focus:', error);
-      }
-    }
-    this.previouslyFocusedElement = undefined;
+    // The trigger is recreated after the edit slot closes, so restore focus after rendering.
+    afterNextRender(() => {
+      const target = this.previouslyFocusedElement?.isConnected
+        ? this.previouslyFocusedElement
+        : this.elementRef.nativeElement.querySelector<HTMLElement>('.edit-trigger');
+      target?.focus();
+      this.previouslyFocusedElement = undefined;
+    }, { injector: this.injector });
 
     setTimeout(() => {
       this.checkVisibleValue();

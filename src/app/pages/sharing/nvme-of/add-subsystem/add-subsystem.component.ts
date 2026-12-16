@@ -100,7 +100,7 @@ export class AddSubsystemComponent {
   protected isLoading = signal(false);
   requiredRoles = [Role.SharingNvmeTargetWrite];
 
-  protected form = this.formBuilder.group({
+  protected form = this.formBuilder.nonNullable.group({
     name: ['', Validators.required],
     subnqn: [''],
     namespaces: [[] as NamespaceChanges[]],

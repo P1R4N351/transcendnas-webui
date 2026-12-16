@@ -166,6 +166,11 @@ export class TrainCardComponent implements OnInit {
     this.trainService.pendingTrainWrite$.pipe(untilDestroyed(this)).subscribe((pending) => {
       if (pending) {
         this.stateGeneration++;
+        this.form.controls.profile.disable({ emitEvent: false });
+        this.form.controls.train.disable({ emitEvent: false });
+      } else if (!this.updatingProfile) {
+        this.form.controls.profile.enable({ emitEvent: false });
+        this.form.controls.train.enable({ emitEvent: false });
       }
       this.cdr.markForCheck();
     });
@@ -192,9 +197,11 @@ export class TrainCardComponent implements OnInit {
       filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
       untilDestroyed(this),
     ).subscribe((profile) => {
-      if (!this.confirmedProfile || this.updatingProfile || profile === this.confirmedProfile) {
+      if (!this.confirmedProfile || this.updatingProfile || this.trainService.pendingTrainWrite$.value
+          || profile === this.confirmedProfile) {
         return;
       }
+      this.trainService.invalidateCheck();
       this.stateGeneration++;
       this.updatingProfile = true;
       this.form.controls.profile.disable({ emitEvent: false });

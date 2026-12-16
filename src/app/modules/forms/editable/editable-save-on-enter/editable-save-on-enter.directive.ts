@@ -16,6 +16,10 @@ export class EditableSaveOnEnterDirective {
 
   @HostListener('keydown.enter', ['$event'])
   onEnter(event: KeyboardEvent): void {
+    if (event.isComposing) {
+      return;
+    }
+
     event.stopPropagation();
 
     this.editable.tryToClose();
