@@ -89,7 +89,15 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
 
   inputValue = '';
   value: string | string[];
-  isDisabled = false;
+  private readonly disabled = signal(false);
+
+  get isDisabled(): boolean {
+    return this.disabled() || this.readonly();
+  }
+
+  set isDisabled(value: boolean) {
+    this.disabled.set(value);
+  }
   readonly nodes = signal<ExplorerNodeData[]>([]);
   readonly lastSelectedNode = signal<TreeNode<ExplorerNodeData> | null>(null);
   readonly loadingError = signal<string | null>(null);
@@ -176,7 +184,7 @@ export class IxExplorerComponent implements OnInit, OnChanges, ControlValueAcces
   }
 
   setDisabledState?(isDisabled: boolean): void {
-    this.isDisabled = isDisabled || this.readonly();
+    this.isDisabled = isDisabled;
     this.cdr.markForCheck();
   }
 
