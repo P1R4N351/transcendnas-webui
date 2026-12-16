@@ -19,7 +19,6 @@ import { MatToolbarRow } from '@angular/material/toolbar';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { isObject } from 'lodash-es';
 import { Observable, of, switchMap } from 'rxjs';
 import { filter, tap } from 'rxjs/operators';
 import { GiB } from 'app/constants/bytes.constant';
@@ -42,7 +41,6 @@ import { TestDirective } from 'app/modules/test-id/test.directive';
 import { ApiService } from 'app/modules/websocket/api.service';
 import { getProductImageSrc } from 'app/pages/dashboard/widgets/system/common/widget-sys-info.utils';
 import { LicenseComponent } from 'app/pages/system/general-settings/support/license/license.component';
-import { SupporterReceiptComponent } from 'app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component';
 import { LicenseInfoInSupport } from 'app/pages/system/general-settings/support/license-info-in-support.interface';
 import { ProactiveComponent } from 'app/pages/system/general-settings/support/proactive/proactive.component';
 import {
@@ -50,6 +48,7 @@ import {
   SetProductionStatusDialogResult,
 } from 'app/pages/system/general-settings/support/set-production-status-dialog/set-production-status-dialog.component';
 import { supportCardElements } from 'app/pages/system/general-settings/support/support-card/support-card.elements';
+import { SupporterReceiptComponent } from 'app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component';
 import { SysInfoComponent } from 'app/pages/system/general-settings/support/sys-info/sys-info.component';
 import { SystemInfoInSupport } from 'app/pages/system/general-settings/support/system-info-in-support.interface';
 import { ErrorHandlerService } from 'app/services/error-handler.service';
@@ -194,10 +193,8 @@ export class SupportCardComponent implements OnInit {
     }
 
     request$.pipe(
-      switchMap((result) => {
-        const attachDebug = (isObject(result) && result.sendInitialDebug) || false;
-
-        return this.api.job('truenas.set_production', [newStatus, attachDebug]).pipe(
+      switchMap(() => {
+        return this.api.job('truenas.set_production', [newStatus, false]).pipe(
           this.loader.withLoader(),
           this.errorHandler.catchError(),
           tap({

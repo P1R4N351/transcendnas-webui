@@ -1,3 +1,11 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -101,14 +109,14 @@ describe('SupportCardComponent', () => {
       it('shows SetProductionStatusDialog and sets production status when toggle is set', async () => {
         const matDialog = spectator.inject(MatDialog);
         jest.spyOn(matDialog, 'open').mockReturnValue({
-          afterClosed: () => of({ sendInitialDebug: true }),
+          afterClosed: () => of({ sendInitialDebug: false }),
         } as MatDialogRef<SetProductionStatusDialogComponent, SetProductionStatusDialogResult>);
 
         await isProductionSystemToggle.setValue(false);
         await isProductionSystemToggle.setValue(true);
 
         expect(matDialog.open).toHaveBeenCalledWith(SetProductionStatusDialogComponent);
-        expect(spectator.inject(ApiService).job).toHaveBeenCalledWith('truenas.set_production', [true, true]);
+        expect(spectator.inject(ApiService).job).toHaveBeenCalledWith('truenas.set_production', [true, false]);
       });
 
       it('sets production status to false when toggle is unset', async () => {
