@@ -115,42 +115,21 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  /**
-   * Determines whether the given target element should be considered "inside"
-   * this editable component. This prevents the editable from being closed when:
-   *
-   * - The click occurs within the editable itself.
-   * - The click occurs within allowed overlay components like autocomplete, select dropdowns, menus, or datepickers.
-   * - Any modal/dialog container is currently open (assumes it overlaps the editable contextually).
-   *
-   * @param target - The DOM element that was clicked or interacted with.
-   * @returns True if the target is within the editable or a valid overlay area; otherwise, false.
-  */
+  /** Keep the editor open only for a click in this editor or its active overlay. */
   isElementWithin(target: HTMLElement): boolean {
-    const editableEl = this.elementRef.nativeElement;
+    return this.elementRef.nativeElement.contains(target) || this.isInAllowedOverlay(target);
+  }
 
-    if (editableEl.contains(target)) return true;
-
-    const allowedOverlaySelectors = [
+  private isInAllowedOverlay(target: HTMLElement): boolean {
+    const selectors = [
       '.mat-mdc-autocomplete-panel',
       '.mat-mdc-select-panel',
       '.mat-mdc-menu-panel',
       '.mat-datepicker-content',
+      '.mat-mdc-dialog-container',
     ];
-
-    try {
-      if (
-        allowedOverlaySelectors.some((sel) => document.querySelector(sel)?.contains(target))
-        || document.querySelector('.mat-mdc-dialog-container')
-      ) {
-        return true;
-      }
-    } catch (error) {
-      console.warn('Error checking overlay selectors:', error);
-      return false;
-    }
-
-    return false;
+    return selectors.some((selector) => Array.from(this.document.querySelectorAll(selector))
+      .some((overlay) => overlay.contains(target)));
   }
 
   open(): void {
@@ -264,6 +243,8 @@ export class EditableComponent implements AfterViewInit, OnDestroy {
 
   private handleKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
+      const target = event.target;
+      if (target instanceof HTMLElement && this.isInAllowedOverlay(target)) return;
       this.tryToClose();
     }
   }

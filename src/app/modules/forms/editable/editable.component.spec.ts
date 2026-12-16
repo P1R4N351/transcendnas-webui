@@ -210,6 +210,20 @@ describe('EditableComponent', () => {
 
       expect(spectator.component.isElementWithin(innerElement)).toBe(true);
     });
+
+    it('does not treat an unrelated click as inside when a dialog is open', () => {
+      const dialog = document.createElement('div');
+      dialog.className = 'mat-mdc-dialog-container';
+      const outside = document.createElement('button');
+      document.body.append(dialog, outside);
+      try {
+        expect(spectator.component.isElementWithin(outside)).toBe(false);
+        expect(spectator.component.isElementWithin(dialog)).toBe(true);
+      } finally {
+        dialog.remove();
+        outside.remove();
+      }
+    });
   });
 
   describe('click outside functionality', () => {
@@ -318,6 +332,20 @@ describe('EditableComponent', () => {
       tick();
 
       expect(await editable.isOpen()).toBe(false);
+    }));
+
+    it('lets an active overlay handle Escape before closing the editor', fakeAsync(async () => {
+      await editable.open();
+      const overlay = document.createElement('div');
+      overlay.className = 'mat-mdc-select-panel';
+      document.body.append(overlay);
+      try {
+        overlay.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        tick();
+        expect(await editable.isOpen()).toBe(true);
+      } finally {
+        overlay.remove();
+      }
     }));
 
     it('does not close when other keys are pressed', fakeAsync(async () => {
