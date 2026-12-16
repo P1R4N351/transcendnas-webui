@@ -41,12 +41,9 @@ export function getProductEnclosure(systemProduct: string): ProductEnclosure | n
 }
 
 export function getSystemVersion(version: string, codename?: Codename): string {
-  if (/^26\.2\.0(?:-|$)/.test(version)) {
-    return 'Golden Gate 26.2.0';
-  }
-
-  if (/^26\.1\.0(?:-|$)/.test(version)) {
-    return 'Golden Gate 26.1.0';
+  const goldenGate = /^26\.(1|2)\.(\d+)(?:-|$)/.exec(version);
+  if (goldenGate) {
+    return `Golden Gate 26.${goldenGate[1]}.${goldenGate[2]}`;
   }
 
   if (codename) {
