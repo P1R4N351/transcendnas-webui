@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import {
   ChangeDetectionStrategy, Component, computed, input,
 } from '@angular/core';
@@ -59,6 +64,8 @@ export class ServiceExtraActionsComponent {
   });
 
   readonly hasLogs = computed<boolean>(() => this.service().service === ServiceName.Cifs);
+  readonly hasConfiguration = computed<boolean>(() => [ServiceName.Iscsi, ServiceName.Nfs, ServiceName.Cifs]
+    .includes(this.service().service));
 
   constructor(
     private translate: TranslateService,

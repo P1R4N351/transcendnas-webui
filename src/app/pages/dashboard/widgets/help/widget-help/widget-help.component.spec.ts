@@ -101,11 +101,11 @@ describe('WidgetHelpComponent', () => {
 
       expect(secondIcon).toBe('group');
       expect(secondLine.innerHTML).toBe(helptextAbout.forums);
-      expect(secondHrefIconLine.textContent).toBe('Forums');
+      expect(secondHrefIconLine.textContent).toBe('Issues');
 
       expect(thirdIcon).toBe('mail');
       expect(thirdLine.innerHTML).toBe(helptextAbout.newsletter);
-      expect(thirdHrefIconLine.textContent).toBe('Newsletter');
+      expect(thirdHrefIconLine.textContent).toBe('Releases');
     });
 
     it('renders copyright', () => {
@@ -136,11 +136,11 @@ describe('WidgetHelpComponent', () => {
 
       expect(secondIcon).toBe('group');
       expect(secondLine.innerHTML).toBe(helptextAbout.forums);
-      expect(secondHrefIconLine.textContent).toBe('Forums');
+      expect(secondHrefIconLine.textContent).toBe('Issues');
 
       expect(thirdIcon).toBe('mail');
       expect(thirdLine.innerHTML).toBe(helptextAbout.newsletter);
-      expect(thirdHrefIconLine.textContent).toBe('Newsletter');
+      expect(thirdHrefIconLine.textContent).toBe('Releases');
     });
 
     it('checks open source row', () => {
