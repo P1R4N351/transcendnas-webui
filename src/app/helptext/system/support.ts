@@ -1,3 +1,11 @@
+/*
+ * AI-NOTICE:Schema-Version=0.1
+ * AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+ * AI-NOTICE:License=GPL-3.0-only
+ * AI-NOTICE:Project=genasis
+ * AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+ */
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSystemSupport = {
@@ -115,14 +123,11 @@ export const helptextSystemSupport = {
     message: T('Production status successfully updated'),
   },
 
-  docHub: T('<a href="https://www.truenas.com/docs/hub/" target="_blank">\
- TrueNAS Documentation Hub</a> - Read and contribute to the open-source documentation.'),
+  docHub: T('<a href="https://github.com/pi0n00r/genasis#readme" target="_blank" rel="noopener noreferrer">\
+ geNASis documentation</a> - Installation and operation.'),
 
-  forums: T('<a href="https://forums.truenas.com/" target="_blank">\
- TrueNAS Forums</a> - Find answers from other users in the forums.'),
-
-  licensing: T('<a href="https://www.ixsystems.com/support/truenas-arrays/" target="_blank">\
- TrueNAS Licensing</a> - Learn more about enterprise-grade support.'),
+  forums: T('<a href="https://github.com/pi0n00r/genasis/issues" target="_blank" rel="noopener noreferrer">\
+ geNASis issues</a> - Report a problem or ask a question.'),
 
   updateTxt: T('Update License'),
   enterTxt: T('Add License'),

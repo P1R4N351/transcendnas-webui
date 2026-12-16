@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export enum DockerStatus {
@@ -8,6 +12,8 @@ export enum DockerStatus {
   Stopped = 'STOPPED',
   Unconfigured = 'UNCONFIGURED',
   Failed = 'FAILED',
+  Migrating = 'MIGRATING',
+  MigrationFailed = 'MIGRATION_FAILED',
 }
 
 export const dockerStatusLabels = new Map<DockerStatus, string>([
@@ -18,4 +24,6 @@ export const dockerStatusLabels = new Map<DockerStatus, string>([
   [DockerStatus.Stopping, T('Stopping Apps Service')],
   [DockerStatus.Pending, T('Apps Service Pending')],
   [DockerStatus.Unconfigured, T('Apps Service Not Configured')],
+  [DockerStatus.Migrating, T('Moving Apps Data')],
+  [DockerStatus.MigrationFailed, T('Apps Data Move Failed')],
 ]);

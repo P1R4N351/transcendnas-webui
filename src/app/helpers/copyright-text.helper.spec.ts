@@ -1,4 +1,5 @@
 // AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
 // AI-NOTICE:License=GPL-3.0-only
 // AI-NOTICE:Project=genasis
 // AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
@@ -10,14 +11,14 @@ const buildYear = environment.buildYear;
 
 describe('getCopyrightHtml', () => {
   it('general: copyright text', () => {
-    expect(getCopyrightHtml()).toBe(`geNASis <br /> © ${buildYear}`);
+    expect(getCopyrightHtml()).toBe(`© ${buildYear} Transcend Spectrum Inc.`);
   });
 
   it('community edition: copyright text', () => {
-    expect(getCopyrightHtml(ProductType.CommunityEdition)).toBe(`geNASis <br /> © ${buildYear}`);
+    expect(getCopyrightHtml(ProductType.CommunityEdition)).toBe(`© ${buildYear} Transcend Spectrum Inc.`);
   });
 
   it('enterprise: copyright text', () => {
-    expect(getCopyrightHtml(ProductType.Enterprise)).toBe(`geNASis <br /> © ${buildYear}`);
+    expect(getCopyrightHtml(ProductType.Enterprise)).toBe(`© ${buildYear} Transcend Spectrum Inc.`);
   });
 });
