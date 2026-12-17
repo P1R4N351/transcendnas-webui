@@ -116,6 +116,8 @@ export interface DetailsDisk {
   enclosure?: EnclosureAndSlot;
   vendor: string;
   imported_zpool: string;
+  /** TranscendRAID pool whose partitions are on the disk (TranscendNAS middleware). */
+  transcendraid_pool?: string | null;
 }
 
 export type DiskWipeParams = [

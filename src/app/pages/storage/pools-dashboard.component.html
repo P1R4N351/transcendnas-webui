@@ -13,6 +13,10 @@
     {{ 'Disks' | translate }}
   </a>
 
+  <a mat-button ixTest="transcendraid" [routerLink]="['/storage', 'transcendraid']">
+    {{ 'TranscendRAID' | translate }}
+  </a>
+
   <a
     *ixRequiresRoles="requiredRoles"
     mat-button

@@ -1,0 +1,113 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=MPL-2.0
+// AI-NOTICE:Project=TranscendNAS
+// AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+
+.card {
+  margin-bottom: 16px;
+}
+
+.title {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+}
+
+.state {
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+
+  &.state-ok {
+    background: var(--green);
+    color: var(--white);
+  }
+
+  &.state-warning {
+    background: var(--orange);
+    color: var(--white);
+  }
+
+  &.state-error {
+    background: var(--red);
+    color: var(--white);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+.notice {
+  border-left: 4px solid var(--fg2);
+  margin: 0 0 8px;
+  padding: 4px 8px;
+
+  &.warning {
+    border-left-color: var(--orange);
+  }
+
+  &.error {
+    border-left-color: var(--red);
+  }
+}
+
+.warning-text {
+  color: var(--orange);
+}
+
+.explanation {
+  color: var(--fg2);
+  display: block;
+  font-size: 12px;
+}
+
+.summary {
+  display: grid;
+  gap: 4px 16px;
+  grid-template-columns: max-content auto;
+  margin: 0 0 16px;
+
+  dt {
+    color: var(--fg2);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+h4 {
+  margin: 16px 0 4px;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+
+  th,
+  td {
+    border-bottom: 1px solid var(--lines);
+    padding: 4px 8px;
+    text-align: left;
+  }
+
+  th {
+    color: var(--fg2);
+    font-weight: normal;
+  }
+
+  tr.retired td {
+    color: var(--fg2);
+  }
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}

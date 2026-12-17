@@ -1,0 +1,43 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=MPL-2.0
+AI-NOTICE:Project=TranscendNAS
+AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+-->
+<h1 matDialogTitle>{{ 'Set Redundancy' | translate }}</h1>
+
+<form class="ix-form-container" [formGroup]="form" (submit)="onSubmit()">
+  <ix-fieldset>
+    <p class="description">
+      {{ 'Pool {pool} is converted online. DDR needs at least {min} active drives; pool {pool} has {count}. Lowering redundancy frees capacity and leaves the pool able to lose only one drive.' | translate: { pool: pool.name, min: ddrMinDrives, count: activeDrives } }}
+    </p>
+
+    <ix-radio-group
+      formControlName="redundancy"
+      [label]="'Redundancy' | translate"
+      [options]="options$"
+      [required]="true"
+    ></ix-radio-group>
+  </ix-fieldset>
+
+  <ix-form-actions>
+    <button mat-button type="button" ixTest="cancel" [matDialogClose]="false">
+      {{ 'Cancel' | translate }}
+    </button>
+
+    <button
+      *ixRequiresRoles="requiredRoles"
+      mat-button
+      type="submit"
+      color="primary"
+      ixTest="save"
+      [disabled]="isUnchanged || isLoading()"
+    >
+      {{ 'Convert' | translate }}
+    </button>
+  </ix-form-actions>
+</form>
+
+@if (isLoading()) {
+  <ix-fake-progress-bar></ix-fake-progress-bar>
+}

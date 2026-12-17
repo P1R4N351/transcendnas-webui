@@ -227,3 +227,56 @@ describe('DiskListComponent', () => {
     );
   });
 });
+
+describe('DiskListComponent with disks of a TranscendRAID pool', () => {
+  let spectator: Spectator<DiskListComponent>;
+  let loader: HarnessLoader;
+
+  const disks = [
+    {
+      identifier: 'identifier1', name: 'sda', serial: 'serial1', size: 42949672960, devname: 'sda', pool: 'boot-pool',
+    },
+    {
+      identifier: 'identifier2', name: 'sdb', serial: 'serial2', size: 5368709120, devname: 'sdb', pool: null,
+    },
+  ] as Disk[];
+
+  const createComponent = createComponentFactory({
+    component: DiskListComponent,
+    imports: [
+      MockComponent(PageHeaderComponent),
+      SearchInput1Component,
+      IxTableColumnsSelectorComponent,
+      IxTableDetailsRowDirective,
+      IxTableDetailsRowComponent,
+    ],
+    providers: [
+      mockAuth(),
+      mockProvider(Router),
+      mockProvider(SlideIn),
+      mockProvider(MatDialog),
+      mockApi([
+        mockCall('disk.query', disks),
+        mockCall('disk.details', {
+          unused: [],
+          used: [{ name: 'sdb', devname: 'sdb', transcendraid_pool: 'tank' }] as DetailsDisk[],
+        }),
+        mockCall('smart.test.disk_choices', {}),
+      ]),
+    ],
+  });
+
+  beforeEach(() => {
+    spectator = createComponent();
+    loader = TestbedHarnessEnvironment.loader(spectator.fixture);
+  });
+
+  it('marks them in the Pool column and offers no wipe for them', async () => {
+    const table = await loader.getHarness(IxTableHarness);
+    const cells = await table.getCellTexts();
+    expect(cells[2]).toEqual(['', 'sdb', 'serial2', '5 GiB', 'tank (TranscendRAID)']);
+
+    await table.expandRow(1);
+    expect(await loader.getHarnessOrNull(MatButtonHarness.with({ text: 'Wipe' }))).toBeNull();
+  });
+});

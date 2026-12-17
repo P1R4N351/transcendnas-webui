@@ -1,0 +1,252 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=MPL-2.0
+AI-NOTICE:Project=TranscendNAS
+AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+-->
+@let currentPool = pool();
+<mat-card class="card">
+  <mat-card-header>
+    <h3 mat-card-title class="title">
+      <span class="name" [ixTest]="[currentPool.name, 'name']">{{ currentPool.name }}</span>
+      <span class="state" [class]="stateClass()" [ixTest]="[currentPool.name, 'state']">
+        {{ stateLabel() | translate }}
+      </span>
+    </h3>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="actions">
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        [ixTest]="[currentPool.name, 'add-disk']"
+        (click)="store.addDisk(currentPool)"
+      >
+        {{ 'Add Disk' | translate }}
+      </button>
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        [ixTest]="[currentPool.name, 'set-redundancy']"
+        (click)="store.setRedundancy(currentPool)"
+      >
+        {{ 'Set Redundancy' | translate }}
+      </button>
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        [ixTest]="[currentPool.name, 'reprotect']"
+        (click)="store.reprotect(currentPool)"
+      >
+        {{ 'Re-protect' | translate }}
+      </button>
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        [ixTest]="[currentPool.name, 'scrub']"
+        [disabled]="!currentPool.mounted"
+        (click)="store.scrub(currentPool)"
+      >
+        {{ 'Scrub' | translate }}
+      </button>
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        [ixTest]="[currentPool.name, 'monitor']"
+        (click)="store.monitor(currentPool)"
+      >
+        {{ 'Run Health Check' | translate }}
+      </button>
+      @if (!currentPool.mounted) {
+        <button
+          *ixRequiresRoles="requiredRoles"
+          mat-button
+          color="primary"
+          [ixTest]="[currentPool.name, 'assemble']"
+          (click)="store.assemble(currentPool)"
+        >
+          {{ 'Assemble and Mount' | translate }}
+        </button>
+      }
+    </div>
+
+    @if (currentPool.status_error) {
+      <p class="notice error" [ixTest]="[currentPool.name, 'status-error']">
+        {{ 'TranscendRAID could not report the status of this pool: {error}' | translate: { error: currentPool.status_error } }}
+      </p>
+    }
+    @if (currentPool.pending_remove) {
+      <p class="notice warning">
+        {{ 'A drive removal is in progress or was interrupted. Remove the same drive again to resume it.' | translate }}
+      </p>
+    }
+    @if (currentPool.pending_reclaim) {
+      <p class="notice warning">
+        {{ 'Released space is being recovered. Re-protect finishes the recovery.' | translate }}
+      </p>
+    }
+    @for (alert of alerts(); track alert.uuid) {
+      <p
+        class="notice"
+        [class.error]="isCriticalAlert(alert)"
+        [class.warning]="!isCriticalAlert(alert)"
+        [ixTest]="[currentPool.name, 'alert', alert.klass]"
+      >
+        {{ alert.formatted }}
+      </p>
+    }
+
+    <dl class="summary">
+      <dt>{{ 'Redundancy' | translate }}</dt>
+      <dd>
+        {{ (redundancyLabels.get(currentPool.redundancy) || currentPool.redundancy) | translate }}
+      </dd>
+
+      <dt>{{ 'Mountpoint' | translate }}</dt>
+      <dd>
+        {{ currentPool.mountpoint }}
+        @if (currentPool.mounted) {
+          ({{ 'mounted' | translate }})
+        } @else {
+          <span class="warning-text">({{ 'not mounted' | translate }})</span>
+        }
+      </dd>
+
+      <dt>{{ 'Protected Capacity' | translate }}</dt>
+      <dd>{{ currentPool.protected_usable | ixFileSize }}</dd>
+
+      <dt>{{ 'Unprotected Capacity' | translate }}</dt>
+      <dd>
+        {{ currentPool.unprotected | ixFileSize }}
+        @if (currentPool.unprotected) {
+          <span class="explanation">
+            {{ 'No partner drive is large enough to protect it yet, so it stays out of the filesystem.' | translate }}
+          </span>
+        }
+      </dd>
+
+      <dt>{{ 'Used' | translate }}</dt>
+      <dd>{{ currentPool.used | ixFileSize }}</dd>
+
+      <dt>{{ 'Free (estimate)' | translate }}</dt>
+      <dd>{{ currentPool.free_estimate | ixFileSize }}</dd>
+
+      <dt>{{ 'Raw Capacity' | translate }}</dt>
+      <dd>{{ currentPool.raw | ixFileSize }}</dd>
+
+      <dt>{{ 'Drives' | translate }}</dt>
+      <dd>{{ activeDriveCount() }}</dd>
+
+      <dt>{{ 'Zones' | translate }}</dt>
+      <dd>
+        {{ '{count} ({degraded} degraded, {missing} missing)' | translate: { count: currentPool.zones.length, degraded: currentPool.degraded_zones, missing: currentPool.missing_zones } }}
+      </dd>
+    </dl>
+
+    <h4>{{ 'Drives' | translate }}</h4>
+    <table class="table" [attr.aria-label]="'Drives' | translate">
+      <thead>
+        <tr>
+          <th>{{ 'Drive' | translate }}</th>
+          <th>{{ 'Disk' | translate }}</th>
+          <th>{{ 'Size' | translate }}</th>
+          <th>{{ 'Status' | translate }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (drive of currentPool.drives; track drive.drive_id) {
+          <tr [class.retired]="isRetired(drive)" [ixTest]="[currentPool.name, 'drive', drive.drive_id]">
+            <td>{{ drive.drive_id }}</td>
+            <td>
+              @if (drive.disk) {
+                {{ drive.disk }}
+              } @else {
+                <span class="warning-text">{{ 'detached' | translate }}</span>
+              }
+            </td>
+            <td>{{ drive.size | ixFileSize }}</td>
+            <td>{{ drive.status }}</td>
+            <td class="row-actions">
+              @if (!isRetired(drive)) {
+                <button
+                  *ixRequiresRoles="requiredRoles"
+                  mat-button
+                  [ixTest]="[currentPool.name, 'drive', drive.drive_id, 'replace']"
+                  (click)="store.replaceDrive(currentPool, drive)"
+                >
+                  {{ 'Replace' | translate }}
+                </button>
+              }
+              @if (canRemove(drive)) {
+                <button
+                  *ixRequiresRoles="requiredRoles"
+                  mat-button
+                  [ixTest]="[currentPool.name, 'drive', drive.drive_id, 'remove']"
+                  (click)="store.removeDrive(currentPool, drive)"
+                >
+                  {{ 'Remove' | translate }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <h4>{{ 'Zones' | translate }}</h4>
+    <table class="table" [attr.aria-label]="'Zones' | translate">
+      <thead>
+        <tr>
+          <th>{{ 'Zone' | translate }}</th>
+          <th>{{ 'Layout' | translate }}</th>
+          <th>{{ 'Device' | translate }}</th>
+          <th>{{ 'Health' | translate }}</th>
+          <th>{{ 'Sync' | translate }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (zone of currentPool.zones; track zone.zone) {
+          <tr [ixTest]="[currentPool.name, 'zone', zone.zone]">
+            <td>{{ zone.zone }}</td>
+            <td>{{ zone.raid_level }} × {{ zone.raid_devices }}</td>
+            <td>{{ zone.device || '-' }}</td>
+            <td>
+              @if (zone.degraded) {
+                <span class="warning-text">{{ 'Degraded' | translate }}</span>
+              } @else {
+                {{ 'Healthy' | translate }}
+              }
+            </td>
+            <td>{{ zone.sync_action || '-' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (survivability().length) {
+      <h4>{{ 'If a Drive Fails' | translate }}</h4>
+      <table class="table" [attr.aria-label]="'If a Drive Fails' | translate">
+        <thead>
+          <tr>
+            <th>{{ 'Lost' | translate }}</th>
+            <th>{{ 'Pool Survives' | translate }}</th>
+            <th>{{ 'Automatic Re-protection' | translate }}</th>
+            <th>{{ 'Protected Capacity Afterwards' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of survivability(); track entry.if_lost.join(',')) {
+            <tr>
+              <td>{{ driveLabels(entry.if_lost) }}</td>
+              <td>{{ (entry.survives_degraded ? 'Yes' : 'No') | translate }}</td>
+              <td>{{ (entry.can_auto_reprotect ? 'Possible' : 'Not possible') | translate }}</td>
+              <td>{{ entry.post_reprotect_usable_bytes | ixFileSize }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </mat-card-content>
+</mat-card>

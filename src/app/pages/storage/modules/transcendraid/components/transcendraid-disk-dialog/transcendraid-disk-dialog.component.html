@@ -1,0 +1,63 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=MPL-2.0
+AI-NOTICE:Project=TranscendNAS
+AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+-->
+<h1 matDialogTitle>
+  @if (data.drive) {
+    {{ 'Replace Drive' | translate }}
+  } @else {
+    {{ 'Add Disk' | translate }}
+  }
+</h1>
+
+<form class="ix-form-container" [formGroup]="form" (submit)="onSubmit()">
+  <ix-fieldset>
+    <p class="description">
+      @if (data.drive) {
+        {{ 'Drive {drive} ({size}) of pool {pool} is replaced by the disk selected below, which is rebuilt from the other drives. The pool stays online.' | translate: { drive: driveLabel, size: driveSize, pool: data.pool.name } }}
+      } @else {
+        {{ 'The disk joins pool {pool} while the pool stays online. A disk of any size widens the existing zones and can make unprotected capacity usable.' | translate: { pool: data.pool.name } }}
+      }
+    </p>
+
+    <ix-unused-disk-select
+      formControlName="disk"
+      valueField="name"
+      [label]="(data.drive ? 'New Disk' : 'Disk') | translate"
+      [required]="true"
+    ></ix-unused-disk-select>
+
+    <ix-checkbox
+      formControlName="force_wipe"
+      [label]="'Erase existing partition tables and signatures' | translate"
+      [tooltip]="'TranscendRAID refuses a disk that carries partitions or filesystem signatures unless this is set. Everything on the disk is lost.' | translate"
+    ></ix-checkbox>
+  </ix-fieldset>
+
+  <ix-form-actions>
+    <button mat-button type="button" ixTest="cancel" [matDialogClose]="false">
+      {{ 'Cancel' | translate }}
+    </button>
+
+    <button
+      *ixRequiresRoles="requiredRoles"
+      mat-button
+      type="submit"
+      color="primary"
+      ixTest="save"
+      [disabled]="form.invalid || isLoading()"
+    >
+      @if (data.drive) {
+        {{ 'Replace' | translate }}
+      } @else {
+        {{ 'Add' | translate }}
+      }
+    </button>
+  </ix-form-actions>
+</form>
+
+@if (isLoading()) {
+  <ix-fake-progress-bar></ix-fake-progress-bar>
+}

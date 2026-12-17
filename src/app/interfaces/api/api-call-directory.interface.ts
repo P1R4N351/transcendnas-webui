@@ -247,6 +247,9 @@ import {
   SystemUpdateTrains,
 } from 'app/interfaces/system-update.interface';
 import {
+  TranscendRaidPlan, TranscendRaidPlanParams, TranscendRaidPool,
+} from 'app/interfaces/transcendraid.interface';
+import {
   TrueCommandConfig, TrueCommandUpdateResponse,
   UpdateTrueCommand,
 } from 'app/interfaces/true-command-config.interface';
@@ -844,6 +847,10 @@ export interface ApiCallDirectory {
   // Systemdataset
   'systemdataset.config': { params: void; response: SystemDatasetConfig };
   'systemdataset.pool_choices': { params: void; response: Choices };
+
+  // TranscendRAID
+  'transcendraid.pool.plan': { params: [TranscendRaidPlanParams]; response: TranscendRaidPlan };
+  'transcendraid.pool.query': { params: QueryParams<TranscendRaidPool>; response: TranscendRaidPool[] };
 
   // Truecommand
   'truecommand.config': { params: void; response: TrueCommandConfig };

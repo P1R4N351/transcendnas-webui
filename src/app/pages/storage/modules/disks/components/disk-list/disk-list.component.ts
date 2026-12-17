@@ -197,6 +197,7 @@ export class DiskListComponent implements OnInit {
 
   private disks: DiskUi[] = [];
   private unusedDisks: DetailsDisk[] = [];
+  private transcendRaidDisks: DetailsDisk[] = [];
   private smartDiskChoices: Choices = {};
 
   protected get emptyConfig(): EmptyConfig {
@@ -235,10 +236,13 @@ export class DiskListComponent implements OnInit {
   ngOnInit(): void {
     const request$ = forkJoin([
       this.api.call('disk.details').pipe(
-        map((diskDetails) => [
-          ...diskDetails.unused,
-          ...diskDetails.used.filter((disk) => disk.exported_zpool),
-        ]),
+        map((diskDetails) => {
+          this.transcendRaidDisks = diskDetails.used.filter((disk) => disk.transcendraid_pool);
+          return [
+            ...diskDetails.unused,
+            ...diskDetails.used.filter((disk) => disk.exported_zpool),
+          ];
+        }),
       ),
       this.api.call('smart.test.disk_choices'),
       this.api.call('disk.query', [[], { extra: { pools: true, passwords: true } }]),
@@ -324,6 +328,10 @@ export class DiskListComponent implements OnInit {
     const unusedDisk = this.unusedDisks.find((disk) => disk.devname === diskToCheck.devname);
     if (unusedDisk?.exported_zpool) {
       return `${unusedDisk.exported_zpool} (${this.translate.instant('Exported')})`;
+    }
+    const transcendRaidPool = this.transcendRaidDisks.find((disk) => disk.devname === diskToCheck.devname)?.transcendraid_pool;
+    if (transcendRaidPool) {
+      return `${transcendRaidPool} (${this.translate.instant('TranscendRAID')})`;
     }
     return diskToCheck.pool || this.translate.instant('N/A');
   }

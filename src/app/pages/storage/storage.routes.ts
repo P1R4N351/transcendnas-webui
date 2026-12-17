@@ -38,6 +38,11 @@ export const storageRoutes: Routes = [
         loadChildren: () => import('./modules/disks/disks.routes').then((module) => module.diskRoutes),
         data: { title: T('Disks'), breadcrumb: T('Disks') },
       },
+      {
+        path: 'transcendraid',
+        loadChildren: () => import('./modules/transcendraid/transcendraid.routes').then((module) => module.transcendRaidRoutes),
+        data: { title: T('TranscendRAID'), breadcrumb: T('TranscendRAID') },
+      },
     ],
   },
 ];

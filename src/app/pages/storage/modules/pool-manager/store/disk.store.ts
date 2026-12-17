@@ -27,7 +27,9 @@ export class DiskStore extends ComponentStore<DiskState> {
     this.unusedDisks$,
     this.usedDisks$,
     (unusedDisks, usedDisks) => {
-      const disksWithExportedPools = usedDisks.filter((disk) => !disk.imported_zpool);
+      // A disk is in use without an imported zpool when it belongs to an exported zpool
+      // or to a TranscendRAID pool; only the former may be reused for a new pool.
+      const disksWithExportedPools = usedDisks.filter((disk) => !disk.imported_zpool && !disk.transcendraid_pool);
       return sortBy([...unusedDisks, ...disksWithExportedPools], 'devname');
     },
   );

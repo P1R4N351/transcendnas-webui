@@ -1,0 +1,45 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:License=MPL-2.0
+AI-NOTICE:Project=TranscendNAS
+AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+-->
+<ix-page-header [loading]="store.isLoading()">
+  <button mat-button ixTest="refresh" (click)="store.load()">
+    {{ 'Refresh' | translate }}
+  </button>
+
+  <a mat-button ixTest="disks" [routerLink]="['/storage', 'disks']">
+    {{ 'Disks' | translate }}
+  </a>
+
+  <button
+    *ixRequiresRoles="requiredRoles"
+    mat-button
+    color="primary"
+    ixTest="create-pool"
+    [ixUiSearch]="searchableElements.elements.createPool"
+    (click)="onCreatePool()"
+  >
+    {{ 'Create Pool' | translate }}
+  </button>
+</ix-page-header>
+
+<div [ixUiSearch]="searchableElements.elements.transcendRaid">
+  <p class="intro">
+    {{ 'TranscendRAID pools combine drives of any sizes. Each drive is cut into zones, every zone is a RAID array across the drives that reach it, and one Btrfs filesystem spans the zones. Pools mount under /mnt beside ZFS pools and can be shared over NFS and SMB.' | translate }}
+  </p>
+
+  @if (store.hasLoadError() && !store.pools().length) {
+    <ix-empty [conf]="errorConfig"></ix-empty>
+  } @else if (!store.isLoading() && !store.pools().length) {
+    <ix-empty [conf]="emptyConfig" [requiredRoles]="requiredRoles"></ix-empty>
+  }
+
+  @for (pool of store.pools(); track pool.name) {
+    <ix-transcendraid-pool-card
+      [pool]="pool"
+      [alerts]="alertsByPool()[pool.name] || noAlerts"
+    ></ix-transcendraid-pool-card>
+  }
+</div>

@@ -1,0 +1,73 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=MPL-2.0
+// AI-NOTICE:Project=TranscendNAS
+// AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
+
+.hint {
+  color: var(--fg2);
+  margin: 0 0 12px;
+}
+
+.error {
+  color: var(--red);
+  margin: 0 0 12px;
+}
+
+.disk-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.disk {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+
+  &.unavailable {
+    opacity: 0.75;
+  }
+}
+
+.marker {
+  color: var(--fg2);
+  font-size: 12px;
+
+  &.warning {
+    color: var(--orange);
+  }
+}
+
+.capacity {
+  display: grid;
+  gap: 4px 16px;
+  grid-template-columns: max-content auto;
+  margin: 0 0 12px;
+
+  dt {
+    color: var(--fg2);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.zones {
+  border-collapse: collapse;
+  width: 100%;
+
+  th,
+  td {
+    border-bottom: 1px solid var(--lines);
+    padding: 4px 8px;
+    text-align: left;
+  }
+
+  th {
+    color: var(--fg2);
+    font-weight: normal;
+  }
+}

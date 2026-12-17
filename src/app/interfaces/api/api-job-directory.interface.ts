@@ -47,6 +47,15 @@ import { ShutdownParams } from 'app/interfaces/shutdown.interface';
 import { SystemDatasetConfig, SystemDatasetUpdate } from 'app/interfaces/system-dataset-config.interface';
 import { SystemSecurityConfig } from 'app/interfaces/system-security-config.interface';
 import { UpdateParams } from 'app/interfaces/system-update.interface';
+import {
+  TranscendRaidAddDisk,
+  TranscendRaidPool,
+  TranscendRaidPoolCreate,
+  TranscendRaidRemoveDisk,
+  TranscendRaidReplaceDisk,
+  TranscendRaidReport,
+  TranscendRaidSetRedundancy,
+} from 'app/interfaces/transcendraid.interface';
 import { Tunable, TunableCreate, TunableUpdate } from 'app/interfaces/tunable.interface';
 import { VmStopParams } from 'app/interfaces/virtual-machine.interface';
 import {
@@ -183,6 +192,23 @@ export interface ApiJobDirectory {
 
   // SystemDataset
   'systemdataset.update': { params: [SystemDatasetUpdate]; response: SystemDatasetConfig };
+
+  // TranscendRAID
+  'transcendraid.pool.add_disk': { params: [name: string, params: TranscendRaidAddDisk]; response: TranscendRaidPool };
+  'transcendraid.pool.assemble': { params: [name: string]; response: TranscendRaidPool };
+  'transcendraid.pool.create': { params: [TranscendRaidPoolCreate]; response: TranscendRaidPool };
+  'transcendraid.pool.monitor': { params: [name: string]; response: TranscendRaidReport };
+  'transcendraid.pool.remove_disk': { params: [name: string, params: TranscendRaidRemoveDisk]; response: TranscendRaidPool };
+  'transcendraid.pool.replace_disk': {
+    params: [name: string, params: TranscendRaidReplaceDisk];
+    response: TranscendRaidPool;
+  };
+  'transcendraid.pool.reprotect': { params: [name: string]; response: TranscendRaidReport };
+  'transcendraid.pool.scrub': { params: [name: string]; response: TranscendRaidReport };
+  'transcendraid.pool.set_redundancy': {
+    params: [name: string, params: TranscendRaidSetRedundancy];
+    response: TranscendRaidPool;
+  };
 
   // TrueNAS
   'truenas.set_production': {
