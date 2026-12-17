@@ -95,7 +95,10 @@ export class TranscendRaidPoolCardComponent {
     }).join(', ');
   }
 
-  protected isCriticalAlert(alert: Alert): boolean {
-    return [AlertLevel.Critical, AlertLevel.Alert, AlertLevel.Emergency, AlertLevel.Error].includes(alert.level);
+  protected alertTone(alert: Alert): 'error' | 'warning' | 'info' {
+    if ([AlertLevel.Critical, AlertLevel.Alert, AlertLevel.Emergency, AlertLevel.Error].includes(alert.level)) {
+      return 'error';
+    }
+    return alert.level === AlertLevel.Warning ? 'warning' : 'info';
   }
 }

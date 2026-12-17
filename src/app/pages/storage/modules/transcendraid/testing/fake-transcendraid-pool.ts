@@ -35,7 +35,7 @@ export function fakeTranscendRaidPool(overrides: Partial<TranscendRaidPool> = {}
         drive_id: 'd1', path: '/dev/sdc#detached-d1', disk: null, size: 4 * GiB, status: 'missing',
       },
       {
-        drive_id: 'd2', path: '/dev/sdd', disk: 'sdd', size: 8 * GiB, status: 'replaced',
+        drive_id: 'd2', path: '/dev/sdd#replaced-d2', disk: null, size: 8 * GiB, status: 'replaced',
       },
     ],
     zones: [

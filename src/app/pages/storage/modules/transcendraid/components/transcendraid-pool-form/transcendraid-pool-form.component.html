@@ -43,12 +43,13 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
         <div class="disk" [class.unavailable]="!!disk.transcendRaidPool">
           <mat-checkbox
             color="primary"
+            [aria-label]="disk.name + ', ' + diskSummary(disk)"
             [checked]="isSelected(disk.name)"
             [disabled]="!!disk.transcendRaidPool || isLoading()"
             [ixTest]="['disk', disk.name]"
             (change)="toggleDisk(disk.name, $event.checked)"
           >
-            <strong>{{ disk.name }}</strong> {{ diskSummary(disk) }}
+            <strong class="disk-name">{{ disk.name }}</strong> {{ diskSummary(disk) }}
           </mat-checkbox>
 
           @if (disk.transcendRaidPool) {

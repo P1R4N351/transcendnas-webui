@@ -89,8 +89,8 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
     @for (alert of alerts(); track alert.uuid) {
       <p
         class="notice"
-        [class.error]="isCriticalAlert(alert)"
-        [class.warning]="!isCriticalAlert(alert)"
+        [class.error]="alertTone(alert) === 'error'"
+        [class.warning]="alertTone(alert) === 'warning'"
         [ixTest]="[currentPool.name, 'alert', alert.klass]"
       >
         {{ alert.formatted }}
@@ -162,6 +162,8 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
             <td>
               @if (drive.disk) {
                 {{ drive.disk }}
+              } @else if (isRetired(drive)) {
+                <span class="muted">{{ 'released' | translate }}</span>
               } @else {
                 <span class="warning-text">{{ 'detached' | translate }}</span>
               }

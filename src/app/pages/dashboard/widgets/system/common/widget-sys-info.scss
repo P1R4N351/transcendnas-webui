@@ -221,20 +221,22 @@
 .product-logo-container {
   align-items: center;
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
   min-height: 87px;
-  padding: 16px 32px;
+  padding: 16px 12px;
 
   .genasis-brand {
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.4;
   }
 
   .genasis-planet-logo {
-    height: 48px;
+    height: 28px;
     object-fit: contain;
-    width: 48px;
+    width: 28px;
   }
 }
 

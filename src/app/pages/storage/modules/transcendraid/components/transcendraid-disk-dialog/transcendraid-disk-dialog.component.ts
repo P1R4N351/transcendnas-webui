@@ -71,7 +71,8 @@ export class TranscendRaidDiskDialogComponent {
   });
 
   protected readonly driveLabel = this.data.drive ? transcendRaidDriveLabel(this.data.drive) : '';
-  protected readonly driveSize = this.data.drive ? buildNormalizedFileSize(this.data.drive.size) : '';
+  /** `d1 (sdc, 768 MiB)`, or `d1 (768 MiB)` for a detached drive. */
+  protected readonly driveDescription = this.data.drive ? this.describe(this.data.drive) : '';
 
   constructor(
     private fb: FormBuilder,
@@ -83,6 +84,11 @@ export class TranscendRaidDiskDialogComponent {
     private formErrorHandler: FormErrorHandlerService,
     @Inject(MAT_DIALOG_DATA) protected data: TranscendRaidDiskDialogData,
   ) {}
+
+  private describe(drive: TranscendRaidDrive): string {
+    const size = buildNormalizedFileSize(drive.size);
+    return drive.disk ? `${drive.drive_id} (${drive.disk}, ${size})` : `${drive.drive_id} (${size})`;
+  }
 
   protected onSubmit(): void {
     const { disk, force_wipe: forceWipe } = this.form.getRawValue();

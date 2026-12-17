@@ -16,7 +16,7 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
   <ix-fieldset>
     <p class="description">
       @if (data.drive) {
-        {{ 'Drive {drive} ({size}) of pool {pool} is replaced by the disk selected below, which is rebuilt from the other drives. The pool stays online.' | translate: { drive: driveLabel, size: driveSize, pool: data.pool.name } }}
+        {{ 'Drive {drive} of pool {pool} is replaced by the disk selected below, which is rebuilt from the other drives. The pool stays online.' | translate: { drive: driveDescription, pool: data.pool.name } }}
       } @else {
         {{ 'The disk joins pool {pool} while the pool stays online. A disk of any size widens the existing zones and can make unprotected capacity usable.' | translate: { pool: data.pool.name } }}
       }

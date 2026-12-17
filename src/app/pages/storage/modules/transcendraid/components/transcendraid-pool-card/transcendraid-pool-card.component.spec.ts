@@ -82,6 +82,7 @@ describe('TranscendRaidPoolCardComponent', () => {
     expect(rowOf('d1')).toHaveText('detached');
     expect(Array.from(rowOf('d1').querySelectorAll('button')).map((button) => button.textContent?.trim()))
       .toEqual(['Replace']);
+    expect(rowOf('d2')).toHaveText('released');
     expect(rowOf('d2').querySelectorAll('button')).toHaveLength(0);
   });
 
