@@ -42,7 +42,7 @@ describe('DefaultGatewayDialogComponent', () => {
 
   it('checks the header', () => {
     expect(spectator.query('h1')).toHaveText('Register Default Gateway');
-    expect(spectator.query('p')).toHaveText('Editing interface will result in default gateway being removed, which may result in TrueNAS being inaccessible. You can provide new default gateway now:');
+    expect(spectator.query('p')).toHaveText('Editing interface will result in default gateway being removed, which may result in TranscendNAS being inaccessible. You can provide new default gateway now:');
     expect(byText('Current Default Gateway: 1.1.1.1')).toBeTruthy();
   });
 

@@ -48,7 +48,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('geNASis Help');
+      expect(spectator.query('.header')).toHaveText('TranscendNAS Help');
     });
 
     it('checks help lines', async () => {
@@ -83,7 +83,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('geNASis Help');
+      expect(spectator.query('.header')).toHaveText('TranscendNAS Help');
     });
 
     it('checks help lines', async () => {
@@ -118,7 +118,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('renders widget title', () => {
-      expect(spectator.query('.header')).toHaveText('geNASis Help');
+      expect(spectator.query('.header')).toHaveText('TranscendNAS Help');
     });
 
     it('checks help lines', async () => {
@@ -143,7 +143,7 @@ describe('WidgetHelpComponent', () => {
     });
 
     it('checks open source row', () => {
-      expect(spectator.query('.open-source')).toHaveText('TrueNAS is Free');
+      expect(spectator.query('.open-source')).toHaveText('TranscendNAS is an independent open-source project');
     });
 
     it('renders copyright', () => {

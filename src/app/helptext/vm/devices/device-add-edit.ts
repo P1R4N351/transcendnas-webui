@@ -42,7 +42,7 @@ export const helptextDevice = {
   rootpwd_tooltip: T('Enter a password for the <i>rancher</i> user. This\
  is used to log in to the VM from the serial shell.'),
 
-  port_tooltip: T('Can be set to <i>0</i>, left empty for TrueNAS to\
+  port_tooltip: T('Can be set to <i>0</i>, left empty for TranscendNAS to\
  assign a port when the VM is started, or set to a\
  fixed, preferred port number.'),
 

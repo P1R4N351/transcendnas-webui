@@ -99,7 +99,7 @@ export const helptextSharingSmb = {
  Windows Server version 1903. Additional client-side configuration is \
  required to provide guest access to these clients.<br><br> \
  <i>MacOS clients:</i> Attempting to connect as a user that does not \
- exist in TrueNAS <i>does not</i> automatically connect as the guest \
+ exist in TranscendNAS <i>does not</i> automatically connect as the guest \
  account. The <b>Connect As:</b> <i>Guest</i> option must be \
  specifically chosen in MacOS to log in as the guest account. See the \
  <a href="https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/" target="_blank">Apple documentation</a> \
@@ -223,7 +223,7 @@ export const helptextSharingSmb = {
  <a href="https://docs.microsoft.com/en-us/windows/win32/secauthz/security-identifiers" target="_blank">Windows\
  Security Identifier</a>. Either a <i>SID</i> or a <i>Domain</i> and <i>Name</i> is required for this ACL.',
   ),
-  ae_who_name_domain_tooltip: T('The domain for local users is the NetBIOS name of the TrueNAS server.'),
+  ae_who_name_domain_tooltip: T('The domain for local users is the NetBIOS name of the TranscendNAS server.'),
   ae_who_name_name_tooltip: T(
     'Who this ACL entry applies to, shown as a user name. Requires adding the user <i>Domain</i>.',
   ),

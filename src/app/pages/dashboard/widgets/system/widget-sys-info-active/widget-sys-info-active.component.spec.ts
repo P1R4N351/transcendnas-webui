@@ -113,8 +113,8 @@ describe('WidgetSysInfoActiveComponent', () => {
 
   it('checks title', () => {
     expect(spectator.query('.header h3')).toHaveText('System Information');
-    expect(spectator.query('.genasis-brand')).toHaveText('geNASis');
-    expect(spectator.query('.genasis-planet-logo')).toHaveAttribute('src', 'assets/images/genasis-planet-genesis.png');
+    expect(spectator.query('.genasis-brand')).toHaveText('TranscendNAS');
+    expect(spectator.query('.genasis-planet-logo')).toHaveAttribute('src', 'assets/images/transcendnas-mark.svg');
   });
 
   it('checks system info rows', async () => {

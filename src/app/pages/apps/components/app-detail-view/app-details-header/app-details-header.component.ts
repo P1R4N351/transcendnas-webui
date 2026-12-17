@@ -76,7 +76,7 @@ export class AppDetailsHeaderComponent {
           ? of(true)
           : this.dialogService.confirm({
             title: this.translate.instant('Warning'),
-            message: this.translate.instant(`Using 3rd party applications with TrueNAS extends its
+            message: this.translate.instant(`Using 3rd party applications with TranscendNAS extends its
               functionality beyond standard NAS use, which can introduce risks like data loss or system disruption. <br /><br />
               iXsystems does not guarantee application safety or reliability, and such applications may not
               be covered by support contracts. Issues with core NAS functionality may be closed without

@@ -122,11 +122,11 @@ export const helptextSystemSupport = {
     message: T('Production status successfully updated'),
   },
 
-  docHub: T('<a href="https://github.com/pi0n00r/genasis#readme" target="_blank" rel="noopener noreferrer">\
- geNASis documentation</a> - Installation and operation.'),
+  docHub: T('<a href="https://github.com/P1R4N351/TranscendNAS#readme" target="_blank" rel="noopener noreferrer">\
+ TranscendNAS documentation</a> - Installation and operation.'),
 
-  forums: T('<a href="https://github.com/pi0n00r/genasis/issues" target="_blank" rel="noopener noreferrer">\
- geNASis issues</a> - Report a problem or ask a question.'),
+  forums: T('<a href="https://github.com/P1R4N351/TranscendNAS/blob/transcendnas/TRACKER.md" target="_blank" rel="noopener noreferrer">\
+ TranscendNAS tracker</a> - Known problems and open work.'),
 
   updateTxt: T('Update License'),
   enterTxt: T('Add License'),

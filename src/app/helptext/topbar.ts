@@ -31,7 +31,7 @@ export const helptextTopbar = {
   },
 
   signupDialog: {
-    content: T('This allows your TrueNAS system to be monitored and administrated by\
+    content: T('This allows your TranscendNAS system to be monitored and administrated by\
  TrueCommand. Click <b>SIGNUP</b> to create a new TrueCommand Cloud instance or <b>CONNECT</b> to join an existing instance.'),
   },
 

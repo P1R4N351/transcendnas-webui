@@ -206,7 +206,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from geNASis Community Edition.',
+            text: 'This is a test message from TranscendNAS.',
           },
           {
             fromemail: 'from@ixsystems.com',
@@ -315,7 +315,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from geNASis Community Edition.',
+            text: 'This is a test message from TranscendNAS.',
           },
           {
             fromemail: 'from@ixsystems.com',
@@ -398,7 +398,7 @@ describe('EmailFormComponent', () => {
         [
           {
             subject: 'Test Message',
-            text: 'This is a test message from geNASis Community Edition.',
+            text: 'This is a test message from TranscendNAS.',
           },
           {
             fromemail: 'from@ixsystems.com',

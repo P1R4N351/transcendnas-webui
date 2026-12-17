@@ -15,7 +15,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { RequiresRolesDirective } from 'app/directives/requires-roles/requires-roles.directive';
-import { genasisEditionName } from 'app/constants/genasis-edition';
 import { MailSecurity } from 'app/enums/mail-security.enum';
 import { Role } from 'app/enums/role.enum';
 import { helptextSystemEmail } from 'app/helptext/system/email';
@@ -244,7 +243,7 @@ export class EmailFormComponent implements OnInit {
   private sendTestEmail(): void {
     const email = {
       subject: 'Test Message',
-      text: 'This is a test message from geNASis ' + genasisEditionName + ' Edition.',
+      text: 'This is a test message from TranscendNAS.',
     };
     const config = this.prepareConfigUpdate();
 

@@ -16,7 +16,7 @@ import { ApiService } from 'app/modules/websocket/api.service';
   providedIn: 'root',
 })
 export class SmbValidationService {
-  private noSmbUsersError = this.translate.instant('TrueNAS server must be joined to Active Directory or have at least one local SMB user before creating an SMB share');
+  private noSmbUsersError = this.translate.instant('TranscendNAS server must be joined to Active Directory or have at least one local SMB user before creating an SMB share');
   private nameExistsError = this.translate.instant('Share with this name already exists');
   private wasNoSmbUsersWarningShown = false;
 

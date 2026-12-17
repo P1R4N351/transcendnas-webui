@@ -18,7 +18,7 @@ export const helptextVolumes = {
 core files, encryption keys for pools, and Samba 4 metadata such as the user/group cache and share level \
 permissions. Exporting this pool will transfer the system dataset to another available pool. If the only \
 available pool is encrypted, that pool will no longer be able to be locked. When no other pools exist, \
-the system dataset transfers back to the TrueNAS operating system device.'),
+the system dataset transfers back to the TranscendNAS operating system device.'),
     warning: T('WARNING: Exporting/disconnecting pool <i>{pool}</i>.\
  Data on the pool will not be available after export.\
  Data on the pool disks can be destroyed by setting the <b>Destroy data</b> option.\
@@ -31,8 +31,8 @@ the system dataset transfers back to the TrueNAS operating system device.'),
       unable to re-mount data from the exported pool.'),
     },
     cascade: {
-      label: T('Delete saved configurations from TrueNAS?'),
-      tooltip: T('Delete all TrueNAS configurations that depend on the exported pool. Impacted configurations\
+      label: T('Delete saved configurations from TranscendNAS?'),
+      tooltip: T('Delete all TranscendNAS configurations that depend on the exported pool. Impacted configurations\
        may include services (listed above if applicable), applications, shares, and scheduled data protection tasks.'),
     },
     enterName: T('Enter <strong>{pool}</strong> below to confirm'),
@@ -56,7 +56,7 @@ the system dataset transfers back to the TrueNAS operating system device.'),
   },
 
   pool_options_dialog: {
-    autotrim_tooltip: T('Enable for TrueNAS to periodically review data blocks and identify\
+    autotrim_tooltip: T('Enable for TranscendNAS to periodically review data blocks and identify\
  empty blocks, or obsolete blocks that can be deleted. Unset to use dirty block\
  overwrites (default).'),
   },

@@ -62,12 +62,12 @@ describe('AboutDialogComponent', () => {
 
   it('should display translated "docs" help text', () => {
     const docsElement = spectator.query('.line-item:nth-of-type(1) .medium-font');
-    expect(docsElement).toHaveText('The TrueNAS Documentation Site is a collaborative website with helpful guides and information about your new storage system');
+    expect(docsElement).toHaveText('Read the TranscendNAS documentation for installation and operation.');
   });
 
   it('should display translated "forums" help text', () => {
     const forumsElement = spectator.query('.line-item:nth-of-type(2) .medium-font');
-    expect(forumsElement).toHaveText('The TrueNAS Community Forums are the best place to ask questions and interact with fellow TrueNAS users.');
+    expect(forumsElement).toHaveText('See the TranscendNAS tracker for known problems and open work.');
   });
 
   it('should display system version correctly', () => {
@@ -77,6 +77,6 @@ describe('AboutDialogComponent', () => {
 
   it('should display product-specific open source text', () => {
     const openSourceElement = spectator.query('#open-source');
-    expect(openSourceElement).toHaveText('TrueNAS is Free and Open Source software, which is provided as-is with no warranty.');
+    expect(openSourceElement).toHaveText('TranscendNAS is an independent open-source project based on geNASis');
   });
 });

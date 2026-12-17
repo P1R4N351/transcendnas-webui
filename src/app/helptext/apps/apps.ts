@@ -211,12 +211,12 @@ export const helptextApps = {
     some or all of the following:<br/>\
     <ul>
       <li>Malicious software</li>
-      <li>Broken services on TrueNAS host</li>
-      <li>Service disruption on TrueNAS host</li>
+      <li>Broken services on TranscendNAS host</li>
+      <li>Service disruption on TranscendNAS host</li>
       <li>Broken filesystem permissions on Host or within application</li>
       <li>Unexpected deletion of user data</li>
       <li>Unsafe service configuration in application</li>
-      <li>Degradation of TrueNAS host performance and stability</li>
+      <li>Degradation of TranscendNAS host performance and stability</li>
     </ul>`),
   },
 

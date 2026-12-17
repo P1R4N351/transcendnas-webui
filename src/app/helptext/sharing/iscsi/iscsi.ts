@@ -129,7 +129,7 @@ export const helptextSharingIscsi = {
    configured at the pool level when using zvols or at the extent level \
    for both file and device based extents.'),
 
-  globalconf_tooltip_alua: T('Do not enable ALUA on TrueNAS unless it is also supported \
+  globalconf_tooltip_alua: T('Do not enable ALUA on TranscendNAS unless it is also supported \
     by and enabled on the client computers. ALUA only works when enabled \
     on both the client and server.'),
   globalconf_tooltip_iser: T('Activates iSCSI Extensions for RDMA (iSER) in TrueNAS, enabling\
