@@ -26,6 +26,8 @@ export function fakeTranscendRaidPool(overrides: Partial<TranscendRaidPool> = {}
     missing_zones: 0,
     pending_remove: false,
     pending_reclaim: false,
+    scrub_due: [],
+    relayout_gain: 0,
     disks: ['sdb', 'sdd'],
     drives: [
       {

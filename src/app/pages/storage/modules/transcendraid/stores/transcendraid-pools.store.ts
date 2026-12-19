@@ -169,6 +169,80 @@ export class TranscendRaidPoolsStore {
       });
   }
 
+  assembleWithoutMissing(pool: TranscendRaidPool): void {
+    const params = { pool: pool.name };
+    this.dialogService.confirm({
+      title: this.translate.instant('Assemble Without Missing Drive'),
+      message: this.translate.instant(
+        'Pool {pool} stopped uncleanly while degraded. Starting without the missing drive may expose damaged blocks written during that failure. Run a scrub afterwards.',
+        params,
+      ),
+      buttonText: this.translate.instant('Assemble'),
+      buttonColor: 'warn',
+    })
+      .pipe(
+        filter(Boolean),
+        switchMap(() => this.runJob(
+          'transcendraid.pool.assemble',
+          [pool.name, { without_missing: true }],
+          this.translate.instant('Assembling {pool} without missing drive', params),
+        )),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        this.snackbar.success(this.translate.instant('Pool {pool} was assembled and mounted. Run a scrub to verify checksums.', params));
+      });
+  }
+
+  relayout(pool: TranscendRaidPool): void {
+    const params = { pool: pool.name };
+    this.dialogService.confirm({
+      title: this.translate.instant('Re-layout Zones'),
+      message: this.translate.instant(
+        'Split eligible zones in pool {pool} to recover stranded mixed-drive capacity. Data remains online during the operation.',
+        params,
+      ),
+      buttonText: this.translate.instant('Re-layout'),
+    })
+      .pipe(
+        filter(Boolean),
+        switchMap(() => this.runJob(
+          'transcendraid.pool.relayout',
+          [pool.name],
+          this.translate.instant('Re-laying out {pool}', params),
+        )),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        this.snackbar.success(this.translate.instant('Zones of pool {pool} were re-laid out.', params));
+      });
+  }
+
+  destroyPool(pool: TranscendRaidPool): void {
+    const params = { pool: pool.name };
+    this.dialogService.confirm({
+      title: this.translate.instant('Destroy Pool'),
+      message: this.translate.instant(
+        'Permanently destroy pool {pool}? Its mount is unmounted, zone arrays are stopped, verified partitions are removed, and all data on the pool is lost. Remove SMB and NFS shares first.',
+        params,
+      ),
+      buttonText: this.translate.instant('Destroy'),
+      buttonColor: 'warn',
+    })
+      .pipe(
+        filter(Boolean),
+        switchMap(() => this.runJob(
+          'transcendraid.pool.destroy',
+          [pool.name, { confirm: true }],
+          this.translate.instant('Destroying {pool}', params),
+        )),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        this.snackbar.success(this.translate.instant('Pool {pool} was destroyed.', params));
+      });
+  }
+
   private openDiskDialog(data: TranscendRaidDiskDialogData): void {
     this.matDialog.open(TranscendRaidDiskDialogComponent, { data })
       .afterClosed()

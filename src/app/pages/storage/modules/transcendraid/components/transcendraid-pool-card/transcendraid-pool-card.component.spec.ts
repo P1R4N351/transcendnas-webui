@@ -115,6 +115,21 @@ describe('TranscendRaidPoolCardComponent', () => {
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Assemble and Mount' }))).click();
     expect(spectator.inject(TranscendRaidPoolsStore).assemble).toHaveBeenCalledWith(unmounted);
     expect(await (await loader.getHarness(MatButtonHarness.with({ text: 'Scrub' }))).isDisabled()).toBe(true);
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Assemble Without Missing Drive' }))).click();
+    expect(spectator.inject(TranscendRaidPoolsStore).assembleWithoutMissing).toHaveBeenCalledWith(unmounted);
+  });
+
+  it('shows scrub_due warning, relayout action when gain > 0, and destroy action', async () => {
+    const expandable = fakeTranscendRaidPool({ scrub_due: [0, 2], relayout_gain: 4096 });
+    spectator.setInput('pool', expandable);
+    const store = spectator.inject(TranscendRaidPoolsStore);
+
+    expect(spectator.query('[data-test="tank-scrub-due"]')).toBeTruthy();
+    expect(spectator.query('[data-test="tank-relayout-gain"]')).toBeTruthy();
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Re-layout Zones' }))).click();
+    expect(store.relayout).toHaveBeenCalledWith(expandable);
+    await (await loader.getHarness(MatButtonHarness.with({ text: 'Destroy Pool' }))).click();
+    expect(store.destroyPool).toHaveBeenCalledWith(expandable);
   });
 
   it('shows what losing each drive would do', () => {
