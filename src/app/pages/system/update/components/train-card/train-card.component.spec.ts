@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -34,6 +39,7 @@ describe('TrainCardComponent', () => {
           trains: { 'some train': { sequence: '', description: 'Some train description' } },
           current: 'some train',
           selected: 'some train',
+          feed_configured: true,
         } as SystemUpdateTrains)),
         trainValue$: new BehaviorSubject('train1'),
         fullTrainList$: new BehaviorSubject(undefined),
@@ -56,6 +62,14 @@ describe('TrainCardComponent', () => {
 
   it('shows single train name', () => {
     expect(spectator.query('.single-train-name')).toHaveText('Current Train: some train - Some train description');
+  });
+
+  it('shows manual update guidance without an online feed', () => {
+    spectator.component.feedConfigured = false;
+    spectator.detectChanges();
+
+    expect(spectator.query('[ixTest="refresh"]')).toBeNull();
+    expect(spectator.element.textContent).toContain('Automatic updates are not configured');
   });
 
   it('calls "check" when Refresh button is pressed', async () => {
