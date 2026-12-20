@@ -1,11 +1,11 @@
 #!/bin/sh
 
 if [ -z "$TNIP" ] ; then
-	echo "Error, need to supply -e TNIP=<IP of TrueNAS>"
+	echo "Error, need to supply -e TNIP=<IP of geNASis>"
 	exit 1
 fi
 
-# Set proper hostname for passthrough to TrueNAS Middleware
+# Set proper hostname for passthrough to geNASis Middleware
 sed -i'' "s|%%HOSTNAME%%|${TNIP}|g" /etc/nginx/tn-nginx.conf
 
 # Set timestamp for the version string to force a webui cache invalidation

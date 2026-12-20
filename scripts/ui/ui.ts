@@ -10,12 +10,12 @@ import { updateEnvironment } from './utils/save-environment';
 * Nice Header
 * */
 function banner(): string {
-  return figlet.textSync('TrueNAS WebUI');
+  return figlet.textSync('geNASis WebUI');
 }
 
 const program: Command = new Command()
   .name('ui')
-  .description('TrueNAS webui setup utility')
+  .description('geNASis webui setup utility')
   .usage('(Call from root directory of repo via yarn)')
   .addHelpText('before', banner());
 
