@@ -10,7 +10,7 @@ import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 export const helptextSystemSupport = {
   proactive: {
     title: T('Proactive Support'),
-    instructions: T('Silver / Gold Coverage Customers can enable iXsystems Proactive Support. This \
+    instructions: T('Customers with an existing iXsystems support contract can enable upstream proactive support. This \
  automatically emails iXsystems when certain conditions occur on this TrueNAS system. The iX Support \
  Team will promptly communicate with the Contacts saved below to quickly resolve any issue that may \
  have occurred on the system.'),
@@ -34,7 +34,7 @@ export const helptextSystemSupport = {
       placeholder: T('Share your thoughts on our product\'s features, usability, or any suggestions for improvement.'),
       placeholder_additional: T('Any part of geNASis that you like in particular?'),
     },
-    vote_for_new_features: T('You can also vote for new features <a target="_blank" href="https://forums.truenas.com/feature-requests">on our forum.</a>'),
+    vote_for_new_features: T('You can also vote for new features <a target="_blank" href="https://github.com/pi0n00r/genasis/issues">in the geNASis issue tracker.</a>'),
   },
 
   token: {

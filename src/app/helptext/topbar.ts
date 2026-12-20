@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { helptextGlobal } from 'app/helptext/global-helptext';
 import { iconMarker } from 'app/modules/ix-icon/icon-marker.util';
@@ -31,7 +37,7 @@ export const helptextTopbar = {
   },
 
   signupDialog: {
-    content: T('This allows your TrueNAS system to be monitored and administrated by\
+    content: T('This allows your geNASis system to be monitored and administrated by\
  TrueCommand. Click <b>SIGNUP</b> to create a new TrueCommand Cloud instance or <b>CONNECT</b> to join an existing instance.'),
   },
 

@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextManager = {
@@ -49,7 +55,7 @@ export const helptextManager = {
   Pool-level encryption does not apply to the storage pool or disks in the pool. It applies\
   to the root dataset that shares the pool name and any child datasets created unless you change\
   the encryption at the time you create the child dataset. For more information on encryption please\
-  refer to the <a href="http://TrueNAS.com/docs/" target="_blank">TrueNAS Documentation hub</a>.'),
+  refer to the <a href="https://github.com/pi0n00r/genasis#readme" target="_blank">geNASis documentation</a>.'),
 
   manual_disk_selection_message: T('VDEVs have been created through manual disk selection. To view or\
   edit your selections, press the "Edit Manual Disk Selection" button below. To start again with the\
