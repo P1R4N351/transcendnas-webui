@@ -52,7 +52,7 @@ export const helptextSystemUpdate = {
 
   non_ha_download_msg: T('Continue with download?'),
   ha_download_msg: T('Upgrades both controllers. Files are downloaded to the Active Controller\
- and then transferred to the Standby Controller. The upgrade process starts concurrently on both TrueNAS Controllers.\
+ and then transferred to the Standby Controller. The upgrade process starts concurrently on both controllers.\
  Continue with download?'),
   non_ha_confirm_msg: T('Apply updates and restart system after downloading.'),
   ha_confirm_msg: T('Check the box for full upgrade. Leave unchecked to download only.'),
