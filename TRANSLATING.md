@@ -1,6 +1,7 @@
-# Translating TrueNAS UI
+<!-- AI-NOTICE:Schema-Version=0.1; Project=genasis; Modification=Fork contribution guidance -->
+# Translating geNASis UI
 
-All JSON files for translating TrueNAS web interface are included in this repository under [src/assets/i18n](https://github.com/truenas/webui/tree/master/src/assets/i18n). \
+All JSON files for translating the geNASis web interface are included in this repository under [src/assets/i18n](src/assets/i18n). \
 These can be edited using your editor of choice or directly via the GitHub Web based code editing system.
 
 Translation needs to be added to the right part of the string. For example:
@@ -17,11 +18,7 @@ becomes
 
 ### Branches
 
-Different branches correspond to different versions of TrueNAS.
-
-It's easiest to make changes to the `master` branch, which corresponds to the most recent unreleased version of TrueNAS SCALE.
-
-Once changes to `master` are merged, they will appear in next nightly build.
+Target the maintained geNASis release branch that needs the translation correction. Identify that branch in your pull request. A merged translation becomes available in a subsequent build of that release line.
 
 ### General Recommendations
 
