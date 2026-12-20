@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSystemUpdate = {
@@ -14,7 +19,7 @@ export const helptextSystemUpdate = {
       'The file used to manually update the system. Browse to\
  the update file stored on the system logged into the\
  web interface to upload and apply. Update file names\
- end with <i>-manual-update-unsigned.tar</i>',
+ end with <i>.update</i>',
     ),
   },
 
@@ -36,9 +41,7 @@ export const helptextSystemUpdate = {
   continueDialogTitle: T('Warning'),
   continueDialogAction: T('Continue with the upgrade'),
 
-  clickForInformationLink: T('Click for information on\
-    <a href="https://www.truenas.com/docs/truenasupgrades/" target="_blank">TrueNAS SCALE Migration, Nightly trains\
-    and other upgrade options.</a>'),
+  clickForInformationLink: T('See the <a href="https://github.com/pi0n00r/genasis/releases" target="_blank">geNASis releases</a> for manual update files and notes.'),
 
   ha_update: {
     complete_title: T('Complete the Upgrade'),
