@@ -1,3 +1,4 @@
+<!-- AI-NOTICE:Schema-Version=0.1; Copyright-Holder=Transcend Spectrum Inc.; License=GPL-3.0-only; Project=genasis -->
 @if (tcStatus && tcStatus.status === TrueCommandStatus.Connecting) {
   <button
     mat-icon-button
@@ -9,7 +10,7 @@
   >
     <ix-icon
       class="truecommand-button-connecting-animation"
-      name="ix-truecommand-logo-mark"
+      name="phonelink"
     ></ix-icon>
   </button>
 }
@@ -26,6 +27,6 @@
     [ixUiSearch]="searchableElements.elements.trueCommand"
     (click)="handleClick()"
   >
-    <ix-icon name="ix-truecommand-logo-mark"></ix-icon>
+    <ix-icon name="phonelink"></ix-icon>
   </button>
 }
