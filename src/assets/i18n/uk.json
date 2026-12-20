@@ -4236,7 +4236,7 @@
   "Memory Size": "Обсяг пам'яті",
   "Memory Usage": "Використання пам'яті",
   "Memory device": "Пристрій пам'яті",
-  "Message verbosity level in the replication  task log.": "Метод передачі знімка: <ul><li><i>SSH</i> підтримується більшістю систем. Для цього потрібно попередньо створене <a href=\"--docurl--/system.html\\#ssh-connection\" target=\"_blank\">SSH-з'єднання</a>.</li><li ><i>SSH+NETCAT</i> використовує SSH для встановлення з'єднання із системою призначення, потім використовує <a href=\"https://github.com/truenas/py-libzfs\" target=\"_blank\" >py-libzfs</a> для надсилання незашифрованого потоку даних для більш високої швидкості передачі. Це працює тільки при реплікації на FreeNAS, TrueNAS або іншу систему з встановленим <i>py-libzfs</i>.</li><li><i>LOCAL</i> реплікує знімки в інший набір даних у тому ж наборі system.</li><li><i>LEGACY</i> використовує застарілий механізм реплікації з FreeNAS 11.2 та більш ранніх версій.</li></ul>",
+  "Message verbosity level in the replication  task log.": "",
   "Metadata": "Метадані",
   "Metadata VDEVs": "Метадані VDEVs",
   "Method": "Метод",
