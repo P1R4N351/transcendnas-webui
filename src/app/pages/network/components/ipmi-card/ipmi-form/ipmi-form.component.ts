@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
@@ -199,11 +205,11 @@ export class IpmiFormComponent implements OnInit {
     const failoverControllerLabel = (node === 'A') ? '2' : '1';
     this.remoteControllerOptions = of([
       {
-        label: this.translate.instant('Active: TrueNAS Controller {id}', { id: currentControllerLabel }),
+        label: this.translate.instant('Active: geNASis controller {id}', { id: currentControllerLabel }),
         value: false,
       },
       {
-        label: this.translate.instant('Standby: TrueNAS Controller {id}', { id: failoverControllerLabel }),
+        label: this.translate.instant('Standby: geNASis controller {id}', { id: failoverControllerLabel }),
         value: true,
       },
     ]);

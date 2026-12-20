@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextNetworkConfiguration = {
@@ -6,8 +12,8 @@ export const helptextNetworkConfiguration = {
   hostname_placeholder: T('Hostname'),
   hostname_tooltip: T('System hostname.'),
 
-  hostname_b_placeholder: T('Hostname (TrueNAS Controller 2)'),
-  hostname_b_tooltip: T('Host name of second TrueNAS controller.'),
+  hostname_b_placeholder: T('Hostname (geNASis controller 2)'),
+  hostname_b_tooltip: T('Host name of second geNASis controller.'),
 
   hostname_virtual_placeholder: T('Hostname (Virtual)'),
   hostname_virtual_tooltip: T('When using a virtual host, this is also \

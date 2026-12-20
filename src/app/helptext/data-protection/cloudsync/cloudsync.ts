@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextCloudSync = {
@@ -55,7 +61,7 @@ export const helptextCloudSync = {
  chunks.'),
 
   acknowledge_abuse_placeholder: T('Allow files which return cannotDownloadAbusiveFile to be downloaded.'),
-  acknowledge_abuse_tooltip: T('If downloading a file returns the error "This file has been identified as malware or spam and cannot be downloaded" with the error code "cannotDownloadAbusiveFile" then enable this flag to indicate you acknowledge the risks of downloading the file and TrueNAS will download it anyway.'),
+  acknowledge_abuse_tooltip: T('If downloading a file returns the error "This file has been identified as malware or spam and cannot be downloaded" with the error code "cannotDownloadAbusiveFile" then enable this flag to indicate you acknowledge the risks of downloading the file and geNASis will download it anyway.'),
 
   fast_list_placeholder: T('Use --fast-list'),
   fast_list_tooltip: T('[Use fewer transactions in exchange for more RAM.](https://rclone.org/docs/#fast-list)\

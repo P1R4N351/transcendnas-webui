@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { Injectable } from '@angular/core';
 import {
   AbstractControl, ValidationErrors,
@@ -16,7 +22,7 @@ import { ApiService } from 'app/modules/websocket/api.service';
   providedIn: 'root',
 })
 export class SmbValidationService {
-  private noSmbUsersError = this.translate.instant('TrueNAS server must be joined to Active Directory or have at least one local SMB user before creating an SMB share');
+  private noSmbUsersError = this.translate.instant('geNASis server must be joined to Active Directory or have at least one local SMB user before creating an SMB share');
   private nameExistsError = this.translate.instant('Share with this name already exists');
   private wasNoSmbUsersWarningShown = false;
 

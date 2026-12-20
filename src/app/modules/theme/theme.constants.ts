@@ -1,10 +1,16 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { Theme } from 'app/interfaces/theme.interface';
 
 export const defaultTheme: Theme = {
   name: 'ix-dark',
   label: 'iX Dark',
   labelSwatch: 'blue',
-  description: 'TrueNAS default theme',
+  description: 'geNASis default theme',
   accentColors: ['blue', 'magenta', 'orange', 'cyan', 'yellow', 'violet', 'red', 'green', 'pink', 'aqua', 'tomato', 'teal', 'slategray', 'salmon'],
   primary: 'var(--blue)',
   topbar: '#111111',

@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextDatasetForm = {
@@ -8,7 +14,7 @@ export const helptextDatasetForm = {
  requested by the client software, <i>Always</i> waits for\
  data writes to complete, and <i>Disabled</i> never waits for\
  writes to complete.'),
-  dataset_form_sync_disabled_warning: T('TrueNAS recommends that the sync setting always \
+  dataset_form_sync_disabled_warning: T('geNASis recommends that the sync setting always \
  be left to the default of "Standard" or increased to "Always". The "Disabled" setting should \
  not be used in production and only where data roll back by few seconds \
  in case of crash or power loss is not a concern.'),

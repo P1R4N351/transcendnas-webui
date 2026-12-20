@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import {
   ChangeDetectionStrategy, Component, Inject, OnInit,
 } from '@angular/core';
@@ -74,7 +80,7 @@ export class AllInstancesComponent implements OnInit {
 
       this.dialogService.warn(
         'Warning',
-        'Containers powered by Incus are experimental and only recommended for advanced users. Make all configuration changes using the TrueNAS UI. Operations using the command line are not supported.',
+        'Containers powered by Incus are experimental and only recommended for advanced users. Make all configuration changes using the geNASis UI. Operations using the command line are not supported.',
       ).pipe(untilDestroyed(this)).subscribe(() => {
         this.window.localStorage.setItem('showNewVmInstancesWarning', 'true');
       });

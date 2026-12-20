@@ -1,3 +1,4 @@
+<!-- AI-NOTICE:Schema-Version=0.1; Copyright-Holder=Transcend Spectrum Inc.; License=GPL-3.0-only; Project=genasis; Repository=https://github.com/pi0n00r/truenas-webui -->
 <ix-fieldset [title]="'Destination' | translate" [formGroup]="form">
   <ix-explorer
     formControlName="target_dataset"
@@ -59,7 +60,7 @@
     }
     <ix-checkbox
       formControlName="encryption_key_location_truenasdb"
-      [label]="'Store Encryption key in Sending TrueNAS database' | translate"
+      [label]="'Store Encryption key in Sending geNASis database' | translate"
       [tooltip]="helptext.encryption_key_location_truenasdb_tooltip | translate"
     ></ix-checkbox>
     @if (!form.value.encryption_key_location_truenasdb) {

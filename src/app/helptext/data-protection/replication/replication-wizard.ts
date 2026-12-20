@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextReplicationWizard = {
@@ -76,8 +82,8 @@ If not checked, <i>zfs allow</i> must be used to grant non-user permissions to p
   encryption_key_format_placeholder: T('Encryption Key Format'),
   encryption_key_format_tooltip: T('Choose between a <i>Hex</i> (base 16 numeral) or <i>Passphrase</i> (alphanumeric) style encryption key.'),
 
-  encryption_key_location_truenasdb_placeholder: T('Store Encryption key in Sending TrueNAS database'),
-  encryption_key_location_truenasdb_tooltip: T('Set to store the encryption key in the TrueNAS database.'),
+  encryption_key_location_truenasdb_placeholder: T('Store Encryption key in Sending geNASis database'),
+  encryption_key_location_truenasdb_tooltip: T('Set to store the encryption key in the geNASis database.'),
 
   encryption_key_location_placeholder: T('Encryption Key Location in Target System'),
   encryption_key_location_tooltip: T('Choose a temporary location for the encryption key that will decrypt replicated data.'),

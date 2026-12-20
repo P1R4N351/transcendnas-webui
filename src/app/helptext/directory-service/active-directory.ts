@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextActiveDirectory = {
@@ -16,7 +22,7 @@ export const helptextActiveDirectory = {
  is not needed to edit, start, or stop the service.'),
   activedirectory_verbose_logging_tooltip: T('Increase logging verbosity related to the\
  active directory service in /var/log/middlewared.log'),
-  activedirectory_trusted_doms_tooltip: T('Allow clients to access the TrueNAS server if they are members\
+  activedirectory_trusted_doms_tooltip: T('Allow clients to access the geNASis server if they are members\
  of domains that have a trust relationship with the domain to which TrueNAS is joined.\
  This requires valid idmap backend configuration for all trusted domains.'),
   activedirectory_default_dom_tooltip: T('AD users and groups by default will have a domain name prefix (`DOMAIN\\`).\
@@ -24,7 +30,7 @@ export const helptextActiveDirectory = {
  designed and cannot handle the prefix. Set only if required for a specific application or client.\
  Note that using this setting is not recommended as it may cause collisions with local user account names.'),
   activedirectory_dns_updates_tooltip: T('Set to enable Samba to do DNS updates when joining a domain.'),
-  activedirectory_disable_fn_cache_tooltip: T('TrueNAS maintains a cache of users and groups for API consumers\
+  activedirectory_disable_fn_cache_tooltip: T('geNASis maintains a cache of users and groups for API consumers\
  (including the WebUI). This is a convenience feature that may be disabled if the domain contains large\
  numbers of users and groups or if the caching generates excessive load on the domain controller.'),
 

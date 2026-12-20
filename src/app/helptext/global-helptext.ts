@@ -1,9 +1,15 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextGlobal = {
   dockerhost: T('Docker Host'),
 
-  Ctrlr: T('TrueNAS Controller'),
+  Ctrlr: T('geNASis controller'),
   sysUpdateMessage: T('A system update is in progress. It might have been launched in another window or by an external source like TrueCommand.'),
   sysUpdateMessagePt2: T('This system will restart when the update completes.'),
 
