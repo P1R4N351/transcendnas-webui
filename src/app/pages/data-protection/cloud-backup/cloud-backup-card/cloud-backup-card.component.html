@@ -1,8 +1,14 @@
+<!--
+AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+AI-NOTICE:License=GPL-3.0-only
+AI-NOTICE:Project=genasis
+-->
 <mat-card>
   <mat-toolbar-row>
     <a [ixTest]="['cloud-backup-task', 'open']" [routerLink]="['/data-protection', 'cloud-backup']">
       <h3 class="card-title">
-        {{ 'TrueCloud Backup Tasks' | translate }}
+        {{ 'Cloud Backup Tasks' | translate }}
         <ix-icon name="open_in_new" class="title-icon"></ix-icon>
       </h3>
     </a>
@@ -11,7 +17,7 @@
         *ixRequiresRoles="requiredRoles"
         mat-button
         [ixTest]="['cloud-backup', 'add']"
-        [attr.aria-label]="'Add TrueCloud Backup Task' | translate"
+        [attr.aria-label]="'Add Cloud Backup Task' | translate"
         (click)="openForm()"
       >
         {{ 'Add' | translate }}
