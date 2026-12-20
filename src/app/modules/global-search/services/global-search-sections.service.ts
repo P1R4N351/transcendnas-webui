@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { Inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import UiElementsJson from 'app/../assets/ui-searchable-elements.json';
@@ -31,13 +35,11 @@ export class GlobalSearchSectionsProvider {
     return this.searchProvider.search(searchTerm, this.globalSearchMaximumLimit);
   }
 
-  getHelpSectionResults(searchTerm: string, appVersion?: string): UiSearchableElement[] {
+  getHelpSectionResults(searchTerm: string, _appVersion?: string): UiSearchableElement[] {
     const documentationKeywords = new Set(['help', 'documentation', 'docs', 'guide', 'support']);
     const normalizedSearchTerm = searchTerm.toLowerCase();
     const isDocumentationKeyword = documentationKeywords.has(normalizedSearchTerm);
-    const targetHref = appVersion
-      ? `https://www.truenas.com/docs/scale/${appVersion}/search`
-      : 'https://www.truenas.com/docs/search';
+    const targetHref = 'https://github.com/pi0n00r/genasis#readme';
 
     if (isDocumentationKeyword) {
       return [
@@ -51,8 +53,8 @@ export class GlobalSearchSectionsProvider {
 
     return [
       {
-        hierarchy: [this.translate.instant('Search Documentation for «{value}»', { value: searchTerm })],
-        targetHref: `${targetHref}/?query=${searchTerm}`,
+        hierarchy: [this.translate.instant('Search geNASis source for «{value}»', { value: searchTerm })],
+        targetHref: `https://github.com/search?q=repo%3Api0n00r%2Fgenasis%20${encodeURIComponent(searchTerm)}&type=code`,
         section: GlobalSearchSection.Help,
       },
     ];

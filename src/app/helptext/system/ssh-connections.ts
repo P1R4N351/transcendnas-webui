@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSshConnections = {
@@ -9,7 +13,7 @@ export const helptextSshConnections = {
  This can include copying SSH keys and modifying the <i>root</i> user \
  account on that system.<br><br> \
  <i>Semi-automatic</i> only works when configuring an SSH connection \
- with a remote TrueNAS system. This method uses the URL and login \
+ with a remote geNASis or TrueNAS system. This method uses the URL and login \
  credentials of the remote system to connect and exchange SSH keys.'),
 
   host_tooltip: T('Hostname or IP address of the remote system.'),

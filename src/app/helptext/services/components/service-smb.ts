@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextServiceSmb = {
@@ -8,7 +12,7 @@ export const helptextServiceSmb = {
  Each alias can be up to 15 characters long.'),
   cifs_srv_workgroup_tooltip: T('Must match Windows workgroup name. \
  When this is unconfigured and Active Directory or LDAP are active, \
- TrueNAS will detect and set the correct workgroup from these services.'),
+ geNASis will detect and set the correct workgroup from these services.'),
   cifs_srv_description_tooltip: T('Optional. Enter a server description.'),
   cifs_srv_enable_smb1_tooltip: T('Use this option to allow legacy SMB clients to connect to the\
   server. Note that SMB1 is being deprecated and it is advised\

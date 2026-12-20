@@ -11,7 +11,7 @@ export const helptextSystemSupport = {
   proactive: {
     title: T('Proactive Support'),
     instructions: T('Customers with an existing iXsystems support contract can enable upstream proactive support. This \
- automatically emails iXsystems when certain conditions occur on this TrueNAS system. The iX Support \
+ automatically emails iXsystems when certain conditions occur on this geNASis system. The iX Support \
  Team will promptly communicate with the Contacts saved below to quickly resolve any issue that may \
  have occurred on the system.'),
     primary_contact: T('Primary Contact'),

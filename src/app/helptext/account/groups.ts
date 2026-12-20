@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextGroups = {
@@ -13,7 +17,7 @@ export const helptextGroups = {
  as the last character of the username.'),
 
   privileges_tooltip: T('Attaches privileges to the group. Only needed if you need users in this group access \
- to TrueNAS API or WebUI.'),
+ to the geNASis API or WebUI.'),
 
   bsdgrp_sudo_tooltip: T('Allow group members to use <a\
  href="https://man7.org/linux/man-pages/man8/sudo.8.html"\

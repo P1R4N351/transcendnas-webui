@@ -140,7 +140,7 @@ export const helptextSharingIscsi = {
     on both the client and server.'),
   globalconf_tooltip_iser: T('Activates iSCSI Extensions for RDMA (iSER) in geNASis, enabling\
  the iSCSI protocol to directly transfer data into and out of SCSI memory buffers for improved\
- performance. Enabling is limited to TrueNAS Enterprise-licensed systems and requires the system\
+ performance. Enabling is available on systems with compatible hardware and requires the system\
  and network environment have Remote Direct Memory Access (RDMA)-capable hardware.'),
 
   fieldset_extent_basic: T('Basic Info'),

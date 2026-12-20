@@ -61,7 +61,7 @@ export const helptextSystemGeneral = {
     label: T('HTTPS Protocols'),
     tooltip: T('Cryptographic protocols for securing client/server connections. Select which\
  <a href="https://en.wikipedia.org/wiki/Transport_Layer_Security" target="_blank">Transport Layer Security (TLS)</a>\
- versions TrueNAS can use for connection security.'),
+ versions this system can use for connection security.'),
   },
 
   ui_httpsredirect: {

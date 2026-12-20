@@ -24,7 +24,7 @@ export const helptextVolumes = {
 core files, encryption keys for pools, and Samba 4 metadata such as the user/group cache and share level \
 permissions. Exporting this pool will transfer the system dataset to another available pool. If the only \
 available pool is encrypted, that pool will no longer be able to be locked. When no other pools exist, \
-the system dataset transfers back to the TrueNAS operating system device.'),
+the system dataset transfers back to the geNASis boot device.'),
     warning: T('WARNING: Exporting/disconnecting pool <i>{pool}</i>.\
  Data on the pool will not be available after export.\
  Data on the pool disks can be destroyed by setting the <b>Destroy data</b> option.\
@@ -52,7 +52,7 @@ the system dataset transfers back to the TrueNAS operating system device.'),
 
   upgradePoolDialog_warning: T('Proceed with upgrading the pool? WARNING: Upgrading a pool is a\
  one-way operation that might make some features of\
- the pool incompatible with older versions of TrueNAS: '),
+ the pool incompatible with older geNASis or TrueNAS versions: '),
 
   acl_edit_msg: T('Root dataset ACL cannot be edited.'),
 

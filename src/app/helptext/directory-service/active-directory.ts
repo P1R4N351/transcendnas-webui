@@ -23,7 +23,7 @@ export const helptextActiveDirectory = {
   activedirectory_verbose_logging_tooltip: T('Increase logging verbosity related to the\
  active directory service in /var/log/middlewared.log'),
   activedirectory_trusted_doms_tooltip: T('Allow clients to access the geNASis server if they are members\
- of domains that have a trust relationship with the domain to which TrueNAS is joined.\
+ of domains that have a trust relationship with the domain to which geNASis is joined.\
  This requires valid idmap backend configuration for all trusted domains.'),
   activedirectory_default_dom_tooltip: T('AD users and groups by default will have a domain name prefix (`DOMAIN\\`).\
  In some edge cases this may cause erratic behavior from some clients and applications that are poorly\
