@@ -70,6 +70,7 @@ describe('TrainCardComponent', () => {
 
     expect(spectator.query('[ixTest="refresh"]')).toBeNull();
     expect(spectator.element.textContent).toContain('Automatic updates are not configured');
+    expect(spectator.query('.single-train-name')).toHaveText('Current Train: geNASis Golden Gate - Some train description');
   });
 
   it('calls "check" when Refresh button is pressed', async () => {

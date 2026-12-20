@@ -51,7 +51,12 @@ AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
     } @else {
       <div class="train-card-row train-select-row">
         <div class="single-train-name">
-          {{ 'Current Train:' | translate }} {{ trainService.trainValue$ | async }}
+          {{ 'Current Train:' | translate }}
+          @if (feedConfigured) {
+            {{ trainService.trainValue$ | async }}
+          } @else {
+            geNASis Golden Gate
+          }
           @if (singleDescription) {
             <span>- {{ singleDescription }}</span>
           }
