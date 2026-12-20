@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=geNASis
 import { DockerConfig, DockerConfigUpdate } from 'app/enums/docker-config.interface';
 import { SetAcl } from 'app/interfaces/acl.interface';
 import { ActiveDirectoryConfig, LeaveActiveDirectory } from 'app/interfaces/active-directory-config.interface';
@@ -27,7 +30,6 @@ import { FailoverUpgradeParams } from 'app/interfaces/failover.interface';
 import { FilesystemPutParams, FilesystemSetPermParams } from 'app/interfaces/filesystem-stat.interface';
 import { IpmiEvent } from 'app/interfaces/ipmi.interface';
 import { Job } from 'app/interfaces/job.interface';
-import { KmipConfig, KmipConfigUpdate } from 'app/interfaces/kmip-config.interface';
 import { LdapConfig, LdapConfigUpdate } from 'app/interfaces/ldap-config.interface';
 import { MailConfigUpdate, SendMailParams } from 'app/interfaces/mail-config.interface';
 import { PoolExportParams } from 'app/interfaces/pool-export.interface';
@@ -132,9 +134,6 @@ export interface ApiJobDirectory {
   // IPMI
   'ipmi.sel.clear': { params: void; response: void };
   'ipmi.sel.elist': { params: void; response: IpmiEvent[] };
-
-  // KMIP
-  'kmip.update': { params: [KmipConfigUpdate]; response: KmipConfig };
 
   // Docker
   'docker.update': { params: [DockerConfigUpdate]; response: DockerConfig };

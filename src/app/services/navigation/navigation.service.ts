@@ -80,10 +80,6 @@ export class NavigationService {
         { name: T('Directory Services'), state: 'directory-services' },
         { name: T('Backup Credentials'), state: 'backup-credentials' },
         { name: T('Certificates'), state: 'certificates' },
-        {
-          name: 'KMIP',
-          state: 'kmip',
-        },
       ],
     },
     {

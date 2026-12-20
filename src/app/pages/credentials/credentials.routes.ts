@@ -1,8 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=geNASis
 import { Routes } from '@angular/router';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { BackupCredentialsComponent } from 'app/pages/credentials/backup-credentials/backup-credentials.component';
 import { CertificatesDashComponent } from 'app/pages/credentials/certificates-dash/certificates-dash.component';
-import { KmipComponent } from 'app/pages/credentials/kmip/kmip.component';
 import { DirectoryServicesComponent } from 'app/pages/directory-service/directory-services.component';
 
 export const credentialsRoutes: Routes = [{
@@ -44,11 +46,6 @@ export const credentialsRoutes: Routes = [{
       path: 'two-factor',
       loadComponent: () => import('app/pages/two-factor-auth/two-factor.component').then((module) => module.TwoFactorComponent),
       data: { title: T('Two Factor Auth'), breadcrumb: T('Two Factor Auth') },
-    },
-    {
-      path: 'kmip',
-      component: KmipComponent,
-      data: { title: T('KMIP'), breadcrumb: T('KMIP') },
     },
   ],
 }];
