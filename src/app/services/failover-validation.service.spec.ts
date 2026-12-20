@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { fakeAsync, tick } from '@angular/core/testing';
 import { createServiceFactory, mockProvider, SpectatorService } from '@ngneat/spectator/jest';
 import { TranslateService } from '@ngx-translate/core';
@@ -88,7 +92,7 @@ describe('FailoverValidationService', () => {
       spectator.service.validateFailover().subscribe((result) => {
         expect(result).toEqual({
           success: false,
-          error: 'TrueNAS High Availability is in an inconsistent state. Please try again in a few minutes and contact the system administrator if the problem persists.',
+          error: 'High Availability is in an inconsistent state. Please try again in a few minutes and contact the system administrator if the problem persists.',
           errorType: FailoverErrorType.FailoverFailed,
         });
       });

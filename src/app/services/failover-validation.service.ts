@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
@@ -96,7 +100,7 @@ export class FailoverValidationService {
           return of({
             success: false,
             error: this.translate.instant(
-              'TrueNAS High Availability is in an inconsistent state. Please try again in a few minutes and contact the system administrator if the problem persists.',
+              'High Availability is in an inconsistent state. Please try again in a few minutes and contact the system administrator if the problem persists.',
             ),
             errorType: FailoverErrorType.FailoverFailed,
           });
