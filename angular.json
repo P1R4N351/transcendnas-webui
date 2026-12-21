@@ -57,6 +57,7 @@
           },
           "configurations": {
             "production": {
+              "sourceMap": false,
               "optimization": true,
               "outputHashing": "all",
               "namedChunks": false,
