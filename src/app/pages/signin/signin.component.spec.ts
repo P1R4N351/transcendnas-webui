@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { createComponentFactory, mockProvider, Spectator } from '@ngneat/spectator/jest';
 import { MockComponents } from 'ng-mocks';
 import { BehaviorSubject, of } from 'rxjs';
@@ -13,9 +18,6 @@ import {
 import { SigninFormComponent } from 'app/pages/signin/signin-form/signin-form.component';
 import { SigninComponent } from 'app/pages/signin/signin.component';
 import { SigninStore } from 'app/pages/signin/store/signin.store';
-import {
-  TrueCommandStatusComponent,
-} from 'app/pages/signin/true-command-status/true-command-status.component';
 import { TokenLastUsedService } from 'app/services/token-last-used.service';
 import { WebSocketStatusService } from 'app/services/websocket-status.service';
 
@@ -35,7 +37,6 @@ describe('SigninComponent', () => {
         SigninFormComponent,
         DisconnectedMessageComponent,
         SetAdminPasswordFormComponent,
-        TrueCommandStatusComponent,
         CopyrightLineComponent,
       ),
     ],
@@ -103,10 +104,6 @@ describe('SigninComponent', () => {
 
     it('shows SigninFormComponent when root password is set,', () => {
       expect(spectator.query(SigninFormComponent)).toExist();
-    });
-
-    it('shows TrueCommandStatusComponent', () => {
-      expect(spectator.query(TrueCommandStatusComponent)).toExist();
     });
 
     it('shows the logo when waiting for connection status', () => {

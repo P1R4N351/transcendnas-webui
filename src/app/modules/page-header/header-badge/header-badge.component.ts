@@ -1,10 +1,10 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatButton } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
-import { IfNightlyDirective } from 'app/directives/if-nightly/if-nightly.directive';
-import { FeedbackDialogComponent } from 'app/modules/feedback/components/feedback-dialog/feedback-dialog.component';
-import { TestDirective } from 'app/modules/test-id/test.directive';
 
 @Component({
   selector: 'ix-header-badge',
@@ -13,18 +13,10 @@ import { TestDirective } from 'app/modules/test-id/test.directive';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
-    IfNightlyDirective,
-    MatButton,
-    TestDirective,
     TranslateModule,
   ],
 })
 export class HeaderBadgeComponent {
   readonly customBadgeTitle = input<string>();
 
-  constructor(private matDialog: MatDialog) {}
-
-  leaveFeedbackPressed(): void {
-    this.matDialog.open(FeedbackDialogComponent);
-  }
 }

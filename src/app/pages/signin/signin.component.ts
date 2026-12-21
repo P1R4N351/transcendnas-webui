@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   Component, OnInit, ChangeDetectionStrategy,
@@ -21,7 +26,6 @@ import { DisconnectedMessageComponent } from 'app/pages/signin/disconnected-mess
 import { SetAdminPasswordFormComponent } from 'app/pages/signin/set-admin-password-form/set-admin-password-form.component';
 import { SigninFormComponent } from 'app/pages/signin/signin-form/signin-form.component';
 import { SigninStore } from 'app/pages/signin/store/signin.store';
-import { TrueCommandStatusComponent } from 'app/pages/signin/true-command-status/true-command-status.component';
 import { TokenLastUsedService } from 'app/services/token-last-used.service';
 import { WebSocketStatusService } from 'app/services/websocket-status.service';
 
@@ -39,7 +43,6 @@ import { WebSocketStatusService } from 'app/services/websocket-status.service';
     IxIconComponent,
     SigninFormComponent,
     SetAdminPasswordFormComponent,
-    TrueCommandStatusComponent,
     DisconnectedMessageComponent,
     AsyncPipe,
     TranslateModule,

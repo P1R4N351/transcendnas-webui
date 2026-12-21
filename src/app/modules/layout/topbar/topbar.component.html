@@ -19,16 +19,18 @@
       <ix-truenas-logo></ix-truenas-logo>
 
       <div class="topbar-mobile-footer" [class.has-console-footer]="hasConsoleFooter$ | async">
-        <button
+        <a
           mat-icon-button
           class="topbar-button-right"
-          ixTest="leave-feedback"
-          [matTooltip]="'Send Feedback' | translate"
-          [ixUiSearch]="searchableElements.elements.sendFeedback"
-          (click)="onFeedbackIndicatorPressed()"
+          ixTest="report-issue"
+          href="https://github.com/pi0n00r/genasis/issues/new/choose"
+          target="_blank"
+          rel="noopener noreferrer"
+          [matTooltip]="'Report an issue' | translate"
+          [ixUiSearch]="searchableElements.elements.reportIssue"
         >
           <ix-icon name="mdi-emoticon"></ix-icon>
-        </button>
+        </a>
 
         @if (hasRebootRequiredReasons()) {
           <button

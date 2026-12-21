@@ -25,7 +25,6 @@ import { helptextTopbar } from 'app/helptext/topbar';
 import { AlertSlice, selectImportantUnreadAlertsCount } from 'app/modules/alerts/store/alert.selectors';
 import { RebootRequiredDialogComponent } from 'app/modules/dialog/components/reboot-required-dialog/reboot-required-dialog.component';
 import { UpdateDialogComponent } from 'app/modules/dialog/components/update-dialog/update-dialog.component';
-import { FeedbackDialogComponent } from 'app/modules/feedback/components/feedback-dialog/feedback-dialog.component';
 import { GlobalSearchTriggerComponent } from 'app/modules/global-search/components/global-search-trigger/global-search-trigger.component';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { selectUpdateJob } from 'app/modules/jobs/store/job.selectors';
@@ -199,10 +198,6 @@ export class TopbarComponent implements OnInit {
     this.checkRebootInfo().pipe(untilDestroyed(this)).subscribe(() => {
       this.shownDialog.set(false);
     });
-  }
-
-  onFeedbackIndicatorPressed(): void {
-    this.matDialog.open(FeedbackDialogComponent);
   }
 
   private checkRebootInfo(): Observable<unknown> {

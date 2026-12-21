@@ -10,10 +10,7 @@ import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 export const helptextSystemSupport = {
   proactive: {
     title: T('Proactive Support'),
-    instructions: T('Customers with an existing iXsystems support contract can enable upstream proactive support. This \
- automatically emails iXsystems when certain conditions occur on this geNASis system. The iX Support \
- Team will promptly communicate with the Contacts saved below to quickly resolve any issue that may \
- have occurred on the system.'),
+    instructions: T('This upstream support service is not available through geNASis.'),
     primary_contact: T('Primary Contact'),
 
     secondary_contact: T('Secondary Contact'),
@@ -54,9 +51,7 @@ export const helptextSystemSupport = {
   },
 
   cc: {
-    tooltip: T('Email addresses to receive copies of iXsystems Support \
-  messages about this issue. Use the format <i>name</i>@<i>domain.com</i>. \
-  Separate entries by pressing <code>Enter</code>.'),
+    tooltip: T('Email addresses to receive copies of support messages. Use the format <i>name</i>@<i>domain.com</i>. Separate entries by pressing <code>Enter</code>.'),
     err: T('Email addresses must be entered in the format \
   <i>local-name</i>@<i>domain.com<i>, with entries separated by pressing \
   <code>Enter</code>.'),
@@ -130,11 +125,11 @@ export const helptextSystemSupport = {
 
   updateTxt: T('Update License'),
   enterTxt: T('Add License'),
-  ticket: T('File Ticket'),
+  ticket: T('Report an issue'),
   debugSizeLimitWarning: T('The ticket was created successfully (see link below), but the debug file\
    failed to attach. Please download the debug manually \
    (System → Advanced → Save Debug), upload it to a third-party storage service and provide\
-    a link in the JIRA issue comment.'),
+    a link in the issue comment.'),
 
   attachmentsFailed: {
     title: T('Attachments not uploaded'),
