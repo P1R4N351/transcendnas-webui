@@ -30,10 +30,6 @@
           <ix-icon name="mdi-emoticon"></ix-icon>
         </button>
 
-        @if (hasTncConfig()) {
-          <ix-truenas-connect-button></ix-truenas-connect-button>
-        }
-
         @if (hasRebootRequiredReasons()) {
           <button
             mat-icon-button

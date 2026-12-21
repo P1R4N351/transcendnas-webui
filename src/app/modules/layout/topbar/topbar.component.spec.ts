@@ -29,8 +29,6 @@ import { TopbarComponent } from 'app/modules/layout/topbar/topbar.component';
 import { TruenasLogoComponent } from 'app/modules/layout/topbar/truenas-logo/truenas-logo.component';
 import { UserMenuComponent } from 'app/modules/layout/topbar/user-menu/user-menu.component';
 import { ThemeService } from 'app/modules/theme/theme.service';
-import { TruenasConnectService } from 'app/modules/truenas-connect/services/truenas-connect.service';
-import { TruenasConnectButtonComponent } from 'app/modules/truenas-connect/truenas-connect-button.component';
 import { SystemGeneralService } from 'app/services/system-general.service';
 import { RebootInfoState } from 'app/store/reboot-info/reboot-info.reducer';
 import { selectRebootInfo } from 'app/store/reboot-info/reboot-info.selectors';
@@ -61,7 +59,6 @@ describe('TopbarComponent', () => {
         UserMenuComponent,
         PowerMenuComponent,
         TruenasLogoComponent,
-        TruenasConnectButtonComponent,
       ),
     ],
     providers: [
@@ -80,9 +77,6 @@ describe('TopbarComponent', () => {
         })),
       }),
       mockApi(),
-      mockProvider(TruenasConnectService, {
-        config: () => ({}),
-      }),
       provideMockStore({
         selectors: [
           {

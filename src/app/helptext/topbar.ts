@@ -20,7 +20,6 @@ export const helptextTopbar = {
 
   mat_tooltips: {
     toggle_collapse: T('Toggle Collapse'),
-    tnc_status: T('Status of Truenas Connect'),
     update: T('Update in Progress'),
     reboot_info: T('Reboot Required'),
     pending_network_changes: T('Pending Network Changes'),
