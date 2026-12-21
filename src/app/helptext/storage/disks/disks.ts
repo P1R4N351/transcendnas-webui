@@ -53,7 +53,7 @@ export const helptextDisks = {
 
   disk_form_togglesmart_placeholder: T('Enable S.M.A.R.T.'),
   disk_form_togglesmart_tooltip: T('Controls whether \
- <a href="https://www.truenas.com/docs/scale/scaleuireference/dataprotection/smarttestsscreensscale/" target="_blank">SMART monitoring and scheduled SMART tests</a> \
+ SMART monitoring and scheduled SMART tests \
  are enabled.'),
 
   disk_form_critical_placeholder: T('Critical'),
