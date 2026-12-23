@@ -60,6 +60,8 @@ export interface TranscendRaidPool {
   missing_zones: number;
   pending_remove: boolean;
   pending_reclaim: boolean;
+  scrub_due: number[];
+  relayout_gain: number;
   disks: string[];
   drives: TranscendRaidDrive[];
   zones: TranscendRaidZone[];
@@ -122,6 +124,14 @@ export interface TranscendRaidReplaceDisk {
 
 export interface TranscendRaidSetRedundancy {
   redundancy: TranscendRaidRedundancy;
+}
+
+export interface TranscendRaidAssembleOptions {
+  without_missing?: boolean;
+}
+
+export interface TranscendRaidDestroyPool {
+  confirm: boolean;
 }
 
 /** TranscendRAID's report of a repair, a scrub or a health check. */

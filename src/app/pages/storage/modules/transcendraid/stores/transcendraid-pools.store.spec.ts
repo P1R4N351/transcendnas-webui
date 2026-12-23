@@ -52,6 +52,8 @@ describe('TranscendRaidPoolsStore', () => {
         mockJob('transcendraid.pool.reprotect', fakeSuccessfulJob({ state: 'PROTECTED' })),
         mockJob('transcendraid.pool.scrub', fakeSuccessfulJob({ state: 'PROTECTED' })),
         mockJob('transcendraid.pool.assemble', fakeSuccessfulJob(pool)),
+        mockJob('transcendraid.pool.relayout', fakeSuccessfulJob(pool)),
+        mockJob('transcendraid.pool.destroy', fakeSuccessfulJob(true)),
       ]),
       mockProvider(DialogService, {
         confirm: jest.fn(() => of(true)),
@@ -117,6 +119,17 @@ describe('TranscendRaidPoolsStore', () => {
     spectator.service.removeDrive(pool, pool.drives[0]);
 
     expect(api.job).not.toHaveBeenCalled();
+  });
+
+  it('runs relayout, assembleWithoutMissing, and destroyPool after confirmation', () => {
+    spectator.service.relayout(pool);
+    expect(api.job).toHaveBeenCalledWith('transcendraid.pool.relayout', ['tank']);
+
+    spectator.service.assembleWithoutMissing(pool);
+    expect(api.job).toHaveBeenCalledWith('transcendraid.pool.assemble', ['tank', { without_missing: true }]);
+
+    spectator.service.destroyPool(pool);
+    expect(api.job).toHaveBeenCalledWith('transcendraid.pool.destroy', ['tank', { confirm: true }]);
   });
 
   it('reports a health check that needs attention in a dialog', () => {

@@ -45,6 +45,8 @@ export enum TranscendRaidMonitorAction {
   AutoReprotected = 'auto_reprotected',
   AlertOnly = 'alert_only',
   RemovalSyncing = 'removal_syncing',
+  RemovalInProgress = 'removal_in_progress',
+  ConversionInProgress = 'conversion_in_progress',
 }
 
 export const transcendRaidMonitorActionLabels = new Map<TranscendRaidMonitorAction, string>([
@@ -52,4 +54,6 @@ export const transcendRaidMonitorActionLabels = new Map<TranscendRaidMonitorActi
   [TranscendRaidMonitorAction.AutoReprotected, T('Health check finished: the pool was re-protected on the surviving drives.')],
   [TranscendRaidMonitorAction.AlertOnly, T('Health check finished: the pool needs attention that the check could not provide.')],
   [TranscendRaidMonitorAction.RemovalSyncing, T('Health check finished: a drive removal is still synchronizing.')],
+  [TranscendRaidMonitorAction.RemovalInProgress, T('Health check finished: a drive removal is in progress.')],
+  [TranscendRaidMonitorAction.ConversionInProgress, T('Health check finished: a redundancy conversion is in progress.')],
 ]);

@@ -49,6 +49,8 @@ import { SystemSecurityConfig } from 'app/interfaces/system-security-config.inte
 import { UpdateParams } from 'app/interfaces/system-update.interface';
 import {
   TranscendRaidAddDisk,
+  TranscendRaidAssembleOptions,
+  TranscendRaidDestroyPool,
   TranscendRaidPool,
   TranscendRaidPoolCreate,
   TranscendRaidRemoveDisk,
@@ -195,8 +197,13 @@ export interface ApiJobDirectory {
 
   // TranscendRAID
   'transcendraid.pool.add_disk': { params: [name: string, params: TranscendRaidAddDisk]; response: TranscendRaidPool };
-  'transcendraid.pool.assemble': { params: [name: string]; response: TranscendRaidPool };
+  'transcendraid.pool.assemble': {
+    params: [name: string, options?: TranscendRaidAssembleOptions];
+    response: TranscendRaidPool;
+  };
   'transcendraid.pool.create': { params: [TranscendRaidPoolCreate]; response: TranscendRaidPool };
+  'transcendraid.pool.destroy': { params: [name: string, params: TranscendRaidDestroyPool]; response: boolean };
+  'transcendraid.pool.relayout': { params: [name: string]; response: TranscendRaidPool };
   'transcendraid.pool.monitor': { params: [name: string]; response: TranscendRaidReport };
   'transcendraid.pool.remove_disk': { params: [name: string, params: TranscendRaidRemoveDisk]; response: TranscendRaidPool };
   'transcendraid.pool.replace_disk': {

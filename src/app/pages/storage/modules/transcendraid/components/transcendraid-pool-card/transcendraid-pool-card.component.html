@@ -58,6 +58,16 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
       >
         {{ 'Run Health Check' | translate }}
       </button>
+      @if (currentPool.mounted && currentPool.relayout_gain > 0) {
+        <button
+          *ixRequiresRoles="requiredRoles"
+          mat-button
+          [ixTest]="[currentPool.name, 'relayout']"
+          (click)="store.relayout(currentPool)"
+        >
+          {{ 'Re-layout Zones' | translate }}
+        </button>
+      }
       @if (!currentPool.mounted) {
         <button
           *ixRequiresRoles="requiredRoles"
@@ -68,7 +78,25 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
         >
           {{ 'Assemble and Mount' | translate }}
         </button>
+        <button
+          *ixRequiresRoles="requiredRoles"
+          mat-button
+          color="warn"
+          [ixTest]="[currentPool.name, 'assemble-without-missing']"
+          (click)="store.assembleWithoutMissing(currentPool)"
+        >
+          {{ 'Assemble Without Missing Drive' | translate }}
+        </button>
       }
+      <button
+        *ixRequiresRoles="requiredRoles"
+        mat-button
+        color="warn"
+        [ixTest]="[currentPool.name, 'destroy']"
+        (click)="store.destroyPool(currentPool)"
+      >
+        {{ 'Destroy Pool' | translate }}
+      </button>
     </div>
 
     @if (currentPool.status_error) {
@@ -84,6 +112,16 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
     @if (currentPool.pending_reclaim) {
       <p class="notice warning">
         {{ 'Released space is being recovered. Re-protect finishes the recovery.' | translate }}
+      </p>
+    }
+    @if (currentPool.scrub_due.length) {
+      <p class="notice warning" [ixTest]="[currentPool.name, 'scrub-due']">
+        {{ 'Zones {zones} require a checksum scrub after an unclean degraded start.' | translate: { zones: currentPool.scrub_due.join(', ') } }}
+      </p>
+    }
+    @if (currentPool.relayout_gain > 0) {
+      <p class="notice info" [ixTest]="[currentPool.name, 'relayout-gain']">
+        {{ 'Re-laying out eligible zones can recover {bytes} of stranded capacity.' | translate: { bytes: (currentPool.relayout_gain | ixFileSize) } }}
       </p>
     }
     @for (alert of alerts(); track alert.uuid) {
