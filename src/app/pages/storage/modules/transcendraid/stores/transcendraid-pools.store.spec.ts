@@ -122,6 +122,8 @@ describe('TranscendRaidPoolsStore', () => {
   });
 
   it('runs relayout, assembleWithoutMissing, and destroyPool after confirmation', () => {
+    // An earlier test leaves the shared confirm mock answering false.
+    (spectator.inject(DialogService).confirm as jest.Mock).mockReturnValue(of(true));
     spectator.service.relayout(pool);
     expect(api.job).toHaveBeenCalledWith('transcendraid.pool.relayout', ['tank']);
 

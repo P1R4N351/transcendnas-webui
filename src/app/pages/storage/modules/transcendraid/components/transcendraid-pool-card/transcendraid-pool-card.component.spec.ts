@@ -124,8 +124,8 @@ describe('TranscendRaidPoolCardComponent', () => {
     spectator.setInput('pool', expandable);
     const store = spectator.inject(TranscendRaidPoolsStore);
 
-    expect(spectator.query('[data-test="tank-scrub-due"]')).toBeTruthy();
-    expect(spectator.query('[data-test="tank-relayout-gain"]')).toBeTruthy();
+    expect(spectator.query('[data-test="text-tank-scrub-due"]')).toBeTruthy();
+    expect(spectator.query('[data-test="text-tank-relayout-gain"]')).toBeTruthy();
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Re-layout Zones' }))).click();
     expect(store.relayout).toHaveBeenCalledWith(expandable);
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Destroy Pool' }))).click();
