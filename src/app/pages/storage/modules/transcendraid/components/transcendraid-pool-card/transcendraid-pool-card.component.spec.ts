@@ -119,7 +119,7 @@ describe('TranscendRaidPoolCardComponent', () => {
     expect(spectator.inject(TranscendRaidPoolsStore).assembleWithoutMissing).toHaveBeenCalledWith(unmounted);
   });
 
-  it('shows scrub_due warning, relayout action when gain > 0, and destroy action', async () => {
+  it('shows scrub_due warning and relayout action when gain > 0, and no destroy action', async () => {
     const expandable = fakeTranscendRaidPool({ scrub_due: [0, 2], relayout_gain: 4096 });
     spectator.setInput('pool', expandable);
     const store = spectator.inject(TranscendRaidPoolsStore);
@@ -128,8 +128,9 @@ describe('TranscendRaidPoolCardComponent', () => {
     expect(spectator.query('[data-test="text-tank-relayout-gain"]')).toBeTruthy();
     await (await loader.getHarness(MatButtonHarness.with({ text: 'Re-layout Zones' }))).click();
     expect(store.relayout).toHaveBeenCalledWith(expandable);
-    await (await loader.getHarness(MatButtonHarness.with({ text: 'Destroy Pool' }))).click();
-    expect(store.destroyPool).toHaveBeenCalledWith(expandable);
+    // No TranscendRAID release has a destroy command yet, so the card does not offer one.
+    expect(await loader.getHarnessOrNull(MatButtonHarness.with({ text: 'Destroy Pool' }))).toBeNull();
+    expect(store.destroyPool).not.toHaveBeenCalled();
   });
 
   it('shows what losing each drive would do', () => {

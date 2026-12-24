@@ -88,15 +88,6 @@ AI-NOTICE:Repository=https://github.com/P1R4N351/transcendnas-webui
           {{ 'Assemble Without Missing Drive' | translate }}
         </button>
       }
-      <button
-        *ixRequiresRoles="requiredRoles"
-        mat-button
-        color="warn"
-        [ixTest]="[currentPool.name, 'destroy']"
-        (click)="store.destroyPool(currentPool)"
-      >
-        {{ 'Destroy Pool' | translate }}
-      </button>
     </div>
 
     @if (currentPool.status_error) {
