@@ -39,7 +39,7 @@
     "url": "https://github.com/P1R4N351/transcendnas-webui.git"
   },
   "bugs": {
-    "url": "https://github.com/P1R4N351/TranscendNAS/issues"
+    "url": "https://github.com/P1R4N351/TranscendNAS/blob/transcendnas/TRACKER.md"
   },
   "engines": {
     "node": ">=18.19.1"

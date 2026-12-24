@@ -59,7 +59,7 @@ describe('FailoverComponent', () => {
     expect(spectator.inject(ApiService).call).toHaveBeenCalledWith('failover.config');
     expect(await form.getValues()).toEqual({
       'Disable Failover': false,
-      'Default TrueNAS controller': true,
+      'Default TranscendNAS controller': true,
       'Network Timeout Before Initiating Failover': '0',
     });
   });
@@ -83,7 +83,7 @@ describe('FailoverComponent', () => {
     const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Sync To Peer' }));
     await saveButton.click();
 
-    const rebootCheckbox = await rootLoader.getHarness(MatCheckboxHarness.with({ label: 'Restart standby TrueNAS controller' }));
+    const rebootCheckbox = await rootLoader.getHarness(MatCheckboxHarness.with({ label: 'Restart standby TranscendNAS controller' }));
     await rebootCheckbox.check();
     const confirmCheckbox = await rootLoader.getHarness(MatCheckboxHarness.with({ label: 'Confirm' }));
     await confirmCheckbox.check();
@@ -113,11 +113,11 @@ describe('FailoverComponent', () => {
     );
   });
 
-  it(`warns when Default TrueNAS controller checkbox is ticked off
+  it(`warns when Default TranscendNAS controller checkbox is ticked off
     and changes Save button to Save And Failover`, async () => {
     await form.fillForm({
       'Disable Failover': true,
-      'Default TrueNAS controller': false,
+      'Default TranscendNAS controller': false,
     });
 
     expect(spectator.inject(DialogService).confirm).toHaveBeenCalledWith(

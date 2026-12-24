@@ -5,7 +5,7 @@ AI-NOTICE:Modification=Fork documentation; upstream notices retained
 
 # TranscendNAS WebUI
 
-The Angular interface for TranscendNAS. See the [project README](https://github.com/P1R4N351/TranscendNAS#readme) for downloads and product documentation, and the [issue tracker](https://github.com/P1R4N351/TranscendNAS/issues) to report a problem.
+The Angular interface for TranscendNAS. See the [project README](https://github.com/P1R4N351/TranscendNAS#readme) for downloads and product documentation, and the [tracker](https://github.com/P1R4N351/TranscendNAS/blob/transcendnas/TRACKER.md) for known problems and open work.
 
 ## Development
 
@@ -32,7 +32,7 @@ Preserve `yarn.lock` when resolving dependency problems. Use the selected build 
 
 ## Translations and contributions
 
-Translation guidance is in [docs/contributing_translations.md](docs/contributing_translations.md). Submit changes to this fork and describe the affected behavior and validation.
+Translation guidance is in [TRANSLATING.md](TRANSLATING.md). Submit changes to this fork and describe the affected behavior and validation.
 
 ## Attribution
 

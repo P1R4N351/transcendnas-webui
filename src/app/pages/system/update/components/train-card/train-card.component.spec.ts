@@ -61,16 +61,18 @@ describe('TrainCardComponent', () => {
   });
 
   it('shows single train name', () => {
-    expect(spectator.query('.single-train-name')).toHaveText('Current Train: some train - Some train description');
+    expect(spectator.query('.single-train-name')?.textContent?.replace(/\s+/g, ' ').trim())
+      .toBe('Current Train: some train - Some train description');
   });
 
   it('shows manual update guidance without an online feed', () => {
     spectator.component.feedConfigured = false;
-    spectator.detectChanges();
+    spectator.detectComponentChanges();
 
     expect(spectator.query('[ixTest="refresh"]')).toBeNull();
     expect(spectator.element.textContent).toContain('Automatic updates are not configured');
-    expect(spectator.query('.single-train-name')).toHaveText('Current Train: TranscendNAS Golden Gate - Some train description');
+    expect(spectator.query('.single-train-name')?.textContent?.replace(/\s+/g, ' ').trim())
+      .toBe('Current Train: TranscendNAS Golden Gate - Some train description');
   });
 
   it('calls "check" when Refresh button is pressed', async () => {
