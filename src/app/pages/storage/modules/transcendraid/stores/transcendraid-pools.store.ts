@@ -218,7 +218,6 @@ export class TranscendRaidPoolsStore {
       });
   }
 
-  // Not offered on the pool card until a pinned TranscendRAID engine has a destroy command.
   destroyPool(pool: TranscendRaidPool): void {
     const params = { pool: pool.name };
     this.dialogService.confirm({
