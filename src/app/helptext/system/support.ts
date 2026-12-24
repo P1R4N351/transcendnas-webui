@@ -31,7 +31,7 @@ export const helptextSystemSupport = {
       placeholder: T('Share your thoughts on our product\'s features, usability, or any suggestions for improvement.'),
       placeholder_additional: T('Any part of TranscendNAS that you like in particular?'),
     },
-    vote_for_new_features: T('Open work and known problems are listed in the <a target="_blank" href="https://github.com/P1R4N351/TranscendNAS/blob/transcendnas/TRACKER.md">TranscendNAS tracker</a>.'),
+    vote_for_new_features: T('You can also vote for new features <a target="_blank" href="https://github.com/P1R4N351/TranscendNAS/issues">in the TranscendNAS issue tracker.</a>'),
   },
 
   token: {

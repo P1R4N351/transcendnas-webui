@@ -2707,7 +2707,7 @@
   "You are about to delete the target \"{name}\". You may also choose to delete all extents associated with this target. Note the volumes will not be deleted with the extents.": "",
   "You are using an insecure connection. Switch to HTTPS for secure access.": "",
   "You can alleviate rate limiting issues by signing in with Docker Hub.": "",
-  "Open work and known problems are listed in the <a target=\"_blank\" href=\"https://github.com/P1R4N351/TranscendNAS/blob/transcendnas/TRACKER.md\">TranscendNAS tracker</a>.": "",
+  "You can also vote for new features <a target=\"_blank\" href=\"https://github.com/P1R4N351/TranscendNAS/issues\">in the TranscendNAS issue tracker.</a>": "",
   "You can only lock a dataset if it was encrypted with a passphrase": "",
   "You can select multiple items with the Ctrl and Shift keys.": "",
   "You have unsaved changes. Are you sure you want to close?": "",
