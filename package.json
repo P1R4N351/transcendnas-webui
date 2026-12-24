@@ -2,9 +2,9 @@
   "name": "truenas-webui",
   "version": "1.2.0",
   "license": "GPLv3",
-  "description": "TrueNAS WebUI",
+  "description": "TranscendNAS WebUI",
   "type": "module",
-  "homepage": "https://github.com/truenas/webui/",
+  "homepage": "https://github.com/P1R4N351/transcendnas-webui",
   "scripts": {
     "prebuild": "yarn icons",
     "prestart": "yarn icons",
@@ -36,10 +36,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/truenas/webui.git"
+    "url": "https://github.com/P1R4N351/transcendnas-webui.git"
   },
   "bugs": {
-    "url": "https://jira.ixsystems.com"
+    "url": "https://github.com/P1R4N351/TranscendNAS/issues"
   },
   "engines": {
     "node": ">=18.19.1"

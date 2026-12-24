@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
@@ -84,8 +88,8 @@ export class CloudBackupFormComponent implements OnInit {
 
   get title(): string {
     return this.isNew
-      ? this.translate.instant('Add TrueCloud Backup Task')
-      : this.translate.instant('Edit TrueCloud Backup Task');
+      ? this.translate.instant('Add Cloud Backup Task')
+      : this.translate.instant('Edit Cloud Backup Task');
   }
 
   protected readonly newBucketOption = {

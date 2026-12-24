@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextInitShutdown = {
@@ -11,7 +15,7 @@ export const helptextInitShutdown = {
   ini_when_tooltip: T('Select when the command or script runs:<br>\
      <i>Pre Init</i> is early in the boot process, after mounting\
      filesystems and starting networking.<br> <i>Post Init</i> is at the\
-     end of the boot process, before TranscendNAS services start.<br>\
+     end of the boot process, before system services start.<br>\
      <i>Shutdown</i> is during the system power off process.'),
   ini_enabled_tooltip: T('Enable this task. Unset to disable the task\
      without deleting it.'),

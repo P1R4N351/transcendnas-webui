@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
@@ -130,7 +134,7 @@ export class SshConnectionFormComponent implements OnInit {
       label: this.translate.instant('Manual'),
       value: SshConnectionsSetupMethod.Manual,
     }, {
-      label: this.translate.instant('Semi-automatic (TrueNAS only)'),
+      label: this.translate.instant('Semi-automatic (compatible peer)'),
       value: SshConnectionsSetupMethod.SemiAutomatic,
     },
   ]);

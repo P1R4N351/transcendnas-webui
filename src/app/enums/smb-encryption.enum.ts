@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export enum SmbEncryption {
@@ -8,7 +12,7 @@ export enum SmbEncryption {
 }
 
 export const smbEncryptionLabels = new Map<SmbEncryption, string>([
-  [SmbEncryption.Default, T('Default – follow upstream / TrueNAS default')],
+  [SmbEncryption.Default, T('Default – use the system SMB encryption setting')],
   [SmbEncryption.Negotiate, T('Negotiate – only encrypt transport if explicitly requested by the SMB client')],
   [SmbEncryption.Desired, T('Desired – encrypt transport if supported by client during session negotiation')],
   [SmbEncryption.Required, T('Required – always encrypt transport (rejecting access if client does not support encryption – incompatible with SMB1 server enable_smb1)')],

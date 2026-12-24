@@ -1,118 +1,41 @@
-<p align="center">
- <a href="https://discord.gg/Q3St5fPETd"><img alt="Join Discord" src="https://badgen.net/discord/members/Q3St5fPETd/?icon=discord&label=Join%20the%20TrueNAS%20Community" /></a>
- <a href="https://www.truenas.com/community/"><img alt="Join Forums" src="https://badgen.net/badge/Forums/Post%20Now//purple" /></a>
- <a href="https://ixsystems.atlassian.net/browse/NAS/"><img alt="File Issue" src="https://badgen.net/badge/Jira/File%20Issue//red?icon=jira" /></a>
-</p>
+<!-- AI-NOTICE:Schema-Version=0.1
+AI-NOTICE:Project=genasis
+AI-NOTICE:Modification=Fork documentation; upstream notices retained
+-->
 
-TrueNAS WebUI
-================
-[![Latest Docker Image - master](https://github.com/truenas/webui/actions/workflows/docker_latest.yml/badge.svg)](https://github.com/truenas/webui/actions/workflows/docker_latest.yml)
+# TranscendNAS WebUI
 
+The Angular interface for TranscendNAS. See the [project README](https://github.com/P1R4N351/TranscendNAS#readme) for downloads and product documentation, and the [issue tracker](https://github.com/P1R4N351/TranscendNAS/issues) to report a problem.
 
-This is the project for the Angular.io WebUI for TrueNAS CORE & TrueNAS SCALE.
+## Development
 
-# Testing Images
-
-You can download and test running the latest version of the TrueNAS WebUI anytime using pre-built docker images.
-
-Images only require the environment variable TNIP to be set to the IP or Hostname of your local TrueNAS instance.
-
-Example:
+Use Node.js satisfying `package.json` and Yarn 1.22 or later. Use a disposable TranscendNAS instance for development.
 
 ```sh
-$ docker container run -it -e TNIP=192.168.0.30 -p 8080:80 ixsystems/truenas-webui:latest
-```
-
-This would allow you to access the running WebUI on http://localhost:8080
-
-NOTE: Pull requests are also generated as Docker images and can be used for testing by replacing the ":latest" tag with the pull-request ID. I.E. "ixsystems/truenas-webui:5010"
-
-# Development requirements
-
-  - yarn >= 1.22
-  - Node.js >= 18.19.1
-  - Running TrueNAS CORE or TrueNAS SCALE Nightly Machine (VM is fine)
-
-
-# Getting started
-
-Have a system with yarn.
-
-Checkout TrueNAS git repository:
-
-```sh
-$ git clone https://github.com/truenas/webui.git
-$ cd webui
-```
-
-Install yarn packages:
-
-```sh
-$ yarn install
-```
-
-Generate an environment file
-
-```sh
-$ yarn check-env
-```
-
-Configure the remote TrueNAS system you'd like to connect to.
-(if your ip address changes later you may repeat this step)
-
-```sh
-$ yarn ui remote -i <ip address or FQDN of the server where TrueNAS is running>
-```
-NOTE: It is highly recommended to create an alias in your shell of choice to 'ui' to minimize typing
-If this script gives a typescript error in the console, please see the section above on generating an environment file
-
-zsh example: `alias ui='yarn run --silent ui`
-
-## Starting the Application
-
-To start run
-
-```sh
+git clone https://github.com/P1R4N351/transcendnas-webui.git
+cd transcendnas-webui
+yarn install --frozen-lockfile
+yarn check-env
+yarn ui remote -i <server-address>
 yarn start
 ```
 
-This runs a local webserver with the new WebUI, by default at http://localhost:4200.
-If this webserver is kept running, changes to the project will be rebuilt incrementally.
+The development server listens on port 4200. The appliance build recipe selects the source revision and toolchain used for releases.
 
-To run the production build, run
+To compile the production interface:
 
 ```sh
 yarn run build:prod:aot
 ```
 
-Getting errors about missing packages?
+Preserve `yarn.lock` when resolving dependency problems. Use the selected build recipe for a complete appliance image.
 
-```sh
-yarn install
-```
+## Translations and contributions
 
-Getting permission errors or Failed messages when trying to run `yarn start`?
+Translation guidance is in [docs/contributing_translations.md](docs/contributing_translations.md). Submit changes to this fork and describe the affected behavior and validation.
 
-From the webui repo
+## Attribution
 
-```sh
-rm -rf node_modules (may need root)
-rm yarn.lock
-yarn cache clean --force
-yarn install
-```
+This interface is the [geNASis WebUI](https://github.com/pi0n00r/truenas-webui) with TranscendRAID pages added; geNASis derives from the upstream TrueNAS WebUI. TranscendNAS is not affiliated with, endorsed by, or supported by iXsystems, the TrueNAS project, or geNASis. Original copyright and licence notices remain applicable to their respective work.
 
-This should bring the yarn environment back to a usable state.
-
-# Translating UI
-
-See the [TRANSLATING.md](https://github.com/truenas/webui/blob/master/docs/contributing_translations.md) for more information on how to translate the UI.
-
-# Contributing
-
-Learn how you can contribute to our project and help us maintain it [on our Contribution guide](https://github.com/truenas/webui/blob/master/CONTRIBUTING.md).
-
-# Stock Images
-
-Stock images used on the dashboard UI are courtesy of Pixabay.com and are subject to the Simplified Pixabay License.
-Full license details can be found at https://pixabay.com/service/license/.
+Stock images retained from upstream are courtesy of Pixabay.com and subject to the [Pixabay licence](https://pixabay.com/service/license/).

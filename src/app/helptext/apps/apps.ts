@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextApps = {
@@ -18,7 +24,7 @@ export const helptextApps = {
     not_running: T('Applications are not running'),
     no_search_result: T('No Search Results.'),
     no_installed: T('No Applications Installed'),
-    no_installed_message: T('Applications you install will automatically appear here. Click below and browse the TrueNAS catalog to get started.'),
+    no_installed_message: T('Applications you install will automatically appear here. Click below and browse the application catalog to get started.'),
   },
 
   dockerRegistries: {
@@ -205,7 +211,7 @@ export const helptextApps = {
     btnMsg: T('Continue'),
     cancelMessage: T('Cancel'),
     title: T('Warning'),
-    message: T(`iXsystems does not audit or otherwise validate the contents of third-party applications catalogs. \
+    message: T(`TranscendNAS does not audit or otherwise validate the contents of third-party application catalogs. \
     It is incumbent on the user to verify that the new catalog is from a trusted source and that the third-party \
     properly audits its chart contents. Failure to exercise due diligence may expose the user and their data to \
     some or all of the following:<br/>\

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { createServiceFactory, SpectatorService } from '@ngneat/spectator/jest';
 import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -73,8 +77,8 @@ describe('GlobalSearchSectionsProvider', () => {
     const results = spectator.service.getHelpSectionResults(searchTerm, appVersion);
 
     expect(results).toEqual([{
-      hierarchy: ['Search Documentation for «{value}»'],
-      targetHref: 'https://www.truenas.com/docs/scale/24.10/search/?query=feature',
+      hierarchy: ['Search TranscendNAS source for «{value}»'],
+      targetHref: 'https://github.com/search?q=repo%3AP1R4N351%2FTranscendNAS%20feature&type=code',
       section: GlobalSearchSection.Help,
     }]);
   });
@@ -84,8 +88,8 @@ describe('GlobalSearchSectionsProvider', () => {
     const results = spectator.service.getHelpSectionResults(searchTerm);
 
     expect(results).toEqual([{
-      hierarchy: ['Search Documentation for «{value}»'],
-      targetHref: 'https://www.truenas.com/docs/search/?query=test',
+      hierarchy: ['Search TranscendNAS source for «{value}»'],
+      targetHref: 'https://github.com/search?q=repo%3AP1R4N351%2FTranscendNAS%20test&type=code',
       section: GlobalSearchSection.Help,
     }]);
   });
@@ -96,7 +100,7 @@ describe('GlobalSearchSectionsProvider', () => {
 
     expect(results).toEqual([{
       hierarchy: ['Go to Documentation'],
-      targetHref: 'https://www.truenas.com/docs/search',
+      targetHref: 'https://github.com/P1R4N351/TranscendNAS#readme',
       section: GlobalSearchSection.Help,
     }]);
   });

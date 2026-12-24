@@ -1,11 +1,14 @@
 #!/bin/sh
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Modification=Product wording; upstream notices retained
 
 if [ -z "$TNIP" ] ; then
-	echo "Error, need to supply -e TNIP=<IP of TrueNAS>"
+	echo "Error, need to supply -e TNIP=<IP of TranscendNAS>"
 	exit 1
 fi
 
-# Set proper hostname for passthrough to TrueNAS Middleware
+# Set proper hostname for passthrough to TranscendNAS Middleware
 sed -i'' "s|%%HOSTNAME%%|${TNIP}|g" /etc/nginx/tn-nginx.conf
 
 # Set timestamp for the version string to force a webui cache invalidation

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -177,9 +181,9 @@ describe('SshConnectionFormComponent', () => {
       await form.fillForm(
         {
           Name: 'Update',
-          'Setup Method': 'Semi-automatic (TrueNAS only)',
+          'Setup Method': 'Semi-automatic (compatible peer)',
 
-          'TrueNAS URL': '10.11.12.13',
+          'Remote peer URL': '10.11.12.13',
           Username: 'john',
           'Admin Username': 'admin',
           'Admin Password': '12345678',
@@ -238,7 +242,7 @@ describe('SshConnectionFormComponent', () => {
     it('allows new primary key to be generated when creating a new connection', async () => {
       await form.fillForm({
         Name: 'Test',
-        'TrueNAS URL': 'truenas.com',
+        'Remote peer URL': 'truenas.com',
         'Admin Password': '123456',
         'Private Key': 'Generate New',
       });

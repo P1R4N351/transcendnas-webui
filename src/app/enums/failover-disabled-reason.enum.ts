@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export enum FailoverDisabledReason {
@@ -34,13 +40,13 @@ export const failoverAllowedReasons = [
 export const failoverDisabledReasonLabels = new Map<FailoverDisabledReason, string>([
   [FailoverDisabledReason.NoVolume, T('No pools are configured.')],
   [FailoverDisabledReason.NoVip, T('No interfaces configured with Virtual IP.')],
-  [FailoverDisabledReason.NoSystemReady, T('Other TrueNAS controller has not finished booting.')],
-  [FailoverDisabledReason.NoPong, T('Other TrueNAS controller cannot be reached.')],
+  [FailoverDisabledReason.NoSystemReady, T('Other TranscendNAS controller has not finished booting.')],
+  [FailoverDisabledReason.NoPong, T('Other TranscendNAS controller cannot be reached.')],
   [FailoverDisabledReason.NoFailover, T('Failover is administratively disabled.')],
-  [FailoverDisabledReason.NoLicense, T('Other TrueNAS controller has no license.')],
+  [FailoverDisabledReason.NoLicense, T('Other TranscendNAS controller has no license.')],
   [FailoverDisabledReason.DisagreeVip, T('Nodes Virtual IP states do not agree.')],
-  [FailoverDisabledReason.MismatchDisks, T('The TrueNAS controllers do not have the same quantity of disks.')],
-  [FailoverDisabledReason.MismatchVersions, T('TrueNAS software versions do not match between storage controllers.')],
+  [FailoverDisabledReason.MismatchDisks, T('The TranscendNAS controllers do not have the same quantity of disks.')],
+  [FailoverDisabledReason.MismatchVersions, T('TranscendNAS software versions do not match between storage controllers.')],
   [FailoverDisabledReason.MismatchNics, T('Network interfaces do not match between storage controllers.')],
   [FailoverDisabledReason.NoCriticalInterfaces, T('No network interfaces are marked critical for failover.')],
   [FailoverDisabledReason.NoFenced, T('Fenced is not running.')],

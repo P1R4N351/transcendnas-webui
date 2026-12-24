@@ -88,7 +88,7 @@ describe('FileTicketLicensedFormComponent', () => {
     const button = await loader.getHarness(MatButtonHarness.with({ text: 'User Guide' }));
     await button.click();
 
-    expect(window.open).toHaveBeenCalledWith('https://www.truenas.com/docs/hub/');
+    expect(window.open).toHaveBeenCalledWith('https://github.com/P1R4N351/TranscendNAS#readme');
   });
 
   it('opens license information when Licenses is pressed', async () => {

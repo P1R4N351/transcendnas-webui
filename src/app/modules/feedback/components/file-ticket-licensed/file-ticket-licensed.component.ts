@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import {
   ChangeDetectionStrategy,
   Component, Inject, input, output,
@@ -125,7 +129,7 @@ export class FileTicketLicensedComponent {
   }
 
   onUserGuidePressed(): void {
-    this.window.open('https://www.truenas.com/docs/hub/');
+    this.window.open('https://github.com/P1R4N351/TranscendNAS#readme');
   }
 
   onEulaPressed(): void {

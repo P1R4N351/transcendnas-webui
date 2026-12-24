@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
 } from '@angular/core';
@@ -341,9 +347,9 @@ export class InterfaceFormComponent implements OnInit {
         if (isHaLicensed) {
           if (failoverNode === 'A') {
             this.ipLabelSuffix = ' ' + this.translate.instant('(This Controller)');
-            this.failoverLabelSuffix = ' ' + this.translate.instant('(TrueNAS Controller 2)');
+            this.failoverLabelSuffix = ' ' + this.translate.instant('(TranscendNAS controller 2)');
           } else if (failoverNode === 'B') {
-            this.ipLabelSuffix = ' ' + this.translate.instant('(TrueNAS Controller 1)');
+            this.ipLabelSuffix = ' ' + this.translate.instant('(TranscendNAS controller 1)');
             this.failoverLabelSuffix = ' ' + this.translate.instant('(This Controller)');
           }
         }

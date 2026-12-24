@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextInterfacesForm = {
@@ -21,7 +25,7 @@ export const helptextInterfacesForm = {
   int_ipv6auto_tooltip: T('Set to automatically configure the IPv6. Only one interface can be configured this way.'),
   enable_learning_tooltip: T('Toggle off to defer interface learning until runtime, preventing premature state transitions and potential issues during system startup.'),
   alias_address_tooltip: T('Define an alias for the interface \
- on this TrueNAS controller. The alias can be an IPv4 or IPv6 \
+ on this TranscendNAS controller. The alias can be an IPv4 or IPv6 \
  address.'),
   bridge_members_tooltip: T('Network interfaces to include in the bridge.'),
   bridge_stp_tooltip: T('Enable/Disable STP on the bridge interfaces configurable.'),
@@ -40,9 +44,9 @@ export const helptextInterfacesForm = {
  segment of the network. Configuring multiple Virtual IP addresses \
  requires a separate VHID for each address.'),
   failover_alias_address_tooltip: T('Alias for the identical interface \
- on the other TrueNAS controller. The alias can be an IPv4 or IPv6 address.'),
+ on the other TranscendNAS controller. The alias can be an IPv4 or IPv6 address.'),
   failover_virtual_alias_address_tooltip: T('Define an alias that can \
- connect to the interface on either TrueNAS controller. This address \
+ connect to the interface on either TranscendNAS controller. This address \
  remains active if a Controller failover occurs.'),
   vlan_pint_tooltip: T('Select the VLAN Parent Interface. Usually an Ethernet\
  card connected to a switch port configured for the VLAN. New link\

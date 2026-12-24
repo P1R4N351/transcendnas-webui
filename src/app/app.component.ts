@@ -39,14 +39,14 @@ export class AppComponent implements OnInit {
     });
     this.title.setTitle('TranscendNAS - ' + this.window.location.hostname);
 
-    this.setFavicon(this.window.matchMedia('(prefers-color-scheme: dark)').matches);
+    this.setFavicon();
 
     if (this.detectBrowser.matchesBrowser('Safari')) {
       document.body.className += ' safari-platform';
     }
 
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-      this.setFavicon(event.matches);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      this.setFavicon();
     });
 
     this.router.events.pipe(untilDestroyed(this)).subscribe((event) => {
@@ -65,11 +65,8 @@ export class AppComponent implements OnInit {
     this.setupScrollToTopOnNavigation();
   }
 
-  private setFavicon(isDarkMode: boolean): void {
-    let path = 'assets/images/truenas_favicon.png';
-    if (isDarkMode) {
-      path = 'assets/images/truenas_ondark_favicon.png';
-    }
+  private setFavicon(): void {
+    const path = 'assets/images/transcendnas-icon.png';
 
     const existingLinkElement = document.querySelector('link[rel=icon]');
 

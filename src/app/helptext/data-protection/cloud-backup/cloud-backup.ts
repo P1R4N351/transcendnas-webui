@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextCloudBackup = {
@@ -18,7 +22,7 @@ export const helptextCloudBackup = {
   bucket_tooltip: T('Select the bucket to store the backup data.'),
 
   enabled_placeholder: T('Enabled'),
-  enabled_tooltip: T('Enable this TrueCloud Backup Task. Unset to disable this TrueCloud\
+  enabled_tooltip: T('Enable this Cloud Backup Task. Unset to disable this Cloud\
  Backup Task without deleting it.'),
 
   bucket_input_placeholder: T('New Bucket Name'),
@@ -28,7 +32,7 @@ export const helptextCloudBackup = {
   folder_tooltip: T('Select the folder to store the backup data.'),
 
   name_placeholder: T('Name'),
-  name_tooltip: T('Enter a name of the TrueCloud Backup Task.'),
+  name_tooltip: T('Enter a name of the Cloud Backup Task.'),
 
   pre_script_placeholder: T('Pre-script'),
   pre_script_tooltip: T('Script to execute before running sync.'),

@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { MatDialog } from '@angular/material/dialog';
@@ -78,7 +82,7 @@ describe('UserMenuComponent', () => {
       const guide = await menu.getItems({ text: /Guide$/ });
       const guideElement = await guide[0].host();
 
-      expect(await guideElement.getAttribute('href')).toBe('https://www.truenas.com/docs/');
+      expect(await guideElement.getAttribute('href')).toBe('https://github.com/P1R4N351/TranscendNAS#readme');
       expect(await guideElement.getAttribute('target')).toBe('_blank');
     });
 

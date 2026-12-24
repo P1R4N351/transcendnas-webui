@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextDatasetForm = {
@@ -114,7 +120,7 @@ export const helptextDatasetForm = {
     apps: T('Dataset for use by an application. If you plan to deploy container applications,\
  the system automatically creates the ix-apps dataset but this is not used for application data storage.'),
     smb_description: T('By clicking the share creation checkbox below, a new share will be created on form submission with the default\
- share settings Additionally, local TranscendNAS users will have access to the resulting share and some more configuration options will be available.'),
+ share settings Additionally, local users will have access to the resulting share and some more configuration options will be available.'),
   },
 
   dataset_form_encryption: {

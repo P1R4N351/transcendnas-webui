@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { Validators } from '@angular/forms';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
@@ -132,9 +138,9 @@ export const helptextSharingIscsi = {
   globalconf_tooltip_alua: T('Do not enable ALUA on TranscendNAS unless it is also supported \
     by and enabled on the client computers. ALUA only works when enabled \
     on both the client and server.'),
-  globalconf_tooltip_iser: T('Activates iSCSI Extensions for RDMA (iSER) in TrueNAS, enabling\
+  globalconf_tooltip_iser: T('Activates iSCSI Extensions for RDMA (iSER) in TranscendNAS, enabling\
  the iSCSI protocol to directly transfer data into and out of SCSI memory buffers for improved\
- performance. Enabling is limited to TrueNAS Enterprise-licensed systems and requires the system\
+ performance. Enabling is available on systems with compatible hardware and requires the system\
  and network environment have Remote Direct Memory Access (RDMA)-capable hardware.'),
 
   fieldset_extent_basic: T('Basic Info'),

@@ -170,7 +170,6 @@ import {
   KeychainSshCredentials,
   SshKeyPair,
 } from 'app/interfaces/keychain-credential.interface';
-import { KmipConfig } from 'app/interfaces/kmip-config.interface';
 import { LdapConfig } from 'app/interfaces/ldap-config.interface';
 import { MailConfig, MailConfigUpdate } from 'app/interfaces/mail-config.interface';
 import {
@@ -631,12 +630,6 @@ export interface ApiCallDirectory {
   'keychaincredential.remote_ssh_host_key_scan': { params: [RemoteSshScanParams]; response: string };
   'keychaincredential.setup_ssh_connection': { params: [SshConnectionSetup]; response: KeychainSshCredentials };
   'keychaincredential.update': { params: [id: number, credential: KeychainCredentialUpdate]; response: KeychainCredential };
-
-  // KMIP
-  'kmip.clear_sync_pending_keys': { params: void; response: void };
-  'kmip.config': { params: void; response: KmipConfig };
-  'kmip.kmip_sync_pending': { params: void; response: boolean };
-  'kmip.sync_keys': { params: void; response: void };
 
   // Docker
   'docker.config': { params: void; response: DockerConfig };

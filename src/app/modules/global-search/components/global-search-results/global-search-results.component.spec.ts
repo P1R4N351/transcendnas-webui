@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { mockProvider, createComponentFactory, Spectator } from '@ngneat/spectator/jest';
@@ -14,7 +18,7 @@ import { GlobalSearchResultsComponent } from './global-search-results.component'
 const mockedHelpElement = {
   hierarchy: ['Help Section Item'],
   section: GlobalSearchSection.Help,
-  targetHref: 'https://www.truenas.com/docs/scale/24.10/search/?query=test',
+  targetHref: 'https://github.com/search?q=repo%3AP1R4N351%2FTranscendNAS%20test&type=code',
 };
 
 const mockedUiElement = {

@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=geNASis
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -16,7 +19,7 @@ import { ExplorerNodeType } from 'app/enums/explorer-type.enum';
 import { mntPath } from 'app/enums/mnt-path.enum';
 import { Role } from 'app/enums/role.enum';
 import { mapToOptions } from 'app/helpers/options.helper';
-import { helptextTruecloudBackup } from 'app/helptext/data-protection/truecloud-backup/cloudsync';
+import { helptextCloudBackupRestore } from 'app/helptext/data-protection/cloud-backup/restore';
 import {
   CloudBackup,
   CloudBackupRestoreParams,
@@ -68,7 +71,7 @@ import { FilesystemService } from 'app/services/filesystem.service';
 export class CloudBackupRestoreFromSnapshotFormComponent implements OnInit {
   protected readonly requiredRoles = [Role.CloudBackupWrite];
   readonly mntPath = mntPath;
-  readonly helptext = helptextTruecloudBackup;
+  readonly helptext = helptextCloudBackupRestore;
 
   protected data: { backup: CloudBackup; snapshot: CloudBackupSnapshot };
 

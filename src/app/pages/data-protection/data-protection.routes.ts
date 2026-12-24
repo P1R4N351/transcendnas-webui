@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { Routes } from '@angular/router';
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { AllCloudBackupsComponent } from 'app/pages/data-protection/cloud-backup/all-cloud-backups/all-cloud-backups.component';
@@ -118,7 +122,7 @@ export const dataProtectionRoutes: Routes = [{
     {
       path: 'cloud-backup',
       data: {
-        title: T('TrueCloud Backup Tasks'),
+        title: T('Cloud Backup Tasks'),
         breadcrumb: null,
       },
       component: AllCloudBackupsComponent,

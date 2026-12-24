@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit,
@@ -55,6 +60,7 @@ import { SystemGeneralService } from 'app/services/system-general.service';
 export class TrainCardComponent implements OnInit {
   isUpdateRunning = false;
   checkable = false;
+  feedConfigured = false;
   singleDescription: string;
   trains: Option[] = [];
 
@@ -97,6 +103,7 @@ export class TrainCardComponent implements OnInit {
     ]).pipe(untilDestroyed(this)).subscribe({
       next: ([isAutoDownloadOn, trains]) => {
         this.form.controls.auto_check.patchValue(isAutoDownloadOn);
+        this.feedConfigured = trains.feed_configured === true;
         this.checkable = true;
         this.cdr.markForCheck();
         this.trainService.fullTrainList$.next(trains.trains);
@@ -104,7 +111,7 @@ export class TrainCardComponent implements OnInit {
         this.trainService.trainValue$.next(trains.selected || '');
         this.trainService.selectedTrain$.next(trains.selected);
 
-        if (isAutoDownloadOn) {
+        if (isAutoDownloadOn && this.feedConfigured) {
           this.trainService.check();
         }
 
@@ -153,7 +160,9 @@ export class TrainCardComponent implements OnInit {
         filterAsync(() => this.authService.hasRole(Role.SystemUpdateWrite)),
         untilDestroyed(this),
       ).subscribe(() => {
-        this.trainService.toggleAutoCheck(this.form.controls.auto_check.value);
+        if (this.feedConfigured) {
+          this.trainService.toggleAutoCheck(this.form.controls.auto_check.value);
+        }
       });
     }
   }

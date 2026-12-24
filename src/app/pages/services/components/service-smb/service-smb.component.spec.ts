@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { HarnessLoader } from '@angular/cdk/testing';
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -211,7 +215,7 @@ describe('ServiceSmbComponent', () => {
       'Administrators Group': 'test-group',
       'File Mask': '0666',
       'Directory Mask': '0777',
-      'Transport Encryption Behavior': 'Default – follow upstream / TrueNAS default',
+      'Transport Encryption Behavior': 'Default – use the system SMB encryption setting',
     });
 
     const saveButton = await loader.getHarness(MatButtonHarness.with({ text: 'Save' }));

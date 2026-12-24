@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { A11yModule } from '@angular/cdk/a11y';
 import { fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -102,9 +106,9 @@ describe('GlobalSearchComponent', () => {
     expect(spectator.component.searchResults).toEqual([
       { hierarchy: ['Filtered Result 1'], requiredRoles: [Role.FullAdmin] },
       {
-        hierarchy: ['Search Documentation for «{value}»'],
+        hierarchy: ['Search TranscendNAS source for «{value}»'],
         section: GlobalSearchSection.Help,
-        targetHref: 'https://www.truenas.com/docs/scale/24.10/search/?query=Filtered',
+        targetHref: 'https://github.com/search?q=repo%3AP1R4N351%2FTranscendNAS%20Filtered&type=code',
       },
     ]);
 
@@ -131,9 +135,9 @@ describe('GlobalSearchComponent', () => {
 
       expect(spectator.component.searchResults).toEqual([
         {
-          hierarchy: ['Search Documentation for «{value}»'],
+          hierarchy: ['Search TranscendNAS source for «{value}»'],
           section: GlobalSearchSection.Help,
-          targetHref: 'https://www.truenas.com/docs/scale/24.10/search/?query=Unknown',
+          targetHref: 'https://github.com/search?q=repo%3AP1R4N351%2FTranscendNAS%20Unknown&type=code',
         },
       ]);
       expect(spectator.component.searchResults).toHaveLength(1);

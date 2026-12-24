@@ -61,7 +61,7 @@ export const helptextSystemGeneral = {
     label: T('HTTPS Protocols'),
     tooltip: T('Cryptographic protocols for securing client/server connections. Select which\
  <a href="https://en.wikipedia.org/wiki/Transport_Layer_Security" target="_blank">Transport Layer Security (TLS)</a>\
- versions TranscendNAS can use for connection security.'),
+ versions this system can use for connection security.'),
   },
 
   ui_httpsredirect: {
@@ -83,7 +83,7 @@ export const helptextSystemGeneral = {
     tooltip: T('Select a language from the drop-down menu.'),
     hint: T('Languages other than <i>English</i> are provided by \
      the community and may be incomplete. \
-     <a href="https://github.com/truenas/webui/blob/master/docs/contributing_translations.md" target="_blank">Learn how to contribute.</a>'),
+     <a href="https://github.com/P1R4N351/transcendnas-webui/blob/transcendnas/docs/contributing_translations.md" target="_blank">Learn how to contribute.</a>'),
   },
 
   stg_kbdmap: {

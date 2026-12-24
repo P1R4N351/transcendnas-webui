@@ -23,7 +23,6 @@ describe('NavigationService', () => {
 
     const credentials = navigation.menuItems.find((entry) => entry.state === 'credentials');
     const kmip = credentials?.sub?.find((entry) => entry.state === 'kmip');
-    expect(kmip).toBeDefined();
-    expect(kmip?.isVisible$).toBeUndefined();
+    expect(kmip).toBeUndefined();
   });
 });

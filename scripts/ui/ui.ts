@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Modification=Product wording; upstream notices retained
 import { Command } from 'commander';
 import figlet from 'figlet';
 import { mockEnclosureCommand } from './commands/mock-enclosure.command';
@@ -10,12 +13,12 @@ import { updateEnvironment } from './utils/save-environment';
 * Nice Header
 * */
 function banner(): string {
-  return figlet.textSync('TrueNAS WebUI');
+  return figlet.textSync('TranscendNAS WebUI');
 }
 
 const program: Command = new Command()
   .name('ui')
-  .description('TrueNAS webui setup utility')
+  .description('TranscendNAS webui setup utility')
   .usage('(Call from root directory of repo via yarn)')
   .addHelpText('before', banner());
 

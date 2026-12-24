@@ -1,3 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
+
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSharingSmb = {
@@ -99,7 +105,7 @@ export const helptextSharingSmb = {
  Windows Server version 1903. Additional client-side configuration is \
  required to provide guest access to these clients.<br><br> \
  <i>MacOS clients:</i> Attempting to connect as a user that does not \
- exist in TranscendNAS <i>does not</i> automatically connect as the guest \
+ exist on this system <i>does not</i> automatically connect as the guest \
  account. The <b>Connect As:</b> <i>Guest</i> option must be \
  specifically chosen in MacOS to log in as the guest account. See the \
  <a href="https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/" target="_blank">Apple documentation</a> \

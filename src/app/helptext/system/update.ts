@@ -1,3 +1,8 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
 export const helptextSystemUpdate = {
@@ -14,7 +19,7 @@ export const helptextSystemUpdate = {
       'The file used to manually update the system. Browse to\
  the update file stored on the system logged into the\
  web interface to upload and apply. Update file names\
- end with <i>-manual-update-unsigned.tar</i>',
+ end with <i>.update</i>',
     ),
   },
 
@@ -36,9 +41,7 @@ export const helptextSystemUpdate = {
   continueDialogTitle: T('Warning'),
   continueDialogAction: T('Continue with the upgrade'),
 
-  clickForInformationLink: T('Click for information on\
-    <a href="https://www.truenas.com/docs/truenasupgrades/" target="_blank">TrueNAS SCALE Migration, Nightly trains\
-    and other upgrade options.</a>'),
+  clickForInformationLink: T('See the <a href="https://github.com/P1R4N351/TranscendNAS/releases" target="_blank">TranscendNAS releases</a> for manual update files and notes.'),
 
   ha_update: {
     complete_title: T('Complete the Upgrade'),
@@ -49,7 +52,7 @@ export const helptextSystemUpdate = {
 
   non_ha_download_msg: T('Continue with download?'),
   ha_download_msg: T('Upgrades both controllers. Files are downloaded to the Active Controller\
- and then transferred to the Standby Controller. The upgrade process starts concurrently on both TrueNAS Controllers.\
+ and then transferred to the Standby Controller. The upgrade process starts concurrently on both controllers.\
  Continue with download?'),
   non_ha_confirm_msg: T('Apply updates and restart system after downloading.'),
   ha_confirm_msg: T('Check the box for full upgrade. Leave unchecked to download only.'),

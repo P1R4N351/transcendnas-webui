@@ -1,3 +1,6 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=geNASis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { AlertClassName } from 'app/enums/alert-class-name.enum';
 import { AlertLink } from 'app/modules/alerts/services/alert-link.interface';
@@ -5,7 +8,6 @@ import { installedAppsElements } from 'app/pages/apps/components/installed-apps/
 import {
   certificateListElements,
 } from 'app/pages/credentials/certificates-dash/certificate-list/certificate-list.elements';
-import { kmipElements } from 'app/pages/credentials/kmip/kmip.elements';
 import { userApiKeysElements } from 'app/pages/credentials/users/user-api-keys/user-api-keys.elements';
 import { dataProtectionDashboardElements } from 'app/pages/data-protection/data-protection-dashboard.elements';
 import {
@@ -139,18 +141,6 @@ export const supportedLinks: SupportedLink[] = [
       route: servicesElements.anchorRouterLink,
     },
     classes: [AlertClassName.Smartd],
-  },
-  {
-    link: {
-      label: T('Go to KMIP'),
-      route: kmipElements.anchorRouterLink,
-    },
-    classes: [
-      AlertClassName.KmipConnectionFailed,
-      AlertClassName.KmipSedGlobalPasswordSyncFailure,
-      AlertClassName.KmipSedDisksSyncFailure,
-      AlertClassName.KmipZfsDatasetsSyncFailure,
-    ],
   },
   {
     link: {

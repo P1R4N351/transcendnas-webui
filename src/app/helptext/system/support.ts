@@ -10,10 +10,7 @@ import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 export const helptextSystemSupport = {
   proactive: {
     title: T('Proactive Support'),
-    instructions: T('Silver / Gold Coverage Customers can enable iXsystems Proactive Support. This \
- automatically emails iXsystems when certain conditions occur on this TrueNAS system. The iX Support \
- Team will promptly communicate with the Contacts saved below to quickly resolve any issue that may \
- have occurred on the system.'),
+    instructions: T('This upstream support service is not available through TranscendNAS.'),
     primary_contact: T('Primary Contact'),
 
     secondary_contact: T('Secondary Contact'),
@@ -32,9 +29,9 @@ export const helptextSystemSupport = {
   review: {
     message: {
       placeholder: T('Share your thoughts on our product\'s features, usability, or any suggestions for improvement.'),
-      placeholder_additional: T('Any part of TrueNAS that you like in particular?'),
+      placeholder_additional: T('Any part of TranscendNAS that you like in particular?'),
     },
-    vote_for_new_features: T('You can also vote for new features <a target="_blank" href="https://forums.truenas.com/feature-requests">on our forum.</a>'),
+    vote_for_new_features: T('You can also vote for new features <a target="_blank" href="https://github.com/P1R4N351/TranscendNAS/issues">in the TranscendNAS issue tracker.</a>'),
   },
 
   token: {
@@ -54,9 +51,7 @@ export const helptextSystemSupport = {
   },
 
   cc: {
-    tooltip: T('Email addresses to receive copies of iXsystems Support \
-  messages about this issue. Use the format <i>name</i>@<i>domain.com</i>. \
-  Separate entries by pressing <code>Enter</code>.'),
+    tooltip: T('Email addresses to receive copies of support messages. Use the format <i>name</i>@<i>domain.com</i>. Separate entries by pressing <code>Enter</code>.'),
     err: T('Email addresses must be entered in the format \
   <i>local-name</i>@<i>domain.com<i>, with entries separated by pressing \
   <code>Enter</code>.'),
@@ -130,11 +125,11 @@ export const helptextSystemSupport = {
 
   updateTxt: T('Update License'),
   enterTxt: T('Add License'),
-  ticket: T('File Ticket'),
+  ticket: T('Report an issue'),
   debugSizeLimitWarning: T('The ticket was created successfully (see link below), but the debug file\
    failed to attach. Please download the debug manually \
    (System → Advanced → Save Debug), upload it to a third-party storage service and provide\
-    a link in the JIRA issue comment.'),
+    a link in the issue comment.'),
 
   attachmentsFailed: {
     title: T('Attachments not uploaded'),

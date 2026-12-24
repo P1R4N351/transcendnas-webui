@@ -1,3 +1,7 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 import { DiskPowerLevel } from 'app/enums/disk-power-level.enum';
 import { DiskStandby } from 'app/enums/disk-standby.enum';
@@ -49,7 +53,7 @@ export const helptextDisks = {
 
   disk_form_togglesmart_placeholder: T('Enable S.M.A.R.T.'),
   disk_form_togglesmart_tooltip: T('Controls whether \
- <a href="https://www.truenas.com/docs/scale/scaleuireference/dataprotection/smarttestsscreensscale/" target="_blank">SMART monitoring and scheduled SMART tests</a> \
+ SMART monitoring and scheduled SMART tests \
  are enabled.'),
 
   disk_form_critical_placeholder: T('Critical'),

@@ -1,6 +1,11 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:Copyright-Holder=Transcend Spectrum Inc.
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=genasis
+// AI-NOTICE:Repository=https://github.com/pi0n00r/truenas-webui
 import { AsyncPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, OnInit, signal,
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, signal,
 } from '@angular/core';
 import { MatBadge } from '@angular/material/badge';
 import { MatIconButton } from '@angular/material/button';
@@ -20,7 +25,6 @@ import { helptextTopbar } from 'app/helptext/topbar';
 import { AlertSlice, selectImportantUnreadAlertsCount } from 'app/modules/alerts/store/alert.selectors';
 import { RebootRequiredDialogComponent } from 'app/modules/dialog/components/reboot-required-dialog/reboot-required-dialog.component';
 import { UpdateDialogComponent } from 'app/modules/dialog/components/update-dialog/update-dialog.component';
-import { FeedbackDialogComponent } from 'app/modules/feedback/components/feedback-dialog/feedback-dialog.component';
 import { GlobalSearchTriggerComponent } from 'app/modules/global-search/components/global-search-trigger/global-search-trigger.component';
 import { IxIconComponent } from 'app/modules/ix-icon/ix-icon.component';
 import { selectUpdateJob } from 'app/modules/jobs/store/job.selectors';
@@ -36,9 +40,6 @@ import { topbarDialogPosition } from 'app/modules/layout/topbar/topbar-dialog-po
 import { toolBarElements } from 'app/modules/layout/topbar/topbar.elements';
 import { UserMenuComponent } from 'app/modules/layout/topbar/user-menu/user-menu.component';
 import { TestDirective } from 'app/modules/test-id/test.directive';
-import { TruecommandButtonComponent } from 'app/modules/truecommand/truecommand-button.component';
-import { TruenasConnectService } from 'app/modules/truenas-connect/services/truenas-connect.service';
-import { TruenasConnectButtonComponent } from 'app/modules/truenas-connect/truenas-connect-button.component';
 import { SystemGeneralService } from 'app/services/system-general.service';
 import { AppState } from 'app/store';
 import { selectIsHaLicensed } from 'app/store/ha-info/ha-info.selectors';
@@ -73,9 +74,7 @@ import { TruenasLogoComponent } from './truenas-logo/truenas-logo.component';
     TranslateModule,
     UiSearchDirective,
     TestDirective,
-    TruecommandButtonComponent,
     TruenasLogoComponent,
-    TruenasConnectButtonComponent,
   ],
 })
 export class TopbarComponent implements OnInit {
@@ -91,12 +90,6 @@ export class TopbarComponent implements OnInit {
 
   readonly hasRebootRequiredReasons = signal(false);
   readonly shownDialog = signal(false);
-  readonly hasTncConfig = computed(() => {
-    const config = this.tnc.config();
-    return config?.ips?.length && config.tnc_base_url
-      && config.account_service_base_url
-      && config.leca_service_base_url;
-  });
 
   readonly alertBadgeCount$ = this.store$.select(selectImportantUnreadAlertsCount);
   readonly hasConsoleFooter$ = this.store$.select(selectHasConsoleFooter);
@@ -109,7 +102,6 @@ export class TopbarComponent implements OnInit {
     private appStore$: Store<AppState>,
     private cdr: ChangeDetectorRef,
     private translate: TranslateService,
-    private tnc: TruenasConnectService,
   ) {
     this.systemGeneralService.updateRunningNoticeSent.pipe(untilDestroyed(this)).subscribe(() => {
       this.updateNotificationSent = true;
@@ -206,10 +198,6 @@ export class TopbarComponent implements OnInit {
     this.checkRebootInfo().pipe(untilDestroyed(this)).subscribe(() => {
       this.shownDialog.set(false);
     });
-  }
-
-  onFeedbackIndicatorPressed(): void {
-    this.matDialog.open(FeedbackDialogComponent);
   }
 
   private checkRebootInfo(): Observable<unknown> {

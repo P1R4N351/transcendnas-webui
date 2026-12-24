@@ -13,7 +13,6 @@ import { ReactiveFormsModule, FormsModule, FormControl } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
-import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 import { MatToolbarRow } from '@angular/material/toolbar';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
@@ -28,8 +27,6 @@ import { UiSearchDirective } from 'app/directives/ui-search.directive';
 import { Role } from 'app/enums/role.enum';
 import { helptextSystemSupport as helptext } from 'app/helptext/system/support';
 import { SystemInfo } from 'app/interfaces/system-info.interface';
-import { FeedbackDialogComponent } from 'app/modules/feedback/components/feedback-dialog/feedback-dialog.component';
-import { FeedbackType } from 'app/modules/feedback/interfaces/feedback.interface';
 import {
   IxSlideToggleComponent,
 } from 'app/modules/forms/ix-forms/components/ix-slide-toggle/ix-slide-toggle.component';
@@ -43,7 +40,6 @@ import { getProductImageSrc } from 'app/pages/dashboard/widgets/system/common/wi
 import { LicenseComponent } from 'app/pages/system/general-settings/support/license/license.component';
 import { SupporterReceiptComponent } from 'app/pages/system/general-settings/support/supporter-receipt/supporter-receipt.component';
 import { LicenseInfoInSupport } from 'app/pages/system/general-settings/support/license-info-in-support.interface';
-import { ProactiveComponent } from 'app/pages/system/general-settings/support/proactive/proactive.component';
 import {
   SetProductionStatusDialogComponent,
   SetProductionStatusDialogResult,
@@ -73,10 +69,7 @@ import { waitForSystemInfo } from 'app/store/system-info/system-info.selectors';
     ReactiveFormsModule,
     FormsModule,
     MatButton,
-    MatMenuTrigger,
     IxIconComponent,
-    MatMenu,
-    MatMenuItem,
     TranslateModule,
     IxSlideToggleComponent,
   ],
@@ -92,7 +85,6 @@ export class SupportCardComponent implements OnInit {
   licenseInfo: LicenseInfoInSupport | null = null;
   links = [helptext.docHub, helptext.forums];
   ticketText = helptext.ticket;
-  proactiveText = helptext.proactive.title;
 
   protected readonly isProductionControl = new FormControl(false, { nonNullable: true });
 
@@ -165,14 +157,6 @@ export class SupportCardComponent implements OnInit {
 
   importSupporterReceipt(): void {
     this.slideIn.open(SupporterReceiptComponent);
-  }
-
-  feedbackDialog(): void {
-    this.matDialog.open(FeedbackDialogComponent, { data: FeedbackType.Bug });
-  }
-
-  openProactive(): void {
-    this.slideIn.open(ProactiveComponent, { wide: true });
   }
 
   updateProductionStatus(newStatus: boolean): void {

@@ -1,6 +1,9 @@
+// AI-NOTICE:Schema-Version=0.1
+// AI-NOTICE:License=GPL-3.0-only
+// AI-NOTICE:Project=geNASis
 import { marker as T } from '@biesbjerg/ngx-translate-extract-marker';
 
-export const helptextTruecloudBackup = {
+export const helptextCloudBackupRestore = {
   tooltips: {
     include_exclude: T('Include or exclude files and directories from the backup.'),
     pattern: T('Enter a shell glob pattern to match files and directories to exclude from the backup.'),
